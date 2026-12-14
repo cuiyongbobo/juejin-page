@@ -1,7 +1,7 @@
 <!doctype html>
 <html data-n-head-ssr lang="zh" data-n-head="%7B%22lang%22:%7B%22ssr%22:%22zh%22%7D%7D">
   <head >
-    <title>Swift-high-frequency</title><meta data-n-head="ssr" charset="utf-8"><meta data-n-head="ssr" name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover"><meta data-n-head="ssr" name="apple-itunes-app" content="app-id=987739104"><meta data-n-head="ssr" name="theme-color" content="#ffffff"><meta data-n-head="ssr" name="msapplication-TileColor" content="#da532c"><meta data-n-head="ssr" name="msvalidate.01" content="BADCF2429624CB0432BE8924E5343343"><meta data-n-head="ssr" name="google-site-verification" content="H_4N6FRhUA633zQuLcgQvaDDceBxlcb6vMSFXm5G4i8"><meta data-n-head="ssr" vmid="description" name="description" content="面向 Swift 新手的 20 道面试题：回答总结、逐步解释、带注释代码与直观图示。"><meta data-n-head="ssr" vmid="keywords" name="keywords" content="RxSwift,SwiftUI,Alamofire中文技术社区,前端开发社区,前端技术交流,前端框架教程,JavaScript 学习资源,CSS 技巧与最佳实践,HTML5 最新动态,前端工程师职业发展,开源前端项目,前端技术趋势"><link data-n-head="ssr" rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png"><link data-n-head="ssr" rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png"><link data-n-head="ssr" rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png"><link data-n-head="ssr" rel="mask-icon" href="assets/safari-pinned-tab.svg" color="#1E80FF"><link data-n-head="ssr" rel="stylesheet" href="assets/bytedesign.min.css"><link data-n-head="ssr" rel="canonical" href="https://juejin.cn/post/7229877486171930684"><link rel="stylesheet" href="assets/app.070ff99.css"><link rel="stylesheet" href="assets/default.a1d6163.css"><link rel="stylesheet" href="assets/12.782611d.css">
+    <title>Swift 高频面试题 · 18 题</title><meta data-n-head="ssr" charset="utf-8"><meta data-n-head="ssr" name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover"><meta data-n-head="ssr" name="apple-itunes-app" content="app-id=987739104"><meta data-n-head="ssr" name="theme-color" content="#ffffff"><meta data-n-head="ssr" name="msapplication-TileColor" content="#da532c"><meta data-n-head="ssr" name="msvalidate.01" content="BADCF2429624CB0432BE8924E5343343"><meta data-n-head="ssr" name="google-site-verification" content="H_4N6FRhUA633zQuLcgQvaDDceBxlcb6vMSFXm5G4i8"><meta data-n-head="ssr" vmid="description" name="description" content="18 道 Swift 高频面试题，涵盖值类型、内存管理、闭包、方法派发、协议、泛型和并发。每题附简短回答、常见追问和 Swift 示例。"><meta data-n-head="ssr" vmid="keywords" name="keywords" content="Swift,iOS,面试题,ARC,闭包,协议,Swift 并发"><link data-n-head="ssr" rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png"><link data-n-head="ssr" rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png"><link data-n-head="ssr" rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png"><link data-n-head="ssr" rel="mask-icon" href="assets/safari-pinned-tab.svg" color="#1E80FF"><link data-n-head="ssr" rel="stylesheet" href="assets/bytedesign.min.css"><link data-n-head="ssr" rel="canonical" href="https://juejin.cn/post/7229877486171930684"><link rel="stylesheet" href="assets/app.070ff99.css"><link rel="stylesheet" href="assets/default.a1d6163.css"><link rel="stylesheet" href="assets/12.782611d.css">
   
 <style id="local-catalog-style">
 html{scroll-behavior:smooth}
@@ -24,152 +24,46 @@ html{scroll-behavior:smooth}
 
   </head>
   <body >
-    <div data-server-rendered="true" id="__nuxt"><div id="__layout"><div id="juejin"><div data-v-539963b4 data-v-61fb5e44><div class="view-container" data-v-539963b4><!---->   <main class="container main-container" style="max-width:1140px;" data-v-539963b4><div class="view column-view post-view" data-v-539963b4 data-v-61fb5e44><!----> <div class="main-area article-area" data-v-539963b4 data-v-61fb5e44><article itemscope="itemscope" itemtype="http://schema.org/Article" data-entry-id="7229877486171930684" data-draft-id="7229870849573126181" data-original-type="0" class="article" data-v-61fb5e44><!----> <meta itemprop="headline" content="Swift-high-frequency"> <meta itemprop="keywords" content="RxSwift,SwiftUI,Alamofire"> <meta itemprop="datePublished" content="2026-11-03T02:46:44.000Z"> <meta itemprop="image" content="https://p1-jj.byteimg.com/tos-cn-i-t2oaga2asx/gold-assets/icon/icon-128.png~tplv-t2oaga2asx-image.image"> <div itemprop="author" itemscope="itemscope" itemtype="http://schema.org/Person"><meta itemprop="name" content="会飞的金鱼"> <meta itemprop="url" content="https://juejin.cn/user/4213782311876343"></div> <div itemprop="publisher" itemscope="itemscope" itemtype="http://schema.org/Organization"><meta itemprop="name" content="掘金"> <div itemprop="logo" itemscope="itemscope" itemtype="https://schema.org/ImageObject"><meta itemprop="url" content="https://p1-jj.byteimg.com/tos-cn-i-t2oaga2asx/gold-assets/icon/icon-white-180.png~tplv-t2oaga2asx-image.image"> <meta itemprop="width" content="180"> <meta itemprop="height" content="180"></div></div> <div id="article-root" itemprop="articleBody" class="main" data-v-61fb5e44><div class="article-viewer markdown-body cache result"><style>.markdown-body{word-break:break-word;line-height:1.75;font-weight:400;font-size:16px;overflow-x:hidden;color:#252933}.markdown-body h1,.markdown-body h2,.markdown-body h3,.markdown-body h4,.markdown-body h5,.markdown-body h6{line-height:1.5;margin-top:35px;margin-bottom:10px;padding-bottom:5px}.markdown-body h1{font-size:24px;line-height:38px;margin-bottom:5px}.markdown-body h2{font-size:22px;line-height:34px;padding-bottom:12px;border-bottom:1px solid #ececec}.markdown-body h3{font-size:20px;line-height:28px}.markdown-body h4{font-size:18px;line-height:26px}.markdown-body h5{font-size:17px;line-height:24px}.markdown-body h6{font-size:16px;line-height:24px}.markdown-body p{line-height:inherit;margin-top:22px;margin-bottom:22px}.markdown-body img{max-width:100%}.markdown-body hr{border:none;border-top:1px solid #ddd;margin-top:32px;margin-bottom:32px}.markdown-body code{word-break:break-word;border-radius:2px;overflow-x:auto;background-color:#fff5f5;color:#ff502c;font-size:.87em;padding:.065em .4em}.markdown-body code,.markdown-body pre{font-family:Menlo,Monaco,Consolas,Courier New,monospace}.markdown-body pre{overflow:auto;position:relative;line-height:1.75}.markdown-body pre>code{font-size:12px;padding:15px 12px;margin:0;word-break:normal;display:block;overflow-x:auto;color:#333;background:#f8f8f8}.markdown-body a{text-decoration:none;color:#0269c8;border-bottom:1px solid #d1e9ff}.markdown-body a:active,.markdown-body a:hover{color:#275b8c}.markdown-body table{display:inline-block!important;font-size:12px;width:auto;max-width:100%;overflow:auto;border:1px solid #f6f6f6}.markdown-body thead{background:#f6f6f6;color:#000;text-align:left}.markdown-body tr:nth-child(2n){background-color:#fcfcfc}.markdown-body td,.markdown-body th{padding:12px 7px;line-height:24px}.markdown-body td{min-width:120px}.markdown-body blockquote{color:#666;padding:1px 23px;margin:22px 0;border-left:4px solid #cbcbcb;background-color:#f8f8f8}.markdown-body blockquote:after{display:block;content:""}.markdown-body blockquote>p{margin:10px 0}.markdown-body ol,.markdown-body ul{padding-left:28px}.markdown-body ol li,.markdown-body ul li{margin-bottom:0;list-style:inherit}.markdown-body ol li .task-list-item,.markdown-body ul li .task-list-item{list-style:none}.markdown-body ol li .task-list-item ol,.markdown-body ol li .task-list-item ul,.markdown-body ul li .task-list-item ol,.markdown-body ul li .task-list-item ul{margin-top:0}.markdown-body ol ol,.markdown-body ol ul,.markdown-body ul ol,.markdown-body ul ul{margin-top:3px}.markdown-body ol li{padding-left:6px}.markdown-body .contains-task-list{padding-left:0}.markdown-body .task-list-item{list-style:none}@media (max-width:720px){.markdown-body h1{font-size:24px}.markdown-body h2{font-size:20px}.markdown-body h3{font-size:18px}}</style><style data-highlight data-highlight-key="juejin">.markdown-body pre,.markdown-body pre>code.hljs{color:#333;background:#f8f8f8}.hljs-comment,.hljs-quote{color:#998;font-style:italic}.hljs-keyword,.hljs-selector-tag,.hljs-subst{color:#333;font-weight:700}.hljs-literal,.hljs-number,.hljs-tag .hljs-attr,.hljs-template-variable,.hljs-variable{color:teal}.hljs-doctag,.hljs-string{color:#d14}.hljs-section,.hljs-selector-id,.hljs-title{color:#900;font-weight:700}.hljs-subst{font-weight:400}.hljs-class .hljs-title,.hljs-type{color:#458;font-weight:700}.hljs-attribute,.hljs-name,.hljs-tag{color:navy;font-weight:400}.hljs-link,.hljs-regexp{color:#009926}.hljs-bullet,.hljs-symbol{color:#990073}.hljs-built_in,.hljs-builtin-name{color:#0086b3}.hljs-meta{color:#999;font-weight:700}.hljs-deletion{background:#fdd}.hljs-addition{background:#dfd}.hljs-emphasis{font-style:italic}.hljs-strong{font-weight:700}</style>
-<style>
-.markdown-body h4{margin-top:22px;margin-bottom:6px;padding-bottom:0;font-size:15px;line-height:24px;color:#1e80ff;border:none}
-.markdown-body h4+blockquote,.markdown-body h4+ul,.markdown-body h4+p{margin-top:8px}
-.markdown-body figure.explain-fig{margin:12px 0 8px;padding:12px;background:#f7f8fa;border:1px solid #ececec;border-radius:8px}
-.markdown-body figure.explain-fig p{margin:0}
-.markdown-body .fig-panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
-.markdown-body .fig-panel{background:#fff;border:1px solid #e6e8eb;border-radius:8px;padding:10px 12px}
-.markdown-body .fig-label{margin:0 0 8px;font-size:13px;font-weight:600;color:#1e80ff}
-.markdown-body .fig-line{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0;font-size:13px;line-height:1.45;color:#252933}
-.markdown-body .fig-line+.fig-line{margin-top:8px}
-.markdown-body .node{display:inline-flex;align-items:center;justify-content:center;min-height:28px;padding:3px 8px;border:1px solid #cfd3dc;border-radius:6px;background:#fff;text-align:center}
-.markdown-body .node.shared{border-color:#1e80ff;background:#f0f7ff}
-.markdown-body .node.weak{border-style:dashed}
-.markdown-body .node.warn{border-color:#d4380d;background:#fff6f4}
-.markdown-body .arrow{color:#8a919f}
-.markdown-body .fig-time{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}
-.markdown-body .fig-step{background:#fff;border:1px solid #e6e8eb;border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.55}
-.markdown-body .fig-step b{display:block;margin-bottom:4px;color:#1e80ff;font-weight:600}
-.markdown-body figure.explain-fig figcaption{margin:10px 0 0;font-size:13px;line-height:1.65;color:#515767}
-.markdown-body .dispatch-reference-image{margin:10px auto;padding:16px;background:#1f2020;border-radius:6px;max-width:760px}
-.markdown-body .dispatch-reference-class{max-width:440px}
-.markdown-body .dispatch-concept-image{max-width:none;overflow-x:auto}
-.markdown-body .dispatch-lookup-image{max-width:none;overflow-x:auto}
-.markdown-body .dispatch-lookup-image img{width:974px;max-width:none;height:auto}
-.markdown-body .dispatch-concept-image img{width:778px;max-width:none;height:auto}
-.markdown-body .dispatch-reference-image img{display:block;width:100%;height:auto;margin:0}
-.markdown-body blockquote ul{margin:6px 0 8px;color:#252933}
-.markdown-body blockquote li{margin:6px 0;line-height:1.65}
-</style>
-<style id="swift20-style">
-.markdown-body .question{padding-top:8px;margin-bottom:44px}
-.markdown-body .question h3{font-size:22px;line-height:1.6;border-bottom:1px solid #e5e8ee;padding-bottom:12px}
-.markdown-body .question h4{font-size:16px;margin:24px 0 9px;color:#1264a3}
-.markdown-body .level{display:inline-block;font-size:12px;color:#486275;background:#edf3f7;padding:2px 9px;border-radius:4px;margin-top:6px}
-.markdown-body .question p{margin:12px 0}
-.markdown-body .question pre{border-radius:8px}
-.markdown-body .question pre>code{font-size:13px;line-height:1.85;padding:18px;color:#243449;background:#f6f8fa;tab-size:4}
+    <div data-server-rendered="true" id="__nuxt"><div id="__layout"><div id="juejin"><div data-v-539963b4 data-v-61fb5e44><div class="view-container" data-v-539963b4><!---->   <main class="container main-container" style="max-width:1140px;" data-v-539963b4><div class="view column-view post-view" data-v-539963b4 data-v-61fb5e44><!----> <div class="main-area article-area" data-v-539963b4 data-v-61fb5e44><article itemscope="itemscope" itemtype="http://schema.org/Article" data-entry-id="7229877486171930684" data-draft-id="7229870849573126181" data-original-type="0" class="article" data-v-61fb5e44><!----> <meta itemprop="headline" content="Swift 高频面试题 · 18 题"> <meta itemprop="keywords" content="Swift,iOS,面试题,ARC,闭包,协议,Swift 并发"> <meta itemprop="datePublished" content="2026-11-03T02:46:44.000Z"> <meta itemprop="image" content="https://p1-jj.byteimg.com/tos-cn-i-t2oaga2asx/gold-assets/icon/icon-128.png~tplv-t2oaga2asx-image.image"> <div itemprop="author" itemscope="itemscope" itemtype="http://schema.org/Person"><meta itemprop="name" content="会飞的金鱼"> <meta itemprop="url" content="https://juejin.cn/user/4213782311876343"></div> <div itemprop="publisher" itemscope="itemscope" itemtype="http://schema.org/Organization"><meta itemprop="name" content="掘金"> <div itemprop="logo" itemscope="itemscope" itemtype="https://schema.org/ImageObject"><meta itemprop="url" content="https://p1-jj.byteimg.com/tos-cn-i-t2oaga2asx/gold-assets/icon/icon-white-180.png~tplv-t2oaga2asx-image.image"> <meta itemprop="width" content="180"> <meta itemprop="height" content="180"></div></div> <div id="article-root" itemprop="articleBody" class="main" data-v-61fb5e44><div class="article-viewer markdown-body cache result"><style>.markdown-body{word-break:break-word;line-height:1.75;font-weight:400;font-size:16px;overflow-x:hidden;color:#252933}.markdown-body h1,.markdown-body h2,.markdown-body h3,.markdown-body h4,.markdown-body h5,.markdown-body h6{line-height:1.5;margin-top:35px;margin-bottom:10px;padding-bottom:5px}.markdown-body h1{font-size:24px;line-height:38px;margin-bottom:5px}.markdown-body h2{font-size:22px;line-height:34px;padding-bottom:12px;border-bottom:1px solid #ececec}.markdown-body h3{font-size:20px;line-height:28px}.markdown-body h4{font-size:18px;line-height:26px}.markdown-body h5{font-size:17px;line-height:24px}.markdown-body h6{font-size:16px;line-height:24px}.markdown-body p{line-height:inherit;margin-top:22px;margin-bottom:22px}.markdown-body img{max-width:100%}.markdown-body hr{border:none;border-top:1px solid #ddd;margin-top:32px;margin-bottom:32px}.markdown-body code{word-break:break-word;border-radius:2px;overflow-x:auto;background-color:#fff5f5;color:#ff502c;font-size:.87em;padding:.065em .4em}.markdown-body code,.markdown-body pre{font-family:Menlo,Monaco,Consolas,Courier New,monospace}.markdown-body pre{overflow:auto;position:relative;line-height:1.75}.markdown-body pre>code{font-size:12px;padding:15px 12px;margin:0;word-break:normal;display:block;overflow-x:auto;color:#333;background:#f8f8f8}.markdown-body a{text-decoration:none;color:#0269c8;border-bottom:1px solid #d1e9ff}.markdown-body a:active,.markdown-body a:hover{color:#275b8c}.markdown-body table{display:inline-block!important;font-size:12px;width:auto;max-width:100%;overflow:auto;border:1px solid #f6f6f6}.markdown-body thead{background:#f6f6f6;color:#000;text-align:left}.markdown-body tr:nth-child(2n){background-color:#fcfcfc}.markdown-body td,.markdown-body th{padding:12px 7px;line-height:24px}.markdown-body td{min-width:120px}.markdown-body blockquote{color:#666;padding:1px 23px;margin:22px 0;border-left:4px solid #cbcbcb;background-color:#f8f8f8}.markdown-body blockquote:after{display:block;content:""}.markdown-body blockquote>p{margin:10px 0}.markdown-body ol,.markdown-body ul{padding-left:28px}.markdown-body ol li,.markdown-body ul li{margin-bottom:0;list-style:inherit}.markdown-body ol li .task-list-item,.markdown-body ul li .task-list-item{list-style:none}.markdown-body ol li .task-list-item ol,.markdown-body ol li .task-list-item ul,.markdown-body ul li .task-list-item ol,.markdown-body ul li .task-list-item ul{margin-top:0}.markdown-body ol ol,.markdown-body ol ul,.markdown-body ul ol,.markdown-body ul ul{margin-top:3px}.markdown-body ol li{padding-left:6px}.markdown-body .contains-task-list{padding-left:0}.markdown-body .task-list-item{list-style:none}@media (max-width:720px){.markdown-body h1{font-size:24px}.markdown-body h2{font-size:20px}.markdown-body h3{font-size:18px}}</style><style data-highlight data-highlight-key="juejin">.markdown-body pre,.markdown-body pre>code.hljs{color:#333;background:#f8f8f8}.hljs-comment,.hljs-quote{color:#998;font-style:italic}.hljs-keyword,.hljs-selector-tag,.hljs-subst{color:#333;font-weight:700}.hljs-literal,.hljs-number,.hljs-tag .hljs-attr,.hljs-template-variable,.hljs-variable{color:teal}.hljs-doctag,.hljs-string{color:#d14}.hljs-section,.hljs-selector-id,.hljs-title{color:#900;font-weight:700}.hljs-subst{font-weight:400}.hljs-class .hljs-title,.hljs-type{color:#458;font-weight:700}.hljs-attribute,.hljs-name,.hljs-tag{color:navy;font-weight:400}.hljs-link,.hljs-regexp{color:#009926}.hljs-bullet,.hljs-symbol{color:#990073}.hljs-built_in,.hljs-builtin-name{color:#0086b3}.hljs-meta{color:#999;font-weight:700}.hljs-deletion{background:#fdd}.hljs-addition{background:#dfd}.hljs-emphasis{font-style:italic}.hljs-strong{font-weight:700}</style>
+<style id="swift-interview-style">
+.markdown-body .question{margin-bottom:34px}
+.markdown-body .question h3{font-size:21px;line-height:1.55;margin:0 0 14px;position:relative}
+.markdown-body .advanced-note .explanation-item{margin:4px 14px 14px}
+.markdown-body .explanation-item h4[id]{scroll-margin-top:2rem}
 .markdown-body .summary-answer{padding:14px 17px;border:1px solid #bdd8ed;border-radius:8px;background:#f3f9fd}
-.markdown-body .question .summary-answer p{margin:0}
-.markdown-body .question .summary-answer p+p{margin-top:12px;padding-top:12px;border-top:1px solid #d5e5f1}
-.markdown-body .pitfall{font-size:14px;color:#715229;border-left:3px solid #d4ae68;padding-left:12px}
-.markdown-body .source-link{font-size:13px;color:#6b7581}
-@media(max-width:600px){.markdown-body .question h3{font-size:20px}}
+.markdown-body .summary-answer p{margin:0;line-height:1.8}
+.markdown-body .summary-answer p+p{margin-top:8px}
+.markdown-body .summary-answer code{background:transparent;color:inherit;font-size:.93em;padding:0}
+.markdown-body .explanation-item{margin:16px 0;padding-left:14px;border-left:3px solid #d8e7f4}
+.markdown-body .explanation-item h4{font-size:16px;line-height:1.65;color:#243b53;margin:0 0 5px;border:none;padding:0}
+.markdown-body .explanation-item p{margin:0;line-height:1.8}
+.markdown-body .advanced-note{margin:14px 0;border:1px solid #dce4ed;border-radius:8px}
+.markdown-body .advanced-note summary{cursor:pointer;color:#1264a3;font-size:14px;line-height:1.7;font-weight:600;padding:10px 14px}
+.markdown-body .advanced-note summary:focus-visible{outline:2px solid #1e80ff}
+.markdown-body .advanced-note pre{margin:0}
+.markdown-body .advanced-note pre>code{font-size:13px;line-height:1.8;padding:14px;color:#243449;background:#f6f8fa;tab-size:4}
+.markdown-body .advanced-note .source-link{font-size:13px;margin:8px 14px}
+@media(max-width:600px){.markdown-body .question h3{font-size:19px}.markdown-body .summary-answer{padding:12px}}
 @media print{.question h3{break-after:avoid}}
-
-/* 每个解释围绕一个疑问展开，进阶细节按需阅读。 */
-.markdown-body .explanation-item{margin:16px 0 20px;padding-left:15px;border-left:3px solid #d8e7f4}
-.markdown-body .question .explanation-item h5{font-size:16px;line-height:1.7;color:#243b53;margin:0 0 7px;font-weight:600}
-.markdown-body .question .explanation-item p{margin:0;line-height:1.9}
-.markdown-body .advanced-note{margin:18px 0;padding:12px 16px;border:1px solid #dce4ed;border-radius:8px;background:#f8fafc}
-.markdown-body .advanced-note summary{cursor:pointer;color:#486275;font-size:14px;line-height:1.7;font-weight:600}
-.markdown-body .advanced-note summary:focus-visible{outline:2px solid #1e80ff;outline-offset:4px}
-.markdown-body .question .advanced-note p{font-size:14px;line-height:1.85;margin:12px 0 0}
-@media(max-width:600px){.markdown-body .explanation-item{padding-left:11px}.markdown-body .advanced-note{padding:11px 12px}}
 
 /* 图示随正文排版：文字可选中，窄屏自动纵向阅读，无需横向拖图。 */
 .markdown-body .review-viz{margin:16px 0;padding:22px;background:#f5f8fc;border:1px solid #d5e0ec;border-radius:12px;color:#243449;font-size:15px;line-height:1.65;overflow-wrap:anywhere}
 .markdown-body .review-viz *{box-sizing:border-box;min-width:0}
-.markdown-body .viz-kicker{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;color:#42688d;margin-bottom:6px}
 .markdown-body .viz-title{font-size:19px;font-weight:700;color:#163c60;line-height:1.5}
-.markdown-body .viz-heading p{font-size:14px;color:#52667c;margin:8px 0 18px}
-.markdown-body .viz-lane{margin:16px 0}
 .markdown-body .viz-lane-title{font-weight:700;font-size:14px;margin-bottom:7px;color:#35536e}
-.markdown-body .viz-flow{display:grid;grid-template-columns:minmax(0,1fr) 20px minmax(0,1.15fr) 20px minmax(0,1.15fr);gap:6px;align-items:stretch}
 .markdown-body .viz-node{padding:12px;background:#fff;border:1px solid #cbd9e8;border-radius:8px;display:flex;flex-direction:column;justify-content:center}
 .markdown-body .viz-label{display:block;font-size:12px;color:#536a80;margin-bottom:5px;line-height:1.5}
 .markdown-body .viz-node strong{font-size:14px;font-weight:600;white-space:pre-line}
 .markdown-body .viz-result{background:#eaf6ef;border-color:#a6ceb5;color:#1e583b}
 .markdown-body .viz-result .viz-label{color:#35674a}
-.markdown-body .viz-arrow{display:flex;align-items:center;justify-content:center;color:#517798;font-size:20px;font-weight:700}
-.markdown-body .viz-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
-.markdown-body .viz-choice{margin-top:18px;font-size:14px;font-weight:600}
-.markdown-body .viz-choice .viz-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
-.markdown-body .viz-timeline{margin:16px 0}
-.markdown-body .viz-step{display:flex;gap:12px;position:relative;padding:0 0 22px}
-.markdown-body .viz-step:not(:last-child):before{content:"";position:absolute;left:14px;top:30px;bottom:0;border-left:2px solid #b7ccdf}
-.markdown-body .viz-step:last-child{padding-bottom:0}
-.markdown-body .viz-number{flex:0 0 30px;height:30px;background:#245f93;color:#fff;text-align:center;line-height:30px;border-radius:50%;font-size:14px;font-weight:700;z-index:1}
-.markdown-body .viz-step>div{flex:1;background:white;border:1px solid #cbd9e8;border-radius:8px;padding:10px 13px}
-.markdown-body .viz-step strong{display:block;font-size:15px;color:#244968}
-.markdown-body .viz-step div>span{display:block;margin-top:4px;font-size:14px;color:#41576b}
-.markdown-body .viz-container{border:2px solid #9cb9d4;border-radius:10px;padding:14px;margin:16px 0;background:#eef4fa}
-.markdown-body .viz-container-title{font-weight:700;font-size:15px;color:#244968}
-.markdown-body .viz-strip{background:#e5eef8;color:#254b70;padding:12px 14px;border-radius:7px;font-size:14px;margin:14px 0;line-height:1.9}
-.markdown-body .viz-caution{background:#fff5e4;color:#79531b;border:1px solid #e5cc9b}
 .markdown-body .review-viz .viz-note{font-size:13px;color:#536579;margin:10px 0 0;line-height:1.7}
-.markdown-body .dispatch-viz{--dispatch-background:#f5f8fc;--dispatch-line:#507ca4}
-.markdown-body .dispatch-viz code{padding:0;background:none;color:inherit;font-size:inherit}
-.markdown-body .dispatch-class-diagram{max-width:440px;margin:14px auto 0;font-size:13px}
-.markdown-body .dispatch-box{border:1px solid #bfd1e2;border-radius:8px;background:#fff}
-.markdown-body .dispatch-box-title{padding:8px 10px;border-bottom:1px solid #bfd1e2;border-radius:7px 7px 0 0;background:#eaf2fa;color:#163c60;text-align:center;font-weight:700}
-.markdown-body .dispatch-box-title small{display:block;font-size:12px;font-weight:400;color:#466481}
-.markdown-body .dispatch-box-fields{margin:0;padding:4px 10px}
-.markdown-body .dispatch-box-fields>div{
-  display:grid;
-  grid-template-columns:minmax(7em,2fr) minmax(0,3fr);
-  align-items:baseline;
-  gap:8px;
-  padding:5px 0;
-}
-.markdown-body .dispatch-box-fields>div+div{border-top:1px solid #e5edf5}
-.markdown-body .dispatch-box-fields dt{font-weight:600;color:#345775}
-.markdown-body .dispatch-box-fields dd{margin:0}
 .markdown-body .dispatch-arrow{position:relative;display:grid;place-items:center;min-height:40px;text-align:center;color:#365e82;font-size:12px}
 .markdown-body .dispatch-arrow::before,.markdown-body .dispatch-arrow::after{content:"";position:absolute;left:50%;pointer-events:none}
 .markdown-body .dispatch-arrow::before{top:0;bottom:1px;border-left:1px solid var(--dispatch-line)}
 .markdown-body .dispatch-arrow::after{bottom:2px;width:7px;height:7px;border-right:1px solid var(--dispatch-line);border-bottom:1px solid var(--dispatch-line);transform:translateX(-50%) rotate(45deg)}
 .markdown-body .dispatch-arrow span{position:relative;padding:0 4px;background:var(--dispatch-background)}
-.markdown-body .dispatch-viz :target{scroll-margin-top:2rem}
-.markdown-body .dispatch-box:target,.markdown-body .dispatch-box-fields>div:target{outline:2px solid #507ca4;outline-offset:2px}
-.markdown-body .dispatch-direct-flow{grid-template-columns:minmax(0,1fr) 20px minmax(0,1.15fr)}
-.markdown-body .dispatch-paths{container:dispatch-paths / inline-size}
-.markdown-body .dispatch-lookup{display:grid;grid-template-columns:minmax(0,1fr)}
-.markdown-body .dispatch-lookup .viz-node{width:100%;max-width:440px;margin-inline:auto}
 .markdown-body .dispatch-reference::before{border-left-style:dashed}
 .markdown-body .dispatch-call{--dispatch-line:#287254;color:#215e48;font-weight:600}
-@container dispatch-paths (min-width:580px){
-  .markdown-body .dispatch-lookup{
-    grid-template-columns:repeat(3,minmax(0,1fr) 54px) minmax(0,1fr);
-  }
-  .markdown-body .dispatch-lookup .viz-node{padding:10px}
-  .markdown-body .dispatch-lookup .dispatch-arrow::before{
-    top:50%;
-    right:0;
-    bottom:auto;
-    left:0;
-    border:0;
-    border-top:1px solid var(--dispatch-line);
-  }
-  .markdown-body .dispatch-lookup .dispatch-reference::before{border-top-style:dashed}
-  .markdown-body .dispatch-lookup .dispatch-arrow::after{
-    top:calc(50% - 3px);
-    right:2px;
-    bottom:auto;
-    left:auto;
-    transform:rotate(-45deg);
-  }
-  .markdown-body .dispatch-lookup .dispatch-arrow span{
-    position:absolute;
-    top:calc(50% - 1.7em);
-    left:0;
-    right:0;
-    padding:0;
-  }
-}
 .markdown-body .answer-diagram{
   container:answer-diagram / inline-size;
   --dispatch-background:#f5f8fc;
@@ -258,360 +152,709 @@ html{scroll-behavior:smooth}
     position:absolute;top:calc(50% - 1.7em);left:0;right:0;padding:0;
   }
 }
-@media(max-width:600px){.markdown-body .review-viz{padding:15px 12px}.markdown-body .viz-flow{grid-template-columns:minmax(0,1fr);gap:4px}.markdown-body .viz-arrow{transform:rotate(90deg);height:20px}.markdown-body .viz-node{padding:11px 13px}.markdown-body .viz-cards,.markdown-body .viz-choice .viz-cards{grid-template-columns:minmax(0,1fr)}.markdown-body .viz-title{font-size:18px}.markdown-body .viz-container{padding:10px}}
-@media print{.review-viz{break-inside:auto;background:#fff!important}.viz-lane,.viz-step,.viz-cards,.dispatch-viz,.diagram-section{break-inside:avoid}.viz-heading{break-after:avoid}}
-
+@media(max-width:600px){.markdown-body .review-viz{padding:12px 8px}}
+@media print{.diagram-section{break-inside:avoid}}
 </style>
+<h1>Swift 高频面试题 · 18 题</h1>
+<!-- 题号按阅读顺序排列，heading-* 保留复习计划原有的跳转地址。 -->
 <section class="question" data-question="1">
-<h3 id="heading-1" data-id="heading-1">1. 为什么说 Swift 支持面向协议编程（POP）？</h3>
-<span class="level">重点理解</span>
-<h4>回答总结</h4>
+<h3 id="heading-10" data-id="heading-10">1. struct、class 和 enum 怎么选？</h3>
 <div class="summary-answer">
-<p><strong>Swift 可以把不同类型共有的能力写成一份协议。</strong> 类、结构体和枚举都能遵循协议。函数只要按协议里约定的方法和属性来使用这些值，同一份代码就能处理不同的类型。参数可以用带协议约束的泛型，也可以用 <code>any</code> 协议类型。</p>
-<p>协议正文规定需要哪些属性和方法。遵循协议的类型可以自己实现这些要求，也可以采用协议扩展提供的默认实现。这样相同的实现只需要写一份。</p>
+<p><strong>要让每份数据独立变化，用 <code>struct</code>。要让多处共享同一个对象，用 <code>class</code>。要表示几种互斥的情况，用 <code>enum</code>。</strong></p>
+<p><code>struct</code> 和 <code>enum</code> 是值类型，赋值时复制值。<code>class</code> 是引用类型，赋值后两个变量指向同一实例。需要继承时也用 <code>class</code>。</p>
 </div>
-<h4>代码示例（看注释与结果）</h4>
-<pre><code class="language-swift">protocol Named {
-    var name: String { get }
-    // 声明为协议要求，show 才能根据协议遵循关系调用 greeting() 的实现
-    func greeting() -&gt; String
+<div class="explanation-item">
+<h4>复制结构体后，改一份会影响另一份吗？</h4>
+<p>直接修改副本的值属性，原件不变。如果属性保存的是类实例，复制的是引用，两份结构体仍能改到同一个对象。</p>
+</div>
+<div class="explanation-item">
+<h4>结构体的方法为什么要写 mutating？</h4>
+<p>结构体和枚举的实例方法默认不能修改自身。要修改存储属性或给 <code>self</code> 重新赋值，就要加 <code>mutating</code>。用 <code>let</code> 声明的值不能调用这种方法。</p>
+</div>
+<div class="explanation-item">
+<h4>枚举的原始值和关联值有什么区别？</h4>
+<p>原始值是每个分支固定的值，比如 <code>case ok = 200</code>。关联值是每次创建时带上的数据，比如 <code>case success(String)</code> 可以携带不同的字符串。</p>
+</div>
+<details class="advanced-note">
+<summary>看示例 · 复制购物车后，数量和商品名会怎么变？</summary>
+<pre><code class="language-swift">final class Product { var name = "苹果" }
+struct Cart {
+    var count: Int
+    let product: Product
 }
-extension Named {
-    func greeting() -&gt; String { &quot;你好，\(name)&quot; } // 默认实现
-}
-struct User: Named { var name: String }
-struct Robot: Named {
-    var name: String
-    func greeting() -&gt; String { &quot;编号：\(name)&quot; }
-}
-func show&lt;T: Named&gt;(_ value: T) {
-    // 只需要 Named 规定的 greeting()，User 和 Robot 都能传入
-    print(value.greeting())
-}
-show(User(name: &quot;小明&quot;))  // 你好，小明
-show(Robot(name: &quot;R1&quot;)) // 编号：R1</code></pre>
-<p class="pitfall"><strong>别答错：</strong>方法只写在协议扩展中时，通过协议类型的值或带协议约束的泛型参数调用它，会使用扩展提供的实现；如果希望调用具体类型自己提供的方法实现，应先把方法写进协议声明。</p>
-<p class="source-link">延伸核对：<a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/protocols/" target="_blank" rel="noopener noreferrer">Swift 官方文档 / 实现资料</a></p>
+
+let a = Cart(count: 1, product: Product())
+var b = a
+b.count = 2
+b.product.name = "橙子"
+print(a.count, b.count)               // 1 2
+print(a.product.name, b.product.name) // 橙子 橙子</code></pre>
+<p class="source-link"><a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/classesandstructures/" target="_blank" rel="noopener noreferrer">Swift 语言指南</a></p>
+</details>
+<details class="advanced-note">
+<summary>进阶 · 实例、类型与 Objective-C 元类</summary>
+<div class="explanation-item">
+<h4 id="heading-8">实例、Swift 元类型和 Objective-C 元类有什么区别？</h4>
+<p><code>Person()</code> 创建实例，每个实例保存自己的数据。<code>Person.self</code> 表示类型本身，它的类型是 <code>Person.Type</code>。同一个类的实例共享类元数据和方法代码。Objective-C 的元类用于查找类方法，和 Swift 的元类型是两个概念。</p>
+</div>
+</details>
 </section>
 <section class="question" data-question="2">
-<h3 id="heading-2" data-id="heading-2">2. 协议扩展的方法为什么有时调用不到自己的实现？</h3>
-<span class="level">重点理解</span>
-<h4>回答总结</h4>
+<h3 id="heading-14" data-id="heading-14">2. ARC 怎么释放对象？weak 和 unowned 怎么选？</h3>
 <div class="summary-answer">
-<p><strong>能不能通过协议调到类型自己的实现，要看这个方法是不是协议要求。</strong> 方法声明在协议正文里，就成了协议要求。通过协议调用时，Swift 会用这个类型为该要求选定的实现。这个实现可以是类型自己写的，也可以是扩展提供的默认版本。</p>
-<p><strong>如果方法是协议扩展额外加上的，Swift 就根据调用时使用的类型来选。</strong> 直接用具体类型调用，可以调到它自己写的同名方法。如果调用时只知道这个值遵循该协议，就会调到扩展里的版本。通过协议类型调用，或者在只知道参数遵循该协议的泛型函数里调用，都属于这种情况。</p>
-</div>
-<h4>代码示例（看注释与结果）</h4>
-<pre><code class="language-swift">protocol Greeter { func hello() -&gt; String }
-extension Greeter {
-    func hello() -&gt; String { &quot;默认 hello&quot; }
-    func bye() -&gt; String { &quot;默认 bye&quot; } // Greeter 声明里没有这个方法
-}
-struct Person: Greeter {
-    func hello() -&gt; String { &quot;自己的 hello&quot; }
-    func bye() -&gt; String { &quot;自己的 bye&quot; }
-}
-let person = Person()
-let value: any Greeter = person
-print(person.bye())  // 自己的 bye：变量声明为 Person，选择 Person.bye()
-print(value.hello()) // 自己的 hello：协议记录由 Person.hello() 实现
-print(value.bye())   // 默认 bye：协议没声明 bye()，选择扩展代码
-
-func sayBye&lt;T: Greeter&gt;(_ value: T) -&gt; String { value.bye() }
-print(sayBye(person)) // 默认 bye：函数只知道参数遵循 Greeter</code></pre>
-<p><strong>补充示例：</strong>“子类同名方法不会替换父类已选定的默认实现”，用前面同一个 Greeter 协议对比：</p>
-<pre><code class="language-swift">class DefaultGreeter: Greeter {} // hello 采用协议扩展的默认实现
-class ChildGreeter: DefaultGreeter {
-    func hello() -&gt; String { "子类 hello" }
-}
-let child = ChildGreeter()
-print(child.hello()) // 子类 hello：直接用子类类型调用
-let asProtocol: any Greeter = child
-print(asProtocol.hello()) // 默认 hello：父类仍记录使用扩展的 hello()
-
-class BaseGreeter: Greeter {
-    func hello() -&gt; String { "父类 hello" } // 父类自己实现 hello()，子类才有方法可以 override
-}
-class OverridingGreeter: BaseGreeter {
-    override func hello() -&gt; String { "重写 hello" }
-}
-let polymorphic: any Greeter = OverridingGreeter()
-print(polymorphic.hello()) // 重写 hello：通过协议也能调用到子类 override 后的代码</code></pre>
-<h4>进一步理解</h4>
-<div class="understanding">
-<div class="explanation-item">
-<h5>同一个 Person，为什么换成协议变量后 bye() 变了？</h5>
-<p>person 声明为 Person，编译器看得见 Person 自己的 bye()，所以调用它。value 声明为 any Greeter，编译器只知道它遵循 Greeter；Greeter 没有要求 bye()，这里就选择扩展提供的 bye()。所谓“静态类型”，就是编译器在这一处知道的变量类型，它会影响方法选择。</p>
+<p><strong>ARC 是自动引用计数。编译器插入管理引用计数的代码，运行时在最后一个强引用消失时释放对象。<code>weak</code> 和 <code>unowned</code> 都不会延长对象的生命周期。</strong></p>
+<p>对象可能先释放，用 <code>weak</code>，释放后引用自动变成 <code>nil</code>。只有能保证每次访问时对象都还在，才用 <code>unowned</code>，否则访问时会崩溃。</p>
 </div>
 <div class="explanation-item">
-<h5>hello() 为什么又能调用 Person 的实现？</h5>
-<p>Greeter 在协议声明里写了 hello()。Person 遵循 Greeter 时，编译器会记下“hello() 由 Person.hello() 实现”。这份记录放在协议见证表中，所以通过 any Greeter 调用 hello() 时，也能调用 Person.hello()。如果 Person 没有自行实现 hello()，就使用 extension Greeter 中提供的 hello() 默认实现。</p>
+<h4>闭包为什么会导致循环引用？</h4>
+<p>页面强持有回调，回调又强捕获 <code>self</code>，两边就都无法释放。回调无需让页面继续存活时，用 <code>[weak self]</code> 打破这个环。在闭包里写 <code>guard let self else { return }</code>，页面已释放就直接返回，否则在使用期间强持有它。</p>
 </div>
-</div>
-<p class="pitfall"><strong>别答错：</strong>扩展写了默认 hello()，也不影响本例调用 Person 自己的 hello()，因为协议声明里有这个方法。</p>
 <details class="advanced-note">
-<summary>进阶补充：父类采用默认实现时，子类能重写吗？</summary>
-<p>DefaultGreeter 没写 hello()，编译器便记录“这个类用扩展的 hello() 满足协议”。ChildGreeter 后来写同名方法，并没有改掉父类已经建立的这份记录，所以通过 any Greeter 调用时仍执行扩展代码。要让子类重写后也影响协议调用，先在父类中实现 hello()，再让子类用 override 重写，就像 BaseGreeter 和 OverridingGreeter 那组代码。</p>
+<summary>看示例和图解 · 关闭页面后，回调还会留住它吗？</summary>
+<pre><code class="language-swift">final class Page {
+    var onTap: (() -&gt; Void)?
+    func bind() {
+        onTap = { [weak self] in self?.refresh() }
+    }
+    func refresh() { print("刷新") }
+    deinit { print("页面已释放") }
+}
+
+var page: Page? = Page()
+page?.bind()
+let tap = page?.onTap
+page = nil  // 页面已释放
+tap?()      // self 已经是 nil，不再刷新</code></pre>
+<figure class="review-viz answer-diagram" aria-labelledby="viz-title-5">
+<figcaption class="viz-title" id="viz-title-5">ARC 引用关系与实例释放</figcaption>
+<div class="diagram-section">
+  <div class="viz-lane-title">Page 通过 onTap 属性持有闭包</div>
+  <div class="diagram-grid">
+    <div class="diagram-panel">
+      <div class="viz-lane-title">默认捕获 self</div>
+      <div class="diagram-cycle">
+        <div class="viz-node">
+          <span class="viz-label">页面实例</span>
+          <strong><code>Page</code></strong>
+        </div>
+        <div class="diagram-ownership">
+          <div class="dispatch-arrow diagram-edge">
+            <span>强引用</span>
+          </div>
+          <div class="dispatch-arrow diagram-edge diagram-edge-back">
+            <span>强捕获</span>
+          </div>
+        </div>
+        <div class="viz-node">
+          <span class="viz-label">闭包</span>
+          <strong><code>onTap</code></strong>
+        </div>
+      </div>
+      <p class="viz-note"><code>page = nil</code> 移除外部强引用后，两者仍互相强引用。</p>
+    </div>
+    <div class="diagram-panel">
+      <div class="viz-lane-title"><code>[weak self]</code></div>
+      <div class="diagram-cycle">
+        <div class="viz-node">
+          <span class="viz-label">页面实例</span>
+          <strong><code>Page</code></strong>
+        </div>
+        <div class="diagram-ownership">
+          <div class="dispatch-arrow diagram-edge">
+            <span>强引用</span>
+          </div>
+          <div class="dispatch-arrow diagram-edge dispatch-reference diagram-edge-back">
+            <span>弱捕获</span>
+          </div>
+        </div>
+        <div class="viz-node">
+          <span class="viz-label">闭包</span>
+          <strong><code>onTap</code></strong>
+        </div>
+      </div>
+      <p class="viz-note"><code>page = nil</code> 移除最后一条强引用后，<code>Page</code> 释放。</p>
+    </div>
+  </div>
+</div>
+<p class="viz-note"><code>unowned</code> 引用允许对象释放。对象释放后，经该引用访问会触发运行时错误。</p>
+</figure>
+<p class="source-link"><a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/automaticreferencecounting/" target="_blank" rel="noopener noreferrer">Swift 语言指南</a></p>
 </details>
-<p class="source-link">延伸核对：<a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/protocols/" target="_blank" rel="noopener noreferrer">Swift 官方文档 / 实现资料</a></p>
 </section>
 <section class="question" data-question="3">
-<h3 id="heading-3" data-id="heading-3">3. Swift 协议和 Objective-C 协议有什么区别？</h3>
-<span class="level">重点理解</span>
-<h4>回答总结</h4>
+<h3 id="heading-15" data-id="heading-15">3. 什么是逃逸闭包？什么时候要写 @escaping？</h3>
 <div class="summary-answer">
-<p><strong>主要区别是哪些类型能遵循，以及要不要和 Objective-C 互通。</strong> Swift 原生协议支持类、结构体和枚举，也能声明关联类型，让遵循者确定其中的具体类型。需要和 Objective-C 互通时，可以用 <code>@objc</code> 协议。这类协议只能由类遵循，成员用到的类型也要能被 Objective-C 表示。</p>
-<p>Swift 的协议扩展可以给要求提供默认实现，采用默认行为的类型直接用这份代码。<code>@objc optional</code> 允许遵循者省略被标记的成员，调用方可以用可选调用来处理成员缺失的情况。</p>
-</div>
-<h4>代码示例（看注释与结果）</h4>
-<pre><code class="language-swift">import Foundation
-
-protocol Drawable { func draw() }
-extension Drawable {
-    func draw() { print(&quot;默认绘制&quot;) } // 为 draw() 要求提供默认实现
-}
-struct Dot: Drawable {}
-Dot().draw() // 默认绘制
-
-@objc protocol Clickable: AnyObject {
-    @objc optional func click() // Button 可以不实现 click()
-}
-class Button: NSObject, Clickable {}
-let button: any Clickable = Button()
-button.click?() // 先检查方法是否存在；本例什么也不做</code></pre>
-<p><strong>补充示例：</strong>协议声明关联类型 Item，NumberSource 把它确定为 Int：</p>
-<pre><code class="language-swift">protocol Source {
-    associatedtype Item // 协议声明一个待确定的类型名称
-    func load() -&gt; Item
-}
-struct NumberSource: Source {
-    typealias Item = Int // typealias 给已有类型起别名，这里明确 Item 就是 Int
-    func load() -&gt; Int { 42 }
-}
-print(NumberSource().load()) // 42
-// @objc 协议不能直接声明这样的 associatedtype</code></pre>
-<h4>进一步理解</h4>
-<div class="understanding">
-<div class="explanation-item">
-<h5>有默认实现，和允许不实现，区别在哪里？</h5>
-<p>Dot 没写 draw()，但 Drawable 扩展已经写好默认代码，所以 Dot().draw() 能直接执行。Button 没写 optional click()，就可能没有任何 click 方法可执行。button.click?() 会先检查，有方法才调用，没有就跳过。Swift 原生协议不能直接给方法加 optional。</p>
+<p><strong>函数返回后仍可能被调用的闭包叫逃逸闭包。直接接收这种闭包的参数要加 <code>@escaping</code>。</strong></p>
+<p>普通闭包参数默认不逃逸。比如 <code>map</code> 会在返回前完成转换，而把回调存进属性、留到请求完成后再调用，就需要允许它逃逸。</p>
 </div>
 <div class="explanation-item">
-<h5>associatedtype 怎样让遵循者决定数据类型？</h5>
-<p>Source 要求 load() 返回数据，但先不确定数据是什么类型，于是用 associatedtype Item 给这个类型起一个名字。NumberSource 把 Item 定为 Int，load() 就返回 Int。关联类型决定方法使用哪种类型；枚举关联值则是某次创建枚举值时传入的具体数据。</p>
-</div>
-</div>
-<p class="pitfall"><strong>别答错：</strong>遵循 Swift 协议的类型没有自行实现协议要求的方法时，可以使用协议扩展提供的默认实现，例如 Dot 没有实现 draw()，仍能调用 Drawable 扩展中的 draw()；遵循 @objc 协议的类则可以不实现 optional 方法，例如 Button 没有实现 click()，调用 button.click?() 时会检查 click() 是否存在，不存在就跳过。</p>
-<p class="source-link">延伸核对：<a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/protocols/" target="_blank" rel="noopener noreferrer">Swift 官方文档 / 实现资料</a></p>
-</section>
-<section class="question" data-question="4">
-<h3 id="heading-4" data-id="heading-4">4. Swift 方法调用如何实现？四种派发怎么区分？</h3>
-<span class="level">重点理解</span>
-<h4>回答总结</h4>
-<div class="summary-answer">
-<p><strong>方法派发就是决定一次调用要执行哪份代码。</strong> 要判断用哪种派发，看方法是怎么声明的，也看调用时用的是什么类型。</p>
-<p><strong>静态派发</strong>是在编译时就选好要执行的方法。调用可重写的 Swift 类成员时，<strong>虚表派发</strong>会根据实际的类，从类的方法表里找到对应实现。</p>
-<p><strong>协议见证表派发</strong>用在通过协议类型或泛型约束调用协议要求时。Swift 可以通过见证表找到具体类型为这条要求选定的实现。只由协议扩展添加的方法，则按调用处能确定的类型在编译时选择。</p>
-<p><strong>Objective-C 消息派发</strong>由运行时根据接收者和方法选择器查找实现。Swift 调用 <code>@objc dynamic</code> 方法时会走这套机制。单独写 <code>@objc</code> 是让方法对 Objective-C 可见，Swift 侧的派发还要看方法声明和调用方式。</p>
-</div>
-<h4>代码示例（看注释与结果）</h4>
-<pre><code class="language-swift">import Foundation
-protocol Speaker { func speak() -&gt; String }
-class Animal {
-    func sound() -&gt; String { &quot;Animal&quot; }
-}
-class Dog: Animal, Speaker {
-    override func sound() -&gt; String { &quot;Woof&quot; }
-    final func speak() -&gt; String { &quot;Hello&quot; }
-}
-class Demo: NSObject {
-    @objc dynamic func run() { print(&quot;Running&quot;) }
-}
-let dog = Dog()
-print(dog.speak()) // Hello：final 不允许子类重写，编译器可直接调用
-let animal: Animal = dog
-print(animal.sound()) // Woof：实际对象是 Dog，查方法表找到 Dog.sound()
-let speaker: any Speaker = dog
-print(speaker.speak()) // Hello：协议见证表记录调用 Dog.speak()
-Demo().run() // Running：交给 Objective-C 运行时查找 run() 再执行</code></pre>
-<h4>进一步理解</h4>
-<div class="understanding">
-<div class="explanation-item">
-<h5>变量写成 Animal，为什么调用到了 Dog.sound()？</h5>
-<p>animal 虽然声明为 Animal，实际指向的却是 Dog 对象，sound() 又允许子类重写。Dog 的方法地址表中，这个方法对应的是 Dog.sound()，所以程序最终执行 Dog 的代码，输出 Woof。这张表叫虚函数表，调用时按方法对应的位置取地址，不必按名字一层层找父类。</p>
+<h4>闭包捕获变量后，读到的是哪个值？</h4>
+<p>默认捕获局部 <code>var</code> 时，闭包会读到调用时的值。写成 <code>[count]</code> 会保存创建闭包时的值。如果捕获的是对象，保存的仍是引用。</p>
 </div>
 <div class="explanation-item">
-<h5>换成 any Speaker，运行时怎么知道该调用哪个 speak()？</h5>
-<p>Speaker 规定有 speak()，Dog 负责提供实现。Dog 遵循 Speaker 时，编译器记录“Speaker.speak() 对应 Dog.speak()”，这张记录表叫协议见证表。speaker 声明为 any Speaker 时，程序仍能通过这张表找到 Dog.speak()。虚表处理父子类的重写，协议见证表处理类型怎样实现协议方法。</p>
+<h4>@autoclosure 和 @escaping 有什么区别？</h4>
+<p><code>@autoclosure</code> 把传入的表达式自动包装成无参数闭包，调用时才求值。比如 <code>name ?? loadName()</code> 只有在 <code>name</code> 为 <code>nil</code> 时才调用右边的函数。<code>@escaping</code> 则决定闭包能否在函数返回后继续使用。</p>
 </div>
-<div class="explanation-item">
-<h5>静态派发与 OC 消息派发，分别怎么找目标？</h5>
-<p>Dog 的 speak() 标记为 final，子类不能再改写；直接用 Dog 调用时，编译器已经能确定实现，不用再查表。Objective-C 的调用则把对象和 selector 交给运行时，由运行时找到 IMP，也就是实际方法代码的地址，再执行。Demo.run() 的 @objc dynamic 要求使用后一种方式。</p>
-</div>
-</div>
-<h4 id="viz-title-16">图示说明</h4>
-<figure class="review-viz dispatch-viz" aria-labelledby="viz-vtable-16">
-<figcaption class="viz-title" id="viz-vtable-16">Swift 类实例与类元数据</figcaption>
-<p class="viz-note">每个实例保存自己的存储属性。同一类型的实例共享一份类元数据。</p>
-<div class="dispatch-class-diagram">
-  <div class="dispatch-box" id="dispatch-object-16">
-    <div class="dispatch-box-title">原生 Swift 类实例</div>
-    <dl class="dispatch-box-fields">
-      <div><dt><code>metadata</code></dt><dd>指向实际类的元数据</dd></div>
-      <div><dt><code>refCounts</code></dt><dd>引用计数状态</dd></div>
-      <div><dt>存储属性</dt><dd>该实例自己的数据</dd></div>
-    </dl>
-  </div>
-  <div class="dispatch-arrow"><span><code>metadata</code> 指向</span></div>
-  <div class="dispatch-box" id="dispatch-metadata-16">
-    <div class="dispatch-box-title">类元数据<small><code>ClassMetadata</code></small></div>
-    <dl class="dispatch-box-fields">
-      <div><dt><code>Superclass</code></dt><dd>指向父类</dd></div>
-      <div><dt><code>Description</code></dt><dd>指向类的基础描述信息（类名、字段等）</dd></div>
-      <div><dt><code>vtable</code>（虚表）</dt><dd>直接嵌在类元数据里的方法地址表</dd></div>
-    </dl>
-  </div>
-  <div class="dispatch-arrow"><span>展开查看虚表里存放的方法地址</span></div>
-  <div class="dispatch-box" id="dispatch-vtable-16">
-    <div class="dispatch-box-title"><code>vtable</code> · 槽位与入口<small>每个槽位保存一个函数入口地址</small></div>
-    <dl class="dispatch-box-fields">
-      <div><dt><code>slot[0]</code></dt><dd>方法实现 A 的入口地址</dd></div>
-      <div><dt><code>slot[1]</code></dt><dd>方法实现 B 的入口地址</dd></div>
-      <div><dt>…</dt><dd>其余方法的入口地址</dd></div>
-    </dl>
-  </div>
-</div>
-</figure>
-
-<figure class="review-viz dispatch-viz" aria-labelledby="viz-objc-16">
-<figcaption class="viz-title" id="viz-objc-16">Objective-C 实例与运行时类</figcaption>
-<div class="dispatch-class-diagram">
-  <div class="dispatch-box">
-    <div class="dispatch-box-title">Objective-C 实例<small><code>objc_object</code> 对象头</small></div>
-    <dl class="dispatch-box-fields">
-      <div><dt><code>isa</code></dt><dd>用于定位实例所属的类</dd></div>
-      <div><dt>实例变量（如有）</dt><dd>存储在实例的对象头之后</dd></div>
-    </dl>
-  </div>
-  <div class="dispatch-arrow"><span>由 <code>isa</code> 定位</span></div>
-  <div class="dispatch-box">
-    <div class="dispatch-box-title">运行时类<small><code>objc_class</code></small></div>
-    <dl class="dispatch-box-fields">
-      <div><dt><code>isa</code></dt><dd>关联元类</dd></div>
-      <div><dt><code>superclass</code></dt><dd>指向父类</dd></div>
-      <div><dt><code>cache</code></dt><dd>方法缓存，记录 <code>SEL</code> 到 <code>IMP</code> 的映射</dd></div>
-      <div><dt><code>bits</code></dt><dd>类数据地址和标志位</dd></div>
-    </dl>
-  </div>
-  <div class="dispatch-arrow"><span><code>bits</code> 关联</span></div>
-  <div class="dispatch-box" id="dispatch-objc-16">
-    <div class="dispatch-box-title">Objective-C 类数据</div>
-    <dl class="dispatch-box-fields">
-      <div><dt>方法列表</dt><dd>保存 Objective-C 可见的实例方法</dd></div>
-      <div><dt>方法条目（<code>method_t</code>）</dt><dd>包含 <code>SEL</code>（方法标识）、类型编码和 <code>IMP</code>（实现地址）</dd></div>
-    </dl>
-  </div>
-</div>
-</figure>
-
-<figure class="review-viz dispatch-viz dispatch-paths" aria-labelledby="viz-dispatch-paths-16">
-<figcaption class="viz-title" id="viz-dispatch-paths-16">四种方法调用路径对比</figcaption>
-<div class="viz-lane" role="group" aria-labelledby="dispatch-static-flow-16">
-  <div class="viz-lane-title" id="dispatch-static-flow-16">1. 静态派发</div>
-  <div class="viz-flow dispatch-direct-flow">
-    <div class="viz-node"><strong>编译时直接确定目标</strong></div>
-    <span class="viz-arrow" aria-hidden="true">→</span>
-    <div class="viz-node viz-result"><strong>直接调用方法实现</strong></div>
-  </div>
-</div>
-<div class="viz-lane" role="group" aria-labelledby="dispatch-vtable-flow-16">
-  <div class="viz-lane-title" id="dispatch-vtable-flow-16">2. 虚表派发（可重写的类方法）</div>
-  <div class="dispatch-lookup">
-    <div class="viz-node"><span class="viz-label">对象实例</span><strong><code>metadata</code> 指针</strong></div>
-    <div class="dispatch-arrow dispatch-reference"><span>找到类</span></div>
-    <div class="viz-node"><span class="viz-label">实际类的元数据</span><strong><a href="#dispatch-vtable-16">定位虚表槽位</a></strong></div>
-    <div class="dispatch-arrow dispatch-reference"><span>读地址</span></div>
-    <div class="viz-node"><span class="viz-label">虚表槽位中的值</span><strong>方法实现的地址</strong></div>
-    <div class="dispatch-arrow dispatch-call"><span>间接调用</span></div>
-    <div class="viz-node viz-result"><strong>真实方法实现</strong></div>
-  </div>
-</div>
-<div class="viz-lane" role="group" aria-labelledby="dispatch-witness-flow-16">
-  <div class="viz-lane-title" id="dispatch-witness-flow-16">3. 协议见证表派发（通过协议调用）</div>
-  <div class="dispatch-lookup">
-    <div class="viz-node"><span class="viz-label">协议变量（存在容器）</span><strong>见证表指针</strong></div>
-    <div class="dispatch-arrow dispatch-reference"><span>找到表</span></div>
-    <div class="viz-node"><span class="viz-label">协议见证表</span><strong><a href="#speaker-witness-table">按协议要求定位槽位</a></strong><span class="viz-label">取出对应的函数地址</span></div>
-    <div class="dispatch-arrow dispatch-call"><span>间接调用</span></div>
-    <div class="viz-node"><span class="viz-label">槽位指向的函数</span><strong>桥接跳转函数（见证函数）</strong></div>
-    <div class="dispatch-arrow dispatch-call"><span>转发调用</span></div>
-    <div class="viz-node viz-result"><strong>真实方法实现</strong></div>
-  </div>
-</div>
-<div class="viz-lane" role="group" aria-labelledby="dispatch-objc-flow-16">
-  <div class="viz-lane-title" id="dispatch-objc-flow-16">4. Objective-C 消息派发（<code>@objc dynamic</code>）</div>
-  <div class="dispatch-lookup">
-    <div class="viz-node"><span class="viz-label">发起消息调用</span><strong><code>objc_msgSend</code></strong><span class="viz-label">传入对象与 <code>SEL</code></span></div>
-    <div class="dispatch-arrow dispatch-reference"><span>按 <code>isa</code> 查</span></div>
-    <div class="viz-node"><span class="viz-label">类的方法缓存</span><strong>先查 <code>cache</code></strong><span class="viz-label">命中则直接拿 <code>IMP</code></span></div>
-    <div class="dispatch-arrow dispatch-reference"><span>未命中时</span></div>
-    <div class="viz-node"><span class="viz-label">类与父类方法列表</span><strong><a href="#dispatch-objc-16">查找 <code>method_t</code></a></strong><span class="viz-label">匹配 <code>SEL</code> 取出 <code>IMP</code></span></div>
-    <div class="dispatch-arrow dispatch-call"><span>动态调用</span></div>
-    <div class="viz-node viz-result"><strong>真实 <code>IMP</code> 实现</strong></div>
-  </div>
-</div>
-<p class="viz-note">注：普通 <code>any</code> 协议变量会在内存中用一个固定大小的“存在容器”打包保存数据与见证表指针，详细结构见第 9 题。</p>
-</figure>
-<p class="pitfall"><strong>别答错：</strong>struct 通过协议调用方法时也可能查见证表；class 的 final 方法也可以直接调用，不能只看 struct 或 class 就判断。</p>
-<p class="source-link">延伸核对：<a href="https://github.com/swiftlang/swift/blob/main/docs/ABI/TypeMetadata.rst#class-metadata" target="_blank" rel="noopener noreferrer">Swift 类元数据</a> · <a href="https://github.com/apple-oss-distributions/objc4/blob/main/runtime/objc-runtime-new.h#L2432-L2440" target="_blank" rel="noopener noreferrer">Objective-C 类定义</a> · <a href="https://github.com/swiftlang/swift/blob/main/docs/ABI/TypeLayout.rst" target="_blank" rel="noopener noreferrer">Swift 存在容器</a></p>
-</section>
-<section class="question" data-question="5">
-<h3 id="heading-5" data-id="heading-5">5. async/await 和 GCD 有什么区别？await 会阻塞线程吗？</h3>
-<span class="level">重点理解</span>
-<h4>回答总结</h4>
-<div class="summary-answer">
-<p><strong><code>await</code> 本身不会阻塞线程，它表示任务在这里可能挂起。</strong> 如果结果还没准备好，任务实际挂起时会让出线程，结果就绪后再接着执行。调用能立即完成时，任务也可以直接往下走。</p>
-<p><code>async</code> 表示函数可以挂起，<code>await</code> 让调用方能按操作的先后关系写代码并拿到结果。GCD 主要负责把工作提交给队列。用 <code>DispatchQueue.async</code> 提交后，调用方可以继续执行，结果通常通过回调传回来。</p>
-<p>线程是否被占用，还要看正在执行的操作。在主 actor 上做耗时的同步工作，仍然会占用主线程。</p>
-</div>
-<h4>代码示例（看注释与结果）</h4>
-<pre><code class="language-swift">import Foundation
-import Dispatch
-
-// GCD：提交代码块，结果常通过回调传递
-// completion 会在全局队列调用；@Sendable 让编译器检查使用的外部变量
-func gcdName(completion: @escaping @Sendable (String) -&gt; Void) {
-    DispatchQueue.global().async {
-        completion(&quot;小明&quot;) // 这里的回调不保证在主线程
+<details class="advanced-note">
+<summary>看示例 · 同一个 count，为什么分别打印 2 和 1？</summary>
+<pre><code class="language-swift">final class Button {
+    var action: (() -&gt; Void)?
+    func bind(_ action: @escaping () -&gt; Void) {
+        self.action = action
     }
 }
 
-// async/await：用返回值表达后续结果
-func asyncName() async throws -&gt; String {
-    try await Task.sleep(for: .milliseconds(10)) // 等待时暂停任务，不占住线程
-    return &quot;小明&quot;
+let button = Button()
+var count = 1
+button.bind { print(count) }
+let snapshot = { [count] in print(count) }
+count = 2
+button.action?() // 2
+snapshot()       // 1</code></pre>
+<p class="source-link"><a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/closures/" target="_blank" rel="noopener noreferrer">Swift 语言指南</a></p>
+</details>
+</section>
+<section class="question" data-question="4">
+<h3 id="heading-11" data-id="heading-11">4. Optional 是什么？if let 和 guard let 怎么选？</h3>
+<div class="summary-answer">
+<p><strong><code>Optional</code> 表示一个值可能存在，也可能是 <code>nil</code>。只在有值的分支里使用它，选 <code>if let</code>。缺值就提前退出，有值就继续往下用，选 <code>guard let</code>。</strong></p>
+<p>有默认值时用 <code>??</code>。只想在有值时访问属性或方法，用 <code>?.</code>。对 <code>nil</code> 强制解包（<code>!</code>）会崩溃。</p>
+</div>
+<div class="explanation-item">
+<h4>空字符串会触发默认值吗？</h4>
+<p>不会。<code>""</code> 是一个存在的字符串，只有 <code>nil</code> 才会让 <code>??</code> 使用右边的默认值。</p>
+</div>
+<div class="explanation-item">
+<h4>is、as、as? 和 as! 怎么选？</h4>
+<p><code>is</code> 判断类型。编译器能确认的转换用 <code>as</code>。可能失败时用 <code>as?</code>，失败返回 <code>nil</code>，可以配合 <code>if let</code> 解包。<code>as!</code> 强制转换，失败会崩溃。</p>
+</div>
+<details class="advanced-note">
+<summary>看示例 · 区分未登录、缺少昵称和空昵称</summary>
+<pre><code class="language-swift">func greeting(id: Int?, name: String?) -&gt; String {
+    guard let id else { return "请登录" }
+    if let name, !name.isEmpty {
+        return "你好，" + name
+    }
+    return "用户" + String(id)
 }
-func demo() async throws {
-    let name = try await asyncName() // 可能暂停任务，等 asyncName() 返回
-    print(name) // 等调用返回后，继续执行
+
+print(greeting(id: nil, name: nil)) // 请登录
+print(greeting(id: 7, name: ""))    // 用户7
+let nickname: String? = ""
+print((nickname ?? "游客").isEmpty)  // true</code></pre>
+<p class="source-link"><a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/thebasics/" target="_blank" rel="noopener noreferrer">Swift 语言指南</a></p>
+</details>
+</section>
+<section class="question" data-question="5">
+<h3 id="heading-16" data-id="heading-16">5. 数组赋值时会复制所有元素吗？什么是写时复制？</h3>
+<div class="summary-answer">
+<p><strong>通常不会。两个数组可以先共用底层存储。要修改其中一个时，如果存储还在共享，才为它复制一份。这就是写时复制（COW）。</strong></p>
+<p>如果数组已经独占存储，且容量足够，通常可以直接修改。</p>
+</div>
+<div class="explanation-item">
+<h4>数组里装的是类实例，复制后对象也会复制吗？</h4>
+<p>不会。写时复制只保证数组本身能独立修改。替换副本中的元素不影响原数组，但修改两边共同引用的对象，两边都能看到变化。</p>
+</div>
+<div class="explanation-item">
+<h4>写时复制能保证线程安全吗？</h4>
+<p>不能。多个任务同时访问同一个数组变量，只要有写入，就需要用 <code>actor</code> 或锁保护它。</p>
+</div>
+<details class="advanced-note">
+<summary>看示例和图解 · 给 b 追加元素，a 会变吗？</summary>
+<pre><code class="language-swift">let a = [1, 2, 3]
+var b = a
+b.append(4)
+print(a) // [1, 2, 3]
+print(b) // [1, 2, 3, 4]</code></pre>
+<figure class="review-viz answer-diagram" aria-labelledby="viz-title-7">
+<figcaption class="viz-title" id="viz-title-7">Array 的值、共享缓冲区与写时复制</figcaption>
+<div class="diagram-section">
+  <div class="viz-lane-title">共享缓冲区期间向 b 追加元素</div>
+  <div class="diagram-grid">
+    <div class="diagram-panel">
+      <div class="viz-lane-title">赋值后 · <code>var b = a</code></div>
+      <div class="diagram-map">
+        <div class="viz-node">
+          <span class="viz-label">数组值</span>
+          <strong><code>a</code></strong>
+        </div>
+        <div class="viz-node">
+          <span class="viz-label">数组值</span>
+          <strong><code>b</code></strong>
+        </div>
+        <div class="dispatch-arrow diagram-edge dispatch-reference">
+          <span>引用</span>
+        </div>
+        <div class="dispatch-arrow diagram-edge dispatch-reference">
+          <span>引用</span>
+        </div>
+        <div class="viz-node diagram-span">
+          <span class="viz-label">共享的元素缓冲区</span>
+          <strong><code>[1, 2, 3]</code></strong>
+        </div>
+      </div>
+    </div>
+    <div class="diagram-panel">
+      <div class="viz-lane-title">写入后 · <code>b.append(4)</code></div>
+      <div class="diagram-map">
+        <div class="viz-node">
+          <span class="viz-label">数组值</span>
+          <strong><code>a</code></strong>
+        </div>
+        <div class="viz-node">
+          <span class="viz-label">数组值</span>
+          <strong><code>b</code></strong>
+        </div>
+        <div class="dispatch-arrow diagram-edge dispatch-reference">
+          <span>引用</span>
+        </div>
+        <div class="dispatch-arrow diagram-edge dispatch-reference">
+          <span>引用</span>
+        </div>
+        <div class="viz-node">
+          <span class="viz-label">原缓冲区</span>
+          <strong><code>[1, 2, 3]</code></strong>
+        </div>
+        <div class="viz-node viz-result">
+          <span class="viz-label">复制后追加的缓冲区</span>
+          <strong><code>[1, 2, 3, 4]</code></strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<p class="viz-note">独占且容量足够时通常可以直接写入。容量不足时，数组仍可能申请更大的缓冲区。</p>
+</figure>
+<p class="source-link"><a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/classesandstructures/" target="_blank" rel="noopener noreferrer">Swift 语言指南</a></p>
+</details>
+</section>
+<section class="question" data-question="6">
+<h3 id="heading-17" data-id="heading-17">6. map、compactMap 和 flatMap 有什么区别？</h3>
+<div class="summary-answer">
+<p><strong>对数组来说，<code>map</code> 逐项转换，<code>compactMap</code> 转换后去掉 <code>nil</code>，<code>flatMap</code> 把每项转换得到的序列拼成一个数组。</strong></p>
+<p>比如把字符串转成整数，要保留转换失败的位置用 <code>map</code>，只要成功的数字用 <code>compactMap</code>。合并多组数字用 <code>flatMap</code>。</p>
+</div>
+<div class="explanation-item">
+<h4>compactMap 会去掉 0 或空字符串吗？</h4>
+<p>不会。它只跳过返回 <code>nil</code> 的项，并把有值的结果解包。<code>0</code> 和 <code>""</code> 都会保留。</p>
+</div>
+<div class="explanation-item">
+<h4>Optional 的 map 和 flatMap 也一样吗？</h4>
+<p>可选值为 <code>nil</code> 时，两者都返回 <code>nil</code>。有值时，如果转换本身返回 <code>Int?</code>，用 <code>map</code> 会得到 <code>Int??</code>，用 <code>flatMap</code> 仍是 <code>Int?</code>。</p>
+</div>
+<details class="advanced-note">
+<summary>看示例 · 转数字、过滤失败项、合并数组</summary>
+<pre><code class="language-swift">let values = ["1", "x", "0"]
+let all = values.map { Int($0) }        // [Int?]
+print(all.count, all[1] == nil)         // 3 true
+print(values.compactMap { Int($0) })    // [1, 0]
+
+let groups = [[1, 2], [3]]
+print(groups.flatMap { $0 })            // [1, 2, 3]</code></pre>
+<p class="source-link"><a href="https://developer.apple.com/documentation/swift/sequence" target="_blank" rel="noopener noreferrer">Apple 开发者文档</a></p>
+</details>
+</section>
+<section class="question" data-question="7">
+<h3 id="heading-1" data-id="heading-1">7. 什么是面向协议编程？协议扩展有什么用？</h3>
+<div class="summary-answer">
+<p><strong>面向协议编程就是先用协议定义需要的能力，再让不同类型实现它。调用方只依赖协议，就能替换具体实现。</strong></p>
+<p>类、结构体和枚举都能遵循协议。用 <code>extension</code> 给协议要求提供默认实现，可以让多个类型共用一份代码。</p>
+</div>
+<div class="explanation-item">
+<h4>协议和继承怎么选？</h4>
+<p>只需要不同类型提供相同的能力，用协议。需要子类继承父类的存储属性和行为时，用继承。一个类型可以遵循多个协议，一个类只能有一个直接父类。</p>
+</div>
+<details class="advanced-note">
+<summary>看示例 · 游客和测试用户共用同一套调用代码</summary>
+<pre><code class="language-swift">protocol UserStore {
+    func loadName() -&gt; String
 }
-try await demo() // 把本题保存为独立 Swift 文件后，可以直接这样调用</code></pre>
-<h4>进一步理解</h4>
-<div class="understanding">
-<div class="explanation-item">
-<h5>await 等网络结果时，线程在做什么？</h5>
-<p>任务发出网络请求后，如果结果还没回来，可以在 await 处暂停。Swift 记下已经执行到哪里、后面需要哪些数据，线程就能先做别的工作。网络结果回来后，Swift 再安排任务接着执行。如果调用不需要等，任务也可以直接继续，所以看到 await 不代表一定暂停。</p>
+extension UserStore {
+    func loadName() -&gt; String { "游客" }
+}
+
+struct GuestStore: UserStore {}
+struct TestStore: UserStore {
+    func loadName() -&gt; String { "测试用户" }
+}
+
+func showName(_ store: any UserStore) {
+    print(store.loadName())
+}
+showName(GuestStore()) // 游客
+showName(TestStore())  // 测试用户</code></pre>
+<p class="source-link"><a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/protocols/" target="_blank" rel="noopener noreferrer">Swift 语言指南</a></p>
+</details>
+</section>
+<section class="question" data-question="8">
+<h3 id="heading-4" data-id="heading-4">8. Swift 方法调用是怎么实现的？四种派发有什么区别？</h3>
+<div class="summary-answer">
+<p><strong>方法派发就是决定调用哪一份实现。编译时能确定目标，就可以直接调用。需要在运行时决定，就通过查表或发送消息找到实现。</strong></p>
+<p><strong>① 静态派发</strong>　编译器直接确定要调用的方法。例如用具体类型调用 <code>final</code> 方法，子类不能重写它。</p>
+<p><strong>② 虚表派发（vtable）</strong>　调用类中可重写的实例方法时，通常根据对象的实际类型查虚表。即使变量声明为父类，实际对象是子类，也能调用子类重写的方法。</p>
+<p><strong>③ 协议见证表派发（witness table）</strong>　通过协议类型或泛型约束调用协议要求时，可以查见证表，找到具体类型为这个要求提供的实现。</p>
+<p><strong>④ Objective-C 消息派发</strong>　调用 <code>@objc dynamic</code> 方法时，Objective-C 运行时根据接收对象和方法名（<code>selector</code>）查找实现。</p>
 </div>
 <div class="explanation-item">
-<h5>为什么 async 函数也可能让界面卡顿？</h5>
-<p>给函数加 async，只是允许任务等待时暂停，不会让每行代码都去后台执行。如果函数在主 actor 上做大量同步计算，主线程仍会一直算，界面就会卡。在主 actor 中创建 Task {} 也可能继续在主 actor 上执行，包一层 Task 并不能把计算移走。同步读文件或用信号量等待，同样可能占住线程。</p>
+<h4>只写 @objc 就一定走消息派发吗？</h4>
+<p>不一定。<code>@objc</code> 让方法对 Objective-C 可见。加上 <code>dynamic</code> 后，Swift 调用这个方法也会走 Objective-C 消息派发。</p>
+</div>
+<details class="advanced-note">
+<summary>看示例和图解 · 同一个 Dog 对象，四种调用分别怎么找方法？</summary>
+<pre><code class="language-swift">import Foundation
+
+protocol Speaker { func speak() }
+class Animal: NSObject {
+    func sound() { print("动物叫") }
+}
+class Dog: Animal, Speaker {
+    final func speak() { print("你好") }
+    override func sound() { print("汪") }
+    @objc dynamic func run() { print("跑") }
+}
+
+let dog = Dog()
+let animal: Animal = dog
+let speaker: any Speaker = dog
+
+dog.speak()     // 你好，直接调用 final 方法
+animal.sound()  // 汪，实际对象是 Dog
+speaker.speak() // 你好，通过协议要求调用
+dog.run()       // 跑，通过 Objective-C 运行时调用</code></pre>
+<figure class="review-viz answer-diagram" aria-labelledby="dispatch-title">
+<figcaption class="viz-title" id="dispatch-title">四次调用怎么找到实现</figcaption>
+<div class="diagram-section diagram-grid">
+<div class="viz-node"><span class="viz-label">静态派发</span><strong>dog.speak() → Dog.speak()</strong></div>
+<div class="viz-node"><span class="viz-label">虚表派发</span><strong>animal.sound() → Dog 的虚表 → Dog.sound()</strong></div>
+<div class="viz-node"><span class="viz-label">协议见证表派发</span><strong>speaker.speak() → Dog 遵循 Speaker 的见证表 → Dog.speak()</strong></div>
+<div class="viz-node"><span class="viz-label">Objective-C 消息派发</span><strong>dog.run() → objc_msgSend → Dog.run()</strong></div>
+</div>
+<p class="viz-note"><code>dog.speak()</code> 和 <code>speaker.speak()</code> 都打印“你好”。前者直接知道类型是 <code>Dog</code>，后者通过协议找实现。如果编译器能推断出最终目标，优化时也可能把查表改成直接调用。</p>
+</figure>
+<p class="source-link"><a href="https://developer.apple.com/videos/play/wwdc2016/416/" target="_blank" rel="noopener noreferrer">Apple · Understanding Swift Performance</a> · <a href="https://docs.swift.org/latest/documentation/the-swift-programming-language/declarations/" target="_blank" rel="noopener noreferrer">Swift 语言指南 · dynamic</a></p>
+</details>
+<details class="advanced-note">
+<summary>进阶 · 协议见证表、值见证表与存在容器</summary>
+<div class="explanation-item">
+<h4 id="heading-9">any Speaker 怎样保存值并找到 speak()？</h4>
+<p>对普通、没有类约束的协议，存在容器保存值或指向它的地址、类型信息和协议见证表指针。协议见证表记录谁实现了 <code>speak()</code>。通过类型信息还能找到值见证表，它负责复制、销毁值等操作。</p>
+</div>
+</details>
+</section>
+<section class="question" data-question="9">
+<h3 id="heading-2" data-id="heading-2">9. 通过协议调用方法，为什么会执行扩展里的实现？</h3>
+<div class="summary-answer">
+<p><strong>关键看方法有没有写进协议声明。只写在协议扩展里，通过协议类型调用时，就会执行扩展里的版本。</strong></p>
+<p>如果方法写进了协议声明，Swift 会使用类型遵循协议时为它选定的实现。类型自己提供了匹配的实现，就可以通过协议调到它。</p>
 </div>
 <div class="explanation-item">
-<h5>GCD 的 async 与 Swift 的 async，为什么容易混淆？</h5>
-<p>DispatchQueue.async 的意思是“把这段代码交给队列，调用方先往下走”；Swift async 函数的意思是“执行途中允许暂停，等条件满足再继续”。后者让你在 await 后直接接着使用返回值，用 throws 处理错误，少写多层回调。具体在哪执行，仍要看队列、actor 和编译设置。</p>
+<h4>怎样让协议变量也调用类型自己的实现？</h4>
+<p>把方法写进协议声明，扩展里的默认实现可以保留。比如在下面的 <code>Greeter</code> 协议中加上 <code>func bye() -&gt; String</code>，<code>value.bye()</code> 就会返回“再见”。</p>
 </div>
+<div class="explanation-item">
+<h4>父类用了协议的默认实现，子类写同名方法能替换它吗？</h4>
+<p>通过协议调用时不能。父类遵循协议时已经选了扩展里的默认实现。要让子类重写，父类需要自己实现这个方法，子类再写 <code>override</code>。</p>
 </div>
-<h4>图示说明</h4>
+<details class="advanced-note">
+<summary>看示例 · 同一个人，换成协议类型后哪个方法变了？</summary>
+<pre><code class="language-swift">protocol Greeter { func hello() -&gt; String }
+extension Greeter {
+    func hello() -&gt; String { "默认问候" }
+    func bye() -&gt; String { "默认告别" }
+}
+struct Person: Greeter {
+    func hello() -&gt; String { "你好" }
+    func bye() -&gt; String { "再见" }
+}
+
+let person = Person()
+let value: any Greeter = person
+print(person.bye())  // 再见
+print(value.hello()) // 你好，hello 是协议要求
+print(value.bye())   // 默认告别，bye 只在扩展中声明</code></pre>
+<p class="source-link"><a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/protocols/" target="_blank" rel="noopener noreferrer">Swift 语言指南</a></p>
+</details>
+</section>
+<section class="question" data-question="10">
+<h3 id="heading-3" data-id="heading-3">10. Swift 协议和 Objective-C 协议有什么区别？</h3>
+<div class="summary-answer">
+<p><strong>Swift 原生协议可以由类、结构体和枚举遵循，还能声明关联类型。Objective-C 协议只能由类遵循，可以把方法声明为可选。</strong></p>
+<p>在 Swift 中需要和 Objective-C 互通时，给协议加 <code>@objc</code>。协议成员要能用 Objective-C 表示，不能直接声明 <code>associatedtype</code>。</p>
+</div>
+<div class="explanation-item">
+<h4>协议扩展的默认实现和 @objc optional 有什么区别？</h4>
+<p>有默认实现时，遵循者不自己写也能直接调用。<code>@objc optional</code> 允许方法完全不存在，写成 <code>delegate.didFinish?()</code> 就只在方法存在时调用。</p>
+</div>
+<div class="explanation-item">
+<h4>associatedtype 有什么用？</h4>
+<p>它让协议先给某个类型起个名字，再由遵循者确定具体类型。比如协议要求 <code>load()</code> 返回 <code>Item</code>，一个实现可以返回整数，另一个可以返回字符串。</p>
+</div>
+<details class="advanced-note">
+<summary>看示例 · 关联类型由谁决定？可选方法没实现会怎样？</summary>
+<pre><code class="language-swift">import Foundation
+
+protocol Source {
+    associatedtype Item
+    func load() -&gt; Item
+}
+struct NumberSource: Source {
+    func load() -&gt; Int { 42 } // 推断出 Item 是 Int
+}
+print(NumberSource().load()) // 42
+
+@objc protocol Delegate {
+    @objc optional func didFinish()
+}
+final class Page: NSObject, Delegate {}
+let delegate: any Delegate = Page()
+delegate.didFinish?() // Page 没实现，跳过调用</code></pre>
+<p class="source-link"><a href="https://docs.swift.org/latest/documentation/the-swift-programming-language/protocols/" target="_blank" rel="noopener noreferrer">Swift 语言指南 · 协议</a></p>
+</details>
+</section>
+<section class="question" data-question="11">
+<h3 id="heading-19" data-id="heading-19">11. 泛型、some 和 any 有什么区别？</h3>
+<div class="summary-answer">
+<p><strong>泛型 <code>T</code> 让同一段代码适用于多种类型，并保留类型关系。<code>some P</code> 作为返回值时隐藏一种固定的具体类型，<code>any P</code> 可以保存不同类型的值，只要它们都遵循协议 P。</strong></p>
+<p>例如 <code>(T) -&gt; T</code> 表示输入和输出类型相同。返回 <code>some P</code> 的普通函数各分支要返回同一种类型，而 <code>[any P]</code> 可以同时存放遵循 P 的用户和宠物。</p>
+</div>
+<div class="explanation-item">
+<h4>参数里的 some 和返回值里的 some 一样吗？</h4>
+<p>参数里的 <code>some P</code> 是泛型参数的简写，具体类型由调用方决定。返回值里的 <code>some P</code> 由函数实现决定。</p>
+</div>
+<div class="explanation-item">
+<h4>Any、AnyObject 和 any P 有什么区别？</h4>
+<p><code>Any</code> 可以保存任意类型的值，<code>AnyObject</code> 表示类实例，<code>any P</code> 要求值遵循协议 P。用泛型 <code>T</code> 还能要求参数和返回值保持同一类型。</p>
+</div>
+<details class="advanced-note">
+<summary>看示例 · 保留类型、隐藏类型、混合存放</summary>
+<pre><code class="language-swift">protocol Named { var name: String { get } }
+struct User: Named { let name: String }
+struct Pet: Named { let name: String }
+
+func identity&lt;T: Named&gt;(_ value: T) -&gt; T { value }
+func guest() -&gt; some Named { User(name: "游客") }
+
+let user: User = identity(User(name: "小明"))
+let list: [any Named] = [user, Pet(name: "小白")]
+print(guest().name)          // 游客
+print(list.map { $0.name }) // ["小明", "小白"]</code></pre>
+<p class="source-link"><a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/opaquetypes/" target="_blank" rel="noopener noreferrer">Swift 语言指南</a></p>
+</details>
+</section>
+<section class="question" data-question="12">
+<h3 id="heading-12" data-id="heading-12">12. 存储属性、计算属性和 lazy 有什么区别？</h3>
+<div class="summary-answer">
+<p><strong>存储属性直接保存值，计算属性每次读取都执行 getter。<code>lazy var</code> 是延迟初始化的存储属性，首次读取时才计算并保存初值。</strong></p>
+<p>比如商品单价和数量用存储属性，总价用计算属性。创建成本高、可能用不到的对象适合用 <code>lazy</code>。</p>
+</div>
+<div class="explanation-item">
+<h4>为什么 lazy 必须用 var？并发访问安全吗？</h4>
+<p>它可能在实例初始化结束后才得到初值，所以要用 <code>var</code>。多个线程同时首次访问实例的 <code>lazy</code> 属性时，Swift 不保证只初始化一次。<code>static let</code> 存储属性则保证只初始化一次。</p>
+</div>
+<div class="explanation-item">
+<h4>static 和 class 修饰方法或属性时有什么区别？</h4>
+<p>两者都用类型名访问。<code>static</code> 成员不能被子类重写。类中允许子类重写的类型方法和计算属性用 <code>class</code>，类型存储属性用 <code>static</code>。</p>
+</div>
+<div class="explanation-item">
+<h4>willSet 和 didSet 分别什么时候执行？</h4>
+<p><code>willSet</code> 在赋值前执行，可以读到新值 <code>newValue</code>。<code>didSet</code> 在赋值后执行，可以读到旧值 <code>oldValue</code>。</p>
+</div>
+<details class="advanced-note">
+<summary>看示例 · 数量变了，为什么两个总价不同？</summary>
+<pre><code class="language-swift">struct Order {
+    let price = 10
+    var count = 2
+    var total: Int { price * count }
+    lazy var firstTotal = price * count
+}
+
+var order = Order()
+print(order.firstTotal)              // 20
+order.count = 3
+print(order.total, order.firstTotal) // 30 20</code></pre>
+<p class="source-link"><a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/properties/" target="_blank" rel="noopener noreferrer">Swift 语言指南</a></p>
+</details>
+</section>
+<section class="question" data-question="13">
+<h3 id="heading-13" data-id="heading-13">13. 类的两阶段初始化是什么？为什么先初始化子类属性？</h3>
+<div class="summary-answer">
+<p><strong>第一阶段让所有存储属性都有初值，第二阶段再使用完整的实例做额外设置。</strong></p>
+<p>子类的指定初始化器先给自己新增的存储属性赋初值，再调用 <code>super.init</code> 初始化父类部分。这样父类完成第一阶段时，整个对象的属性都已就绪。</p>
+</div>
+<div class="explanation-item">
+<h4>便利初始化器和指定初始化器有什么区别？</h4>
+<p><code>convenience init</code> 用 <code>self.init</code> 调用本类的其他初始化器，最终要走到本类的指定初始化器。子类的指定初始化器再调用直接父类的指定初始化器。</p>
+</div>
+<div class="explanation-item">
+<h4>init?、throws 和 required init 分别表示什么？</h4>
+<p>初始化失败时，<code>init?</code> 返回 <code>nil</code>，<code>init(...) throws</code> 可以抛出具体错误。<code>required init</code> 要求子类也提供这个初始化器，可以继承或自行实现。</p>
+</div>
+<details class="advanced-note">
+<summary>看示例和图解 · Car 什么时候能读取 name？</summary>
+<pre><code class="language-swift">class Vehicle {
+    let name: String
+    init(name: String) { self.name = name }
+}
+class Car: Vehicle {
+    let seats: Int
+    init(name: String, seats: Int) {
+        self.seats = seats
+        super.init(name: name)
+        print(self.name)
+    }
+    convenience init() {
+        self.init(name: "家用车", seats: 4)
+    }
+}
+
+let car = Car()  // 家用车
+print(car.seats) // 4</code></pre>
+<figure class="review-viz answer-diagram" aria-labelledby="viz-title-4">
+<figcaption class="viz-title" id="viz-title-4">父子类的属性与两阶段初始化</figcaption>
+<div class="diagram-section">
+  <div class="viz-lane-title">同一个实例包含父子类各自声明的属性</div>
+  <div class="diagram-flow">
+    <div class="viz-node">
+      <span class="viz-label">子类</span>
+      <strong><code>Car</code></strong>
+      <dl class="diagram-fields">
+        <div><dt><code>seats</code></dt><dd>子类声明的存储属性</dd></div>
+      </dl>
+    </div>
+    <div class="dispatch-arrow diagram-edge dispatch-reference">
+      <span>继承</span>
+    </div>
+    <div class="viz-node">
+      <span class="viz-label">父类</span>
+      <strong><code>Vehicle</code></strong>
+      <dl class="diagram-fields">
+        <div><dt><code>name</code></dt><dd>父类声明的存储属性</dd></div>
+      </dl>
+    </div>
+  </div>
+</div>
+<div class="diagram-section">
+  <div class="viz-lane-title">第一阶段 · 依次给存储属性赋初值</div>
+  <div class="diagram-flow">
+    <div class="viz-node">
+      <span class="viz-label">Car.init</span>
+      <strong><code>seats = 4</code></strong>
+    </div>
+    <div class="dispatch-arrow diagram-edge dispatch-call">
+      <span>调用父类</span>
+    </div>
+    <div class="viz-node viz-result">
+      <span class="viz-label">Vehicle.init 为 name 赋初值</span>
+      <strong><code>super.init(name:)</code></strong>
+    </div>
+  </div>
+</div>
+<div class="diagram-section">
+  <div class="viz-lane-title">第二阶段 · 回到 Car 继续执行</div>
+  <div class="diagram-flow">
+    <div class="viz-node">
+      <span class="viz-label">父子类的属性均已初始化</span>
+      <strong><code>super.init</code> 返回</strong>
+    </div>
+    <div class="dispatch-arrow diagram-edge dispatch-call">
+      <span>继续执行</span>
+    </div>
+    <div class="viz-node viz-result">
+      <span class="viz-label">Car 可读取属性或调用实例方法</span>
+      <strong><code>print(self.name)</code></strong>
+    </div>
+  </div>
+</div>
+</figure>
+<p class="source-link"><a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/initialization/" target="_blank" rel="noopener noreferrer">Swift 语言指南</a></p>
+</details>
+</section>
+<section class="question" data-question="14">
+<h3 id="heading-18" data-id="heading-18">14. try、try? 和 try! 有什么区别？</h3>
+<div class="summary-answer">
+<p><strong>要处理或继续抛出错误，用 <code>try</code>。只关心能否拿到结果，用 <code>try?</code>，失败返回 <code>nil</code>。用 <code>try!</code> 时一旦抛错就会崩溃。</strong></p>
+<p>函数用 <code>throws</code> 声明可能抛错，用 <code>throw</code> 抛出具体错误。调用方可以用 <code>do-catch</code> 捕获，或在自己的 <code>throws</code> 函数里继续向上抛。</p>
+</div>
+<div class="explanation-item">
+<h4>抛错或提前 return 时，defer 还会执行吗？</h4>
+<p>会。只要已经执行到 <code>defer</code> 声明，离开当前作用域时就会执行里面的代码。同一作用域内，后声明的先执行。</p>
+</div>
+<div class="explanation-item">
+<h4>什么时候用 throws，什么时候用 Result？</h4>
+<p>调用时就要处理或向上传递错误，用 <code>throws</code>。需要暂存结果或通过回调传出去，用 <code>Result</code>，它用 <code>.success</code> 保存成功值，用 <code>.failure</code> 保存错误。</p>
+</div>
+<details class="advanced-note">
+<summary>看示例 · 输入无效时，先执行 defer 还是 catch？</summary>
+<pre><code class="language-swift">enum InputError: Error { case invalidNumber }
+func parse(_ text: String) throws -&gt; Int {
+    defer { print("结束解析") }
+    guard let n = Int(text) else {
+        throw InputError.invalidNumber
+    }
+    return n
+}
+
+do {
+    print(try parse("x"))
+} catch {
+    print("输入有误")
+}
+// 先打印“结束解析”，再打印“输入有误”</code></pre>
+<p class="source-link"><a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/errorhandling/" target="_blank" rel="noopener noreferrer">Swift 语言指南</a></p>
+</details>
+</section>
+<section class="question" data-question="15">
+<h3 id="heading-20" data-id="heading-20">15. Codable 怎么解析 JSON？字段缺失会怎样？</h3>
+<div class="summary-answer">
+<p><strong>让模型遵循 <code>Decodable</code>，用 <code>JSONDecoder</code> 把 JSON 数据转成模型。还需要编码时用 <code>Codable</code>，它包含 <code>Decodable</code> 和 <code>Encodable</code>。</strong></p>
+<p>自动解码时，字段缺失或为 <code>null</code>，可选属性得到 <code>nil</code>，必填属性会解码失败。字段类型不匹配时，即使属性可选也会失败。</p>
+</div>
+<div class="explanation-item">
+<h4>JSON 字段名和属性名不同怎么办？</h4>
+<p>用 <code>CodingKeys</code> 指定映射。比如写 <code>case userID = "user_id"</code>，解码器就会把 JSON 里的 <code>user_id</code> 读到 <code>userID</code>。</p>
+</div>
+<div class="explanation-item">
+<h4>给属性写了默认值，缺字段就能自动用它吗？</h4>
+<p>不一定。参与自动解码的非可选 <code>var</code> 即使有初值，缺字段仍会失败。要在缺字段或值为 <code>null</code> 时使用默认值，可以自己实现 <code>init(from:)</code>，用 <code>decodeIfPresent</code> 读取，再用 <code>??</code> 补上默认值。</p>
+</div>
+<details class="advanced-note">
+<summary>看示例 · 映射用户 ID，给缺失的昵称补默认值</summary>
+<pre><code class="language-swift">import Foundation
+
+struct User: Codable {
+    let userID: Int
+    let name: String?
+    enum CodingKeys: String, CodingKey {
+        case userID = "user_id"
+        case name
+    }
+}
+
+let data = Data(#"{"user_id":7}"#.utf8)
+let user = try JSONDecoder().decode(User.self, from: data)
+print(user.userID, user.name ?? "游客") // 7 游客</code></pre>
+<p class="source-link"><a href="https://developer.apple.com/documentation/foundation/encoding-and-decoding-custom-types" target="_blank" rel="noopener noreferrer">Apple 开发者文档</a></p>
+</details>
+</section>
+<section class="question" data-question="16">
+<h3 id="heading-5" data-id="heading-5">16. await 会阻塞线程吗？async/await 和 GCD 有什么区别？</h3>
+<div class="summary-answer">
+<p><strong><code>await</code> 本身不会阻塞线程。它标记任务可能暂停的位置。任务挂起时，线程可以去做别的事，等结果就绪后任务再继续。</strong></p>
+<p>Swift 的 <code>async/await</code> 让你按执行顺序写异步调用、接收返回值。GCD 的 <code>DispatchQueue.async</code> 把工作提交给队列，调用方可以继续往下执行。</p>
+</div>
+<div class="explanation-item">
+<h4>为什么写了 async，界面还是会卡？</h4>
+<p><code>async</code> 不保证切到后台线程。如果在主线程上同步处理大图片，即使代码写在异步函数里，也会占用主线程。</p>
+</div>
+<details class="advanced-note">
+<summary>看示例和图解 · 暂停任务后再返回结果</summary>
+<pre><code class="language-swift">func loadName() async throws -&gt; String {
+    try await Task.sleep(for: .milliseconds(10))
+    return "小明"
+}
+
+let name = try await loadName()
+print(name) // 小明</code></pre>
 <figure class="review-viz answer-diagram" aria-labelledby="viz-title-18">
 <figcaption class="viz-title" id="viz-title-18">await 挂起时的任务、执行器和线程</figcaption>
 <div class="diagram-section">
@@ -649,78 +892,30 @@ try await demo() // 把本题保存为独立 Swift 文件后，可以直接这�
 </div>
 <p class="viz-note"><code>await</code> 标记可能挂起的位置。在异步函数里调用阻塞式同步 API，仍会占住执行线程。</p>
 </figure>
-<p class="pitfall"><strong>别答错：</strong>不要在 Swift 并发任务里用信号量等待异步结果，这可能占住有限的工作线程。</p>
-<details class="advanced-note">
-<summary>进阶补充：非隔离 async 的执行位置</summary>
-<p>没有绑定到特定 actor 的 <code>async</code> 函数，具体在哪里执行会随 Swift 版本和编译设置变化：在 Swift 6.0 / 6.1 中，它默认会离开调用方所在的 actor，交给系统后台的公共调度池（通用执行器）去执行；而在 Swift 6.2 开启编译选项 <code>NonisolatedNonsendingByDefault</code> 后，为了避免普通异步工具函数无意间来回切换上下文，它会默认继续留在调用方原本的 actor 上执行——只有明确想让它切到后台并发执行时，才加上 <code>@concurrent</code>。不过无论哪种规则，都不能保证一定落在某一条固定编号的后台线程上。</p>
+<p class="source-link"><a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/concurrency/" target="_blank" rel="noopener noreferrer">Swift 语言指南</a></p>
 </details>
-<p class="source-link">延伸核对：<a href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0461-async-function-isolation.md" target="_blank" rel="noopener noreferrer">异步隔离提案 SE-0461</a> · <a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/concurrency/" target="_blank" rel="noopener noreferrer">Swift 官方文档 / 实现资料</a></p>
 </section>
-<section class="question" data-question="6">
-<h3 id="heading-6" data-id="heading-6">6. async let、TaskGroup、Task 有什么区别？怎么取消？</h3>
-<span class="level">重点理解</span>
-<h4>回答总结</h4>
+<section class="question" data-question="17">
+<h3 id="heading-6" data-id="heading-6">17. async let、TaskGroup 和 Task 怎么选？</h3>
 <div class="summary-answer">
-<p><strong>子任务数量固定时可以用 <code>async let</code>，需要运行时逐个添加时用 <code>TaskGroup</code>。</strong> 用 <code>await</code> 取得 <code>async let</code> 的结果。任务组按子任务完成的顺序产出结果。两种方式都由所在的作用域管理，离开作用域前会等子任务结束，父任务收到取消请求时也会把请求传给子任务。</p>
-<p>直接创建 <code>Task</code> 得到的是非结构化任务。创建它的任务即使结束或被取消，它也可以继续运行。需要等它完成或请求取消时，可以通过创建时拿到的任务句柄来做。</p>
-<p>取消是协作的。调用 <code>cancel()</code> 只是发出取消请求，任务可以检查状态后主动结束，也可以通过支持取消的 API 响应。等待任务结果时，如果任务抛了错，等待方也会收到这个错误。</p>
-</div>
-<h4>代码示例（看注释与结果）</h4>
-<pre><code class="language-swift">func fetch(_ id: Int) async throws -&gt; Int {
-    try Task.checkCancellation() // 已取消则抛 CancellationError
-    return id
-}
-func loadPair() async throws -&gt; Int {
-    async let a = fetch(1) // 固定数量的两个子任务
-    async let b = fetch(2)
-    let values = try await (a, b)
-    return values.0 + values.1
-}
-func loadMany() async -&gt; Int {
-    await withTaskGroup(of: Int.self) { group in
-        for id in 1...3 {
-            group.addTask { id } // 动态数量；结果按完成顺序收集
-        }
-        var sum = 0
-        for await value in group { sum += value }
-        return sum
-    }
-}
-func demo() async throws {
-    print(try await loadPair()) // 3
-    print(await loadMany())     // 6
-}
-try await demo()</code></pre>
-<p><strong>补充示例：</strong>下面创建一个含 <code>Task.sleep</code> 的非结构化任务，用返回的句柄 <code>handle</code> 请求取消，并等待任务退出。</p>
-<pre><code class="language-swift">let handle = Task {
-    do {
-        try await Task.sleep(for: .seconds(10)) // 等待期间收到取消请求时，会抛出 CancellationError
-        try Task.checkCancellation()           // 若已取消，抛 CancellationError
-        print("工作完成")
-    } catch is CancellationError {
-        print("收到取消，结束任务")
-    } catch {
-        print("其他错误", error)
-    }
-}
-handle.cancel()
-await handle.value // 等它实际退出；本例输出“收到取消，结束任务”</code></pre>
-<h4>进一步理解</h4>
-<div class="understanding">
-<div class="explanation-item">
-<h5>同时请求两份数据，为什么适合 async let？</h5>
-<p>页面固定要加载用户资料和订单，可以写两个 async let，再等待两份结果。要加载的数量由列表决定，就用 TaskGroup 在循环中添加子任务。这些子任务不能在对应代码块退出后还悄悄继续运行，退出前必须等它们结束。任务组先返回先完成的结果；需要保持列表顺序时，要把索引一起返回，最后按索引排序。</p>
+<p><strong>并发任务数量固定，用 <code>async let</code>。数量运行时才知道，用 <code>TaskGroup</code>。想从同步代码启动一个独立管理的异步任务，用 <code>Task { }</code>。</strong></p>
+<p>前两种都会在离开作用域前等子任务结束，父任务取消时也会通知子任务。任务组按完成顺序返回结果。<code>Task { }</code> 创建的是非结构化任务，需要时保存它的句柄，自己管理取消。</p>
 </div>
 <div class="explanation-item">
-<h5>为什么 cancel() 之后还需要 await？</h5>
-<p>cancel() 把任务标记为已取消，但任务当前执行的代码不会被强行打断。任务检查 Task.isCancelled，或调用 Task.checkCancellation()，才知道该退出；Task.sleep 等 API 也会响应取消。await handle.value 则让调用方等到任务确实结束。任务已经完成时，再 cancel() 也不会撤回已得到的结果。</p>
+<h4>调用 cancel() 后，任务会立刻停止吗？</h4>
+<p>不一定。<code>cancel()</code> 只发出取消请求。要确认任务结束，可以等待 <code>await handle.result</code>。任务要主动检查 <code>Task.isCancelled</code>、调用 <code>Task.checkCancellation()</code>，或使用支持取消的异步操作。</p>
 </div>
-<div class="explanation-item">
-<h5>离开函数后，Task {} 为什么还可能继续运行？</h5>
-<p><code>Task {}</code> 创建的是脱离当前作用域的“独立任务”：即使外层函数已经返回，或者当前父任务被取消了，它也不会自动停下来。因此需要自己用变量保存它返回的控制句柄 <code>handle</code>——调用 <code>handle.cancel()</code> 用来请求取消，调用 <code>await handle.value</code> 用来等待它跑完并拿到返回值。它虽然会继承创建位置的 actor 等上下文环境，但生命周期仍需要自行管理。</p>
-</div>
-</div>
-<h4>图示说明</h4>
+<details class="advanced-note">
+<summary>看示例和图解 · 同时加载两份数据</summary>
+<pre><code class="language-swift">func load(_ item: String) async throws -&gt; String {
+    try await Task.sleep(for: .milliseconds(10))
+    return item
+}
+
+async let profile = load("个人资料")
+async let orders = load("订单")
+let result = try await (profile, orders)
+print(result.0, result.1) // 个人资料 订单</code></pre>
 <figure class="review-viz answer-diagram" aria-labelledby="viz-title-19">
 <figcaption class="viz-title" id="viz-title-19">结构化任务、任务句柄与取消</figcaption>
 <div class="diagram-section">
@@ -781,93 +976,43 @@ await handle.value // 等它实际退出；本例输出“收到取消，结束�
   <p class="viz-note">创建者返回或被取消时，这个任务仍可继续，句柄可用于请求取消和等待结果。</p>
 </div>
 </figure>
-<p class="pitfall"><strong>别答错：</strong>结构化并发负责等待和取消子任务，不保证每个任务都各用一条线程。</p>
-<details class="advanced-note">
-<summary>进阶补充：退出作用域时，子任务怎样结束？</summary>
-<p>离开代码块时，如果 async let 的结果还没被等待，Swift 会先请求取消这个子任务，再等它结束。普通任务组正常退出时会等剩余任务做完；要提前请求取消，可以调用 group.cancelAll()。withThrowingTaskGroup 的闭包向外抛错时，也会先取消并等待剩余子任务。任务如果一直不响应取消，等待它结束的代码也不能及时退出。</p>
+<p class="source-link"><a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/concurrency/" target="_blank" rel="noopener noreferrer">Swift 语言指南</a></p>
 </details>
-<p class="source-link">延伸核对：<a href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0304-structured-concurrency.md" target="_blank" rel="noopener noreferrer">Swift 官方文档 / 实现资料</a></p>
 </section>
-<section class="question" data-question="7">
-<h3 id="heading-7" data-id="heading-7">7. actor、@MainActor、Sendable 各自解决什么问题？</h3>
-<span class="level">重点理解</span>
-<h4>回答总结</h4>
+<section class="question" data-question="18">
+<h3 id="heading-7" data-id="heading-7">18. actor、@MainActor 和 Sendable 分别解决什么问题？</h3>
 <div class="summary-answer">
-<p><strong><code>actor</code> 用来保护多个任务都要访问的可变状态。</strong> 同一个 actor 在同一时刻只执行一段访问其隔离状态的代码。如果一个方法在 <code>await</code> 处挂起了，其他任务可以在这期间进入 actor 并修改状态。恢复后，要重新确认之前依赖的条件还成立。</p>
-<p><strong><code>@MainActor</code></strong> 让代码和状态由主 actor 管理。在 iOS 上，这些代码在主线程执行，适合更新界面和管理 UI 状态。耗时的同步工作仍会占用主线程。</p>
-<p><strong><code>Sendable</code></strong> 表示某种类型的值可以安全地在任务或 actor 之间传递或共享。如果类型内部有共享的可变数据，就要自己做好同步。</p>
+<p><strong><code>actor</code> 让多个任务轮流访问它管理的可变数据。<code>@MainActor</code> 让界面更新在主线程执行。<code>Sendable</code> 表示值可以在任务或 actor 之间安全传递。</strong></p>
+<p>例如，账户余额交给 <code>actor</code> 管理，余额快照用遵循 <code>Sendable</code> 的结构体传递，最后在 <code>@MainActor</code> 上更新界面。</p>
 </div>
-<h4>代码示例（看注释与结果）</h4>
-<pre><code class="language-swift">actor Counter {
-    private var value = 0
-    func increment() -&gt; Int {
-        value += 1 // 没有 await，不会在加 1 的中途让另一个任务也来修改 value
-        return value
-    }
-}
-struct Snapshot: Sendable { let count: Int }
-
-@MainActor
-final class ScreenModel {
-    private(set) var title = &quot;0&quot;
-    func apply(_ snapshot: Snapshot) {
-        title = String(snapshot.count) // 在主 actor 上修改用于显示的 title
-    }
-}
-func demo() async {
-    let counter = Counter() // actor 是引用类型，赋值给另一个变量后仍指向同一个 Counter
-    let number = await counter.increment() // 请 Counter 执行 increment()，可能要等它安排执行
-    let snapshot = Snapshot(count: number)
-    let model = await ScreenModel()
-    await model.apply(snapshot)
-    print(await model.title) // 1
-}
-await demo()</code></pre>
-<p><strong>补充示例：</strong>Wallet 在等待授权后重新检查余额，避免两笔提款都通过最初检查后重复扣款：</p>
+<div class="explanation-item">
+<h4>actor 已经保护了余额，为什么扣款前还要再检查？</h4>
+<p>提款等待授权时，方法可能在 <code>await</code> 处挂起。此时其他任务可以进入同一个 actor 扣款。恢复执行后要重新检查余额，再扣款。</p>
+</div>
+<details class="advanced-note">
+<summary>看示例和图解 · 等待授权期间，余额可能变化</summary>
 <pre><code class="language-swift">actor Wallet {
     private var balance = 100
-    func withdraw(
-        _ amount: Int,
-        authorize: @Sendable () async -&gt; Bool
-    ) async -&gt; Bool {
-        guard amount &gt; 0, balance &gt;= amount else { return false }
-        guard await authorize() else { return false } // 等授权时可能暂停，其他提款也可能进来改余额
-        guard balance &gt;= amount else { return false } // 等待结束后，余额可能已变化，必须再检查
-        balance -= amount // 重新检查到扣减之间没有 await
+
+    func withdraw(_ amount: Int) async -&gt; Bool {
+        guard amount &gt; 0, balance &gt;= amount else {
+            return false
+        }
+        guard await authorize() else { return false }
+        guard balance &gt;= amount else { return false }
+        balance -= amount
+        return true
+    }
+
+    private func authorize() async -&gt; Bool {
+        await Task.yield() // 模拟等待授权
         return true
     }
 }
-// 若删掉第二次余额检查，两笔提款可能都通过第一次检查，最终把余额扣成负数。
-// @Sendable 让编译器检查 authorize 使用的外部变量，async 允许等待时暂停。
 
 let wallet = Wallet()
-async let firstWithdrawal = wallet.withdraw(80) {
-    try? await Task.sleep(for: .milliseconds(10)) // 模拟等待授权结果
-    return true
-}
-async let secondWithdrawal = wallet.withdraw(80) {
-    try? await Task.sleep(for: .milliseconds(10))
-    return true
-}
-let withdrawals = await (firstWithdrawal, secondWithdrawal)
-print([withdrawals.0, withdrawals.1].filter { $0 }.count) // 1：余额只够一笔
-// 哪一笔成功不保证；第二次检查确保不会两笔都扣款。</code></pre>
-<h4>进一步理解</h4>
-<div class="understanding">
-<div class="explanation-item">
-<h5>actor 是怎样保护共享计数器的？</h5>
-<p>两个任务都给普通共享变量加 1，可能同时读到 0，然后都写回 1，少算了一次。Counter 把 value 保存在 actor 中，increment() 从读取到加 1、写回，中间没有 await，不会在这段过程里让另一个任务也来改 value。外部代码必须按 actor 的规则访问。actor 不需要为每个对象单独创建一条线程。</p>
-</div>
-<div class="explanation-item">
-<h5>既然 actor 会串行访问，为什么提款还要检查两次余额？</h5>
-<p>余额是 100，两笔请求都想取 80。第一笔检查通过后 await 等授权，暂停期间第二笔也可能进来，看到余额仍是 100，也通过检查。等第一笔扣款后，第二笔继续执行时，之前检查的余额就已经不适用了。所以授权后要再检查，并在检查到扣款之间不再 await。允许任务暂停时执行同一 actor 中的其他工作，这种行为叫“重入”。</p>
-</div>
-<div class="explanation-item">
-<h5>@MainActor 与 Sendable 为什么不能互相替代？</h5>
-<p>两者解决的问题完全不同，不能互相替代：<code>@MainActor</code> 管的是<strong>“代码在哪执行”</strong>——它强制要求 <code>ScreenModel</code> 中 <code>title</code> 等状态的读写都在主线程（主 actor）上排队执行，避免后台线程直接改界面；而 <code>Sendable</code> 管的是<strong>“数据能不能安全跨任务传递”</strong>——它向编译器证明像 <code>Snapshot</code>（内部只有不可变的 <code>Int</code>）这样的值在多个并发任务之间传递或共享时，不会出现“一边写一边读”的数据竞争。</p>
-</div>
-</div>
-<h4>图示说明</h4>
+print(await wallet.withdraw(80)) // true
+print(await wallet.withdraw(80)) // false</code></pre>
 <figure class="review-viz answer-diagram" aria-labelledby="viz-title-20">
 <figcaption class="viz-title" id="viz-title-20">Actor 重入与余额检查</figcaption>
 <div class="diagram-section">
@@ -903,1045 +1048,8 @@ print([withdrawals.0, withdrawals.1].filter { $0 }.count) // 1：余额只够一
   </div>
 </div>
 </figure>
-<p class="pitfall"><strong>别答错：</strong>即使余额放在 actor 里，await 授权期间也可能有别的提款修改余额，扣钱前仍要重新检查。</p>
-<details class="advanced-note">
-<summary>进阶补充：Sendable 检查什么？</summary>
-<p>结构体的属性、枚举携带的数据都要符合相应的 Sendable 要求。普通类如果不依赖 actor 保护，常见做法是声明为 final，并只保存不可修改的 Sendable 属性。actor 可以安全地把引用传给其他任务，因为内部数据仍按 actor 的规则访问。<code>@Sendable</code> 用在闭包类型上，让编译器检查它捕获的内容；写 <code>@unchecked Sendable</code> 则表示由开发者自己保证安全，不会自动生成锁。</p>
+<p class="source-link"><a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/concurrency/" target="_blank" rel="noopener noreferrer">Swift 语言指南</a></p>
 </details>
-<p class="source-link">延伸核对：<a href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0461-async-function-isolation.md" target="_blank" rel="noopener noreferrer">异步隔离提案 SE-0461</a> · <a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/concurrency/" target="_blank" rel="noopener noreferrer">Swift 官方文档 / 实现资料</a></p>
-</section>
-<section class="question" data-question="8">
-<h3 id="heading-8" data-id="heading-8">8. Swift 实例对象、类、元类的内部结构是什么？</h3>
-<span class="level">进阶选学</span>
-<h4>回答总结</h4>
-<div class="summary-answer">
-<p><strong>实例保存自己的数据，同一类的实例共用类的运行时信息。</strong> 实例里有自己的存储属性，原生 Swift 类实例的对象头还带有类型和引用计数相关的信息。类元数据告诉运行时实例多大、属性放在哪里、父类是谁，并提供查找方法所需的信息。</p>
-<p>在 Objective-C 运行时里，类本身也是一个对象。类对象通过 <code>isa</code> 找到元类，运行时可以从元类查找类方法。Swift 的元类型用于在代码里表示类型本身，让类型也能作为值保存或传递。</p>
-</div>
-<h4>代码示例（看注释与结果）</h4>
-<pre><code class="language-swift">import Foundation
-import ObjectiveC
-
-class Person: NSObject {
-    var age = 18
-    @objc class func species() -&gt; String { &quot;Human&quot; }
-}
-let person = Person()         // 创建实例，保存 age 等实例数据
-let typeValue: Person.Type = Person.self // 表示 Person 类型的值，不会创建实例
-print(type(of: person) == typeValue) // true
-
-if let cls = object_getClass(person), // person 所属的类
-   let meta = object_getClass(cls) {  // 再查类对象所属的类，得到 OC 元类
-    print(class_isMetaClass(cls))     // false
-    print(class_isMetaClass(meta))    // true
-}
-print(Person.species()) // Human</code></pre>
-<h4>进一步理解</h4>
-<div class="understanding">
-<div class="explanation-item">
-<h5>创建两个 Person，会把方法代码也复制两份吗？</h5>
-<p>每次 Person() 都创建一个对象，各自保存 age，也各有管理对象所需的对象头。两个对象可以共用 Person 的类元数据和方法代码。类元数据记录这个类的实例有多大、属性放在哪里、有哪些方法地址；对象头中的类型信息让 Swift 能找到这份记录。</p>
-</div>
-<div class="explanation-item">
-<h5>Person.self 和 Person() 为什么不是同一种东西？</h5>
-<p>Person() 创建一个人，里面有这个人的 age；Person.self 表示“Person 这个类型”，不会创建人。可以用 Person.Type 的变量保存 Person.self，也可以把它传给需要类型的函数。Person.Type 还能保存 Person 的子类类型；Swift 把这种用于表示类型的类型叫“元类型”。</p>
-</div>
-<div class="explanation-item">
-<h5>Swift 元类型与 Objective-C 元类有什么区别？</h5>
-<p>Objective-C 里类也是对象。object_getClass(person) 先得到 Person 类对象；再对这个类对象调用 object_getClass，就得到 Person 的元类，里面保存 Objective-C 类方法的信息。Swift 的 Person.Type 则是代码里用来声明类型值的写法，两者不是同一概念，也不能据此判断 Swift 类型方法一定通过 Objective-C 调用。</p>
-</div>
-</div>
-<h4>图示说明</h4>
-<figure class="review-viz answer-diagram" aria-labelledby="viz-title-15">
-<figcaption class="viz-title" id="viz-title-15">Objective-C 对象层次</figcaption>
-<div class="diagram-section">
-  <div class="viz-lane-title">Objective-C · 沿 isa 看实例、类对象和元类</div>
-  <div class="diagram-flow">
-    <div class="viz-node">
-      <span class="viz-label">实例</span>
-      <strong><code>person</code></strong>
-      <dl class="diagram-fields">
-        <div><dt><code>age</code></dt><dd><code>18</code></dd></div>
-      </dl>
-    </div>
-    <div class="dispatch-arrow diagram-edge dispatch-reference">
-      <span><code>isa</code></span>
-    </div>
-    <div class="viz-node">
-      <span class="viz-label"><code>Person</code></span>
-      <strong>类对象</strong>
-      <dl class="diagram-fields">
-        <div><dt>方法列表</dt><dd>实例方法</dd></div>
-        <div><dt>是否元类</dt><dd><code>false</code></dd></div>
-      </dl>
-    </div>
-    <div class="dispatch-arrow diagram-edge dispatch-reference">
-      <span><code>isa</code></span>
-    </div>
-    <div class="viz-node">
-      <span class="viz-label"><code>Person</code></span>
-      <strong>元类</strong>
-      <dl class="diagram-fields">
-        <div><dt>方法列表</dt><dd>类方法 <code>species()</code></dd></div>
-        <div><dt>是否元类</dt><dd><code>true</code></dd></div>
-      </dl>
-    </div>
-  </div>
-  <p class="viz-note">两条 <code>isa</code> 连线分别对应示例中的 <code>object_getClass(person)</code> 和 <code>object_getClass(cls)</code>。</p>
-</div>
-</figure>
-<p class="pitfall"><strong>别答错：</strong>MemoryLayout&lt;Person&gt;.size 只算保存引用的空间，不会算上它指向的整个 Person 对象。</p>
-<details class="advanced-note">
-<summary>进阶补充：对象布局与 MemoryLayout</summary>
-<p>对象头和属性具体放在哪里，要看平台、父类及 Swift 的实现，不能根据图示手算固定位置。<code>MemoryLayout&lt;Person&gt;.size</code> 算的是“保存一个 Person 引用需要多少空间”，不会把这个引用指向的 Person 对象及其属性一起算进去。</p>
-</details>
-<p class="source-link">延伸核对：<a href="https://github.com/swiftlang/swift/blob/main/docs/ABI/TypeMetadata.rst" target="_blank" rel="noopener noreferrer">Swift 官方文档 / 实现资料</a></p>
-</section>
-<section class="question" data-question="9">
-<h3 id="heading-9" data-id="heading-9">9. Swift 协议内部是什么？见证表、存在容器怎么理解？</h3>
-<span class="level">进阶选学</span>
-<h4>回答总结</h4>
-<div class="summary-answer">
-<p><strong>理解协议的运行时结构，可以先分清方法怎么找、值怎么存。</strong> 协议描述符记录协议有哪些要求。协议见证表记录某个具体类型用哪些实现来满足这些要求。通过协议调用这些方法时，Swift 就能从表里找到要执行的实现。</p>
-<p>用没有类约束的普通 <code>any</code> 协议类型保存值时，Swift 会用一个固定大小的“打包盒”（即<strong>存在容器</strong>）来统一装下任意遵循该协议的值：盒子里既保存值本身（或它的堆内存地址），也记录着具体类型信息和协议见证表。只要值小到能放进盒子自带的缓冲区就直接存进去；放不下就另外分配一块内存保存，盒子里只记下地址。</p>
-<p>类型元数据标识具体类型，并关联值见证表。值见证表告诉 Swift 值占多少空间、怎样复制和销毁。带协议约束的泛型也可以用协议见证表调用协议要求，同时按泛型参数的具体类型传递值。</p>
-</div>
-<h4>代码示例（看注释与结果）</h4>
-<pre><code class="language-swift">protocol Speaker { func speak() -&gt; String }
-struct Dog: Speaker {
-    var age: Int
-    func speak() -&gt; String { &quot;Woof&quot; }
-}
-struct BigSpeaker: Speaker {
-    // 常见 64 位 Apple 平台上占 32 字节，容器内部 24 字节放不下
-    var a, b, c, d: Int
-    func speak() -&gt; String { &quot;Big&quot; }
-}
-let small: any Speaker = Dog(age: 1)
-let large: any Speaker = BigSpeaker(a: 1, b: 2, c: 3, d: 4)
-print(small.speak()) // Woof
-print(large.speak()) // Big：调用方不必知道容器里的具体类型
-
-func call&lt;T: Speaker&gt;(_ value: T) -&gt; String { value.speak() }
-// 输出 Woof：泛型函数直接接收 Dog，不用先装进 any Speaker 容器
-print(call(Dog(age: 2)))
-// 本例在常见 64 位 Apple 平台上为 40 字节，
-// 不包括 large 容器外单独分配的 BigSpeaker 内存
-print(MemoryLayout&lt;any Speaker&gt;.size)</code></pre>
-<h4>进一步理解</h4>
-<div class="understanding">
-<div class="explanation-item">
-<h5>只知道 any Speaker，为什么仍然能调用 speak()？</h5>
-<p>small 里存的是 Dog，large 里存的是 BigSpeaker，但变量都声明为 any Speaker。Swift 不只保存数据，还记下实际类型和 speak() 对应的实现。调用 small.speak() 时，就能用这些记录找到 Dog.speak()；复制或销毁 small 时，也知道该怎样处理里面的 Dog。保存这些内容的内存表示就叫“存在容器”。</p>
-</div>
-<div class="explanation-item">
-<h5>协议见证表和值见证表，为什么要分开？</h5>
-<p>协议见证表用于调用协议方法，例如找到 Dog 的 speak()。值见证表用于复制、销毁某种类型的值；Swift 通过类型元数据找到它。协议描述符则记录协议本身规定了什么。简单说，一张表告诉程序“调用哪份方法”，另一张表告诉程序“怎样复制和清理这个值”，协议描述符列出要求。</p>
-</div>
-<div class="explanation-item">
-<h5>值太大放不下，存在容器怎么办？</h5>
-<p>本例在常见 64 位 Apple 平台上，容器里用于直接放值的空间是 24 字节。Dog 只有一个 Int，可以放进去；BigSpeaker 有四个 Int，放不下，Swift 就把它保存到另一块内存，并在容器里记下地址。MemoryLayout 只计算容器自身的大小，不会再把那块单独分配的内存加进来。</p>
-</div>
-</div>
-<h4>图示说明</h4>
-<figure class="review-viz answer-diagram" aria-labelledby="viz-title-17">
-<figcaption class="viz-title" id="viz-title-17">存在容器的字段与两类见证表</figcaption>
-<div class="diagram-section">
-  <div class="viz-lane-title">普通非类约束协议的存在容器</div>
-  <div class="viz-node">
-    <span class="viz-label">本例在常见 64 位 Apple 平台上占 40 字节</span>
-    <strong><code>any Speaker</code></strong>
-    <dl class="diagram-fields">
-      <div><dt>值缓冲区 · 24 字节</dt><dd>内联保存值，或保存指向外部存储的指针</dd></div>
-      <div><dt>类型元数据指针 · 8 字节</dt><dd>指向实际类型的元数据</dd></div>
-      <div><dt>协议见证表指针 · 8 字节</dt><dd>指向实际类型对 Speaker 的协议见证表</dd></div>
-    </dl>
-  </div>
-</div>
-<div class="diagram-section">
-  <div class="viz-lane-title">内联值与外部存储</div>
-  <div class="diagram-grid">
-    <div class="diagram-panel">
-      <div class="viz-lane-title"><code>small</code></div>
-      <div class="viz-node viz-result">
-        <span class="viz-label">容器内部</span>
-        <strong><code>any Speaker</code></strong>
-        <dl class="diagram-fields">
-          <div><dt>值缓冲区</dt><dd><code>Dog(age: 1)</code></dd></div>
-        </dl>
-      </div>
-    </div>
-    <div class="diagram-panel">
-      <div class="viz-lane-title"><code>large</code></div>
-      <div class="viz-node">
-        <span class="viz-label">容器内部</span>
-        <strong><code>any Speaker</code></strong>
-        <dl class="diagram-fields">
-          <div><dt>值缓冲区</dt><dd>外部存储指针</dd></div>
-        </dl>
-      </div>
-      <div class="dispatch-arrow diagram-edge dispatch-reference">
-        <span>引用</span>
-      </div>
-      <div class="viz-node">
-        <span class="viz-label">容器外的值</span>
-        <strong><code>BigSpeaker</code></strong>
-        <dl class="diagram-fields">
-          <div><dt>存储属性</dt><dd><code>a, b, c, d</code></dd></div>
-        </dl>
-      </div>
-    </div>
-  </div>
-</div>
-<div class="diagram-section">
-  <div class="viz-lane-title">类型元数据指针用于找到值见证表</div>
-  <div class="diagram-flow">
-    <div class="viz-node">
-      <span class="viz-label">存在容器</span>
-      <strong>类型元数据指针</strong>
-    </div>
-    <div class="dispatch-arrow diagram-edge dispatch-reference">
-      <span>引用</span>
-    </div>
-    <div class="viz-node">
-      <strong>实际类型元数据</strong>
-    </div>
-    <div class="dispatch-arrow diagram-edge dispatch-reference">
-      <span>关联</span>
-    </div>
-    <div class="viz-node viz-result">
-      <span class="viz-label">提供复制和销毁值所需的操作</span>
-      <strong>值见证表</strong>
-    </div>
-  </div>
-</div>
-<div class="diagram-section">
-  <div class="viz-lane-title" id="speaker-witness-table">协议见证表指针用于查找方法实现</div>
-  <div class="diagram-flow">
-    <div class="viz-node">
-      <span class="viz-label">存在容器</span>
-      <strong>协议见证表指针</strong>
-    </div>
-    <div class="dispatch-arrow diagram-edge dispatch-reference">
-      <span>引用</span>
-    </div>
-    <div class="viz-node">
-      <span class="viz-label"><code>Dog: Speaker</code></span>
-      <strong>协议见证表</strong>
-      <dl class="diagram-fields">
-        <div><dt>协议要求</dt><dd><code>Speaker.speak()</code></dd></div>
-      </dl>
-    </div>
-    <div class="dispatch-arrow diagram-edge dispatch-call">
-      <span>调用</span>
-    </div>
-    <div class="viz-node viz-result">
-      <span class="viz-label">经见证入口调用</span>
-      <strong><code>Dog.speak()</code></strong>
-    </div>
-  </div>
-</div>
-</figure>
-<p class="pitfall"><strong>别答错：</strong>泛型函数可以直接接收具体类型的值，不需要先把它存进 any 变量；协议值也不一定另分配一块堆内存。</p>
-<details class="advanced-note">
-<summary>进阶补充：为什么本例的容器是 40 字节？</summary>
-<p>本例在常见 64 位 Apple 平台上，容器有 24 字节用于存值，再用 8 字节保存类型元数据的地址、8 字节保存协议见证表的地址，共 40 字节。这里一个地址占 8 字节。协议如果有 AnyObject 等限制，Swift 可以采用其他保存方式，因此不是所有 any 类型都固定占 40 字节。</p>
-</details>
-<p class="source-link">延伸核对：<a href="https://github.com/swiftlang/swift/blob/main/docs/ABI/TypeLayout.rst" target="_blank" rel="noopener noreferrer">Swift 官方文档 / 实现资料</a></p>
-</section>
-<section class="question" data-question="10">
-<h3 id="heading-10" data-id="heading-10">10. struct、class、enum 有什么区别？什么时候用？</h3>
-<span class="level">基础优先</span>
-<h4>回答总结</h4>
-<div class="summary-answer">
-<p><strong>选择 <code>struct</code>、<code>class</code> 还是 <code>enum</code>，先看数据该怎么用。</strong> 数据需要各自保存、各自修改时，用值类型的 <code>struct</code>。赋值或传参后，各自持有一份值。结构体如果保存了对象引用，复制该引用后仍然可能指向同一个对象。</p>
-<p>需要多处使用同一个对象、区分对象身份，或者需要继承时，用引用类型的 <code>class</code>。赋值和传参传的是引用，指向同一个对象的地方都能看到它的状态变化。</p>
-<p>需要表示几种互斥的状态时，用 <code>enum</code>。它也是值类型，每个值只属于其中一种情况，每种情况都可以带自己的数据。三种类型都可以定义属性和方法，也能遵循协议。</p>
-</div>
-<h4>代码示例（看注释与结果）</h4>
-<pre><code class="language-swift">struct Profile { var name: String }
-var a = Profile(name: &quot;小明&quot;)
-var b = a
-b.name = &quot;小红&quot;
-print(a.name) // 小明：修改 b 不影响 a
-
-class Account { var balance = 0 }
-let x = Account()
-let y = x
-// let 不允许 x、y 改指向别的对象，但可以修改这个对象的 var 属性
-y.balance = 100
-print(x.balance) // 100：x 和 y 指向同一对象
-print(x === y)   // true：比较是不是同一实例
-
-enum State {
-    case loading
-    case success(String) // 关联值：本次成功附带的数据
-    case failure(Int)
-}
-let state = State.success(&quot;加载成功&quot;)</code></pre>
-<h4>进一步理解</h4>
-<div class="understanding">
-<div class="explanation-item">
-<h5>值类型赋值后，为什么修改一份不会影响另一份？</h5>
-<p>执行 <code>var b = a</code> 后，a 和 b 各自保存一份 Profile。把 b.name 改成“小红”，a.name 仍然是“小明”。Swift 保证两份结构体的修改互不影响，但可以优化实际复制过程，不要求赋值时立即复制每个字节。</p>
-</div>
-<div class="explanation-item">
-<h5>结构体里保存类对象，还会完全互不影响吗？</h5>
-<p>如果 Profile 的一个属性保存 Account 对象，复制 Profile 时，Swift 复制的是指向 Account 的引用，不会再创建一个 Account。两份 Profile 仍可能使用同一个账户，所以修改账户余额后，两边都能读到新余额。如果只是把 b 中保存 Account 引用的属性改为指向一个新的 Account 对象，a 中的该属性仍然指向原来的 Account 对象。</p>
-</div>
-<div class="explanation-item">
-<h5>为什么修改结构体属性要写 mutating？</h5>
-<p>结构体和枚举的方法默认不能修改自己保存的属性。方法要改属性、给 self 重新赋值，或把枚举从一个 case 改成另一个 case，就要加 <code>mutating</code>，表示“调用这个方法会修改当前值”。调用方也要用 var 保存这个值。只修改属性所引用的 Account 对象、没有替换这个引用时，不需要 mutating。</p>
-</div>
-<div class="explanation-item">
-<h5>枚举的关联值和原始值分别有什么用？</h5>
-<p>关联值是创建枚举值时传进去的数据，例如 success 后面的“加载成功”，每次可以不同。原始值是声明 case 时确定的固定值，可用 <code>rawValue</code> 读取。前者用来保存这次状态附带的数据，后者用来对应接口中的固定编号或字符串。</p>
-</div>
-</div>
-<p class="pitfall"><strong>别答错：</strong>区分值类型和引用类型，先看赋值后修改会影响谁，不要直接判断它们一定放在栈还是堆。</p>
-<p class="source-link">延伸核对：<a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/classesandstructures/" target="_blank" rel="noopener noreferrer">Swift 官方文档 / 实现资料</a></p>
-</section>
-<section class="question" data-question="11">
-<h3 id="heading-11" data-id="heading-11">11. Optional 是什么？if let、guard let、?? 和类型转换怎么用？</h3>
-<span class="level">基础优先</span>
-<h4>回答总结</h4>
-<div class="summary-answer">
-<p><strong><code>Optional</code> 表示一个值可能存在，也可能不存在。</strong> 有值时包着原来的值，没有值时就是 <code>nil</code>。只在有值的分支里使用它，就用 <code>if let</code>。希望没有值时提前退出、有值时接着往下用，就用 <code>guard let</code>。</p>
-<p>需要一个默认值时用 <code>??</code>，左边是 <code>nil</code> 时才计算默认值。需要在对象有值时访问它的属性或方法，就用 <code>?.</code>，链上遇到 <code>nil</code> 就返回 <code>nil</code>。</p>
-<p><code>is</code> 用来检查类型，<code>as</code> 用于编译器能确认成立的转换，<code>as?</code> 尝试转换，失败会得到 <code>nil</code>。强制解包和 <code>as!</code> 都要求调用方保证能成功，失败会触发运行时错误。</p>
-</div>
-<h4>代码示例（看注释与结果）</h4>
-<pre><code class="language-swift">let nickname: String? = nil
-print(nickname ?? &quot;游客&quot;)       // 游客
-print(nickname?.count as Any) // nil：不会访问不存在的字符串
-
-func greet(_ input: String?) {
-    guard let name = input else {
-        print(&quot;没有名字&quot;)
-        return // 没有值就 return，后面的代码不再执行
-    }
-    print(name) // name 已经是 String，可以直接使用
-}
-greet(&quot;小明&quot;)
-
-let value: Any = &quot;Swift&quot;
-if let text = value as? String { // 转换失败得到 nil
-    print(text.count) // 5
-}
-print(value is String) // true，只检查类型
-// nickname!          // nil 没有值可取，这样写会崩溃，catch 不能处理</code></pre>
-<h4>进一步理解</h4>
-<div class="understanding">
-<div class="explanation-item">
-<h5>为什么空字符串与 nil 不能混为一谈？</h5>
-<p>昵称是 <code>""</code>，说明拿到了一个 String，只是里面没有字符；昵称是 nil，说明没有拿到字符串。用户清空输入框时可能得到空字符串，接口没返回昵称时可以用 nil 表示。页面可以分别处理：空字符串提示重新填写，nil 则显示默认昵称。</p>
-</div>
-<div class="explanation-item">
-<h5>用 ?? 会修改原变量吗？</h5>
-<p>表达式 <code>nickname ?? "游客"</code> 会返回用于显示的字符串。它不会修改 <code>nickname</code>。</p>
-</div>
-<div class="explanation-item">
-<h5>as? 为什么经常与 if let 一起出现？</h5>
-<p>value 声明为 Any，编译器不知道里面一定是字符串，不能直接调用字符串的方法。<code>value as? String</code> 先尝试把它当作 String，成功时返回包含字符串的 String?，失败时返回 nil。接着用 if let 取出字符串，就能安全访问 count。只想知道类型是不是 String，用 is 即可。</p>
-</div>
-</div>
-<p class="pitfall"><strong>别答错：</strong>guard let 取出的值可以在后面的代码中继续使用；if let 取出的值只在对应分支中使用。</p>
-<p class="source-link">延伸核对：<a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/optionalchaining/" target="_blank" rel="noopener noreferrer">Swift 官方文档 / 实现资料</a></p>
-</section>
-<section class="question" data-question="12">
-<h3 id="heading-12" data-id="heading-12">12. 存储属性、计算属性、lazy、static 和 class 怎么区分？</h3>
-<span class="level">基础优先</span>
-<h4>回答总结</h4>
-<div class="summary-answer">
-<p><strong>存储属性把值保存下来，计算属性在访问时执行代码。</strong> 读取计算属性时走 <code>getter</code>，如果它可写，赋值时走 <code>setter</code>。<code>lazy var</code> 也是存储属性，第一次访问时才生成并存下初值，之后直接使用存下来的值。</p>
-<p>想在属性被赋值时做处理，可以用 <code>willSet</code> 和 <code>didSet</code>，分别在写入前后执行。初始化器直接设置本类存储属性的初值时，这两个观察器不会执行。</p>
-<p><strong><code>static</code> 和 <code>class</code> 声明的是属于类型的成员。</strong> 需要类型存储属性，或者想固定实现，用 <code>static</code>。类的类型方法或计算属性需要让子类重写时，用 <code>class</code>。</p>
-</div>
-<h4>代码示例（看注释与结果）</h4>
-<pre><code class="language-swift">struct Meter {
-    var value = 1 {
-        didSet { print(&quot;旧值&quot;, oldValue, &quot;新值&quot;, value) }
-    }
-    var doubled: Int { value * 2 } // 计算属性，不单独保存结果
-    lazy var history = [0, 1]      // 第一次访问才初始化，必须是 var
-    static let unit = &quot;米&quot;         // 类型属性：Meter.unit
-}
-var meter = Meter()
-meter.value = 3         // 旧值 1 新值 3
-print(meter.doubled)    // 6
-print(meter.history)    // [0, 1]
-print(Meter.unit)       // 米
-
-class Vehicle {
-    static func category() -&gt; String { &quot;车辆&quot; }
-    class func name() -&gt; String { &quot;普通车&quot; }
-}
-class Car: Vehicle {
-    override class func name() -&gt; String { &quot;汽车&quot; }
-}
-print(Car.name())       // 汽车
-print(Car.category())   // 车辆：static 可以继承，但不能重写</code></pre>
-<p><strong>补充示例：</strong>前面的 <code>doubled</code> 只有 getter，省略了 <code>get { }</code>。这里补上可读写计算属性与 <code>willSet</code>：</p>
-<pre><code class="language-swift">struct Temperature {
-    var celsius = 0.0 {
-        willSet { print("准备写入", newValue) }
-        didSet { print("原来是", oldValue) }
-    }
-    var fahrenheit: Double {
-        get { celsius * 1.8 + 32 }
-        set { celsius = (newValue - 32) / 1.8 } // 改的是 celsius
-    }
-}
-var temperature = Temperature()
-temperature.fahrenheit = 212 // 准备写入 100.0；原来是 0.0
-print(temperature.celsius)   // 100.0</code></pre>
-<h4>进一步理解</h4>
-<div class="understanding">
-<div class="explanation-item">
-<h5>存储属性与计算属性，读取时到底有什么不同？</h5>
-<p>Meter 的 value 直接保存数值。doubled 没有另外保存一个结果，每次读取它，Swift 都执行 value * 2，所以 value 改成 3 后，doubled 返回 6。计算属性也能处理赋值：给 fahrenheit 设置 212 时，setter 把它换算成 100，再写入 celsius。</p>
-</div>
-<div class="explanation-item">
-<h5>lazy 为什么必须是 var？什么时候适合用？</h5>
-<p>有些对象创建比较费时，但页面不一定会用到，可以把属性声明为 lazy，等第一次访问时再创建。首次访问还要把创建结果存回属性，所以必须使用 var。后面再次读取时会直接返回已保存的值，不会因为其他属性变化而重新创建。</p>
-</div>
-<div class="explanation-item">
-<h5>willSet 和 didSet 各能看到什么？</h5>
-<p>执行 meter.value = 3 时，Swift 先运行 willSet：value 还是旧值，newValue 是即将写入的 3。写入后再运行 didSet：value 已经是 3，oldValue 保存之前的值。它们适合记录变化或触发刷新；如果要把传入值换算后保存，使用计算属性的 setter 更合适。初始化器直接给本类型的存储属性设置初值时，不会调用这两个观察器。</p>
-</div>
-<div class="explanation-item">
-<h5>static 和 class 为什么不通过实例访问？</h5>
-<p>每个 Meter 都有自己的 value，但“米”这个单位可以由所有 Meter 共用，所以写成 static let unit，用 Meter.unit 读取。Car 可以使用从 Vehicle 继承的 static category()，却不能替换它的实现。Vehicle 把 name() 声明为 class func，Car 就能用 override 改成自己的实现。</p>
-</div>
-</div>
-<p class="pitfall"><strong>别答错：</strong>lazy 的值创建后就会保存下来，不会因为其他属性变化而自动重新计算。</p>
-<details class="advanced-note">
-<summary>进阶补充：lazy 与类型存储属性的线程安全</summary>
-<p>多个线程同时第一次访问同一个 lazy 属性时，Swift 不保证只创建一次。static 存储属性则保证初始化只执行一次。不过，后面如果多个任务要修改 static var，或修改 static let 指向的对象，仍要安排好访问顺序，不能同时随意读写。</p>
-</details>
-<p class="source-link">延伸核对：<a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/properties/" target="_blank" rel="noopener noreferrer">Swift 官方文档 / 实现资料</a></p>
-</section>
-<section class="question" data-question="13">
-<h3 id="heading-13" data-id="heading-13">13. Swift 初始化器有哪些？两阶段初始化是什么？</h3>
-<span class="level">基础优先</span>
-<h4>回答总结</h4>
-<div class="summary-answer">
-<p><strong>类的两阶段初始化，先把整个对象的存储属性准备好，再做额外设置。</strong> 第一阶段由各级指定初始化器给自己负责的存储属性设置初值。子类先初始化自己新增的属性，再用 <code>super.init</code> 交给父类的指定初始化器。进入第二阶段后，才能读取实例属性、调用实例方法或把 <code>self</code> 传出去。</p>
-<p><code>convenience init</code> 给调用方提供另一种创建方式。它用 <code>self.init</code> 调用同一个类的其他初始化器，这条调用链最终要走到本类的指定初始化器。</p>
-<p>允许创建失败并返回 <code>nil</code> 时，用 <code>init?</code>。希望调用方知道失败原因，就让初始化器抛出错误。<code>required</code> 表示子类也要支持这个初始化器，可以直接继承，也可以按规则自己实现。</p>
-</div>
-<h4>代码示例（看注释与结果）</h4>
-<pre><code class="language-swift">class Vehicle {
-    var name: String
-    init(name: String) { self.name = name } // 指定初始化器
-    convenience init() {
-        self.init(name: &quot;默认车&quot;) // 便利初始化器调用指定初始化器
-    }
-}
-class Car: Vehicle {
-    var seats: Int
-    init(name: String, seats: Int) {
-        self.seats = seats      // ① Car 先设置自己的 seats
-        super.init(name: name)  // ② Vehicle 设置它负责的 name
-        print(self.name)       // ③ 现在可以读取属性、调用实例方法
-    }
-}
-let car = Car(name: &quot;小车&quot;, seats: 4)
-
-struct Age {
-    let value: Int
-    init?(_ value: Int) {
-        guard value &gt;= 0 else { return nil } // 年龄无效时不创建 Age，返回 nil
-        self.value = value
-    }
-}
-print(Age(-1) as Any) // nil</code></pre>
-<p><strong>补充示例：</strong>父类把初始化器标记为 <code>required</code> 后，子类也必须支持这个初始化器。BasicDevice 直接继承，Phone 则自行实现：</p>
-<pre><code class="language-swift">class Device {
-    let name: String
-    required init(name: String) { // 父类规定：所有子类都要支持这个创建方式
-        self.name = name
-    }
-}
-
-// 情况一：没有新增存储属性，也没有自己定义初始化器，自动继承
-class BasicDevice: Device {}
-let basic = BasicDevice(name: "基础设备") // 不必再写一份 init(name:)
-
-// 情况二：自己定义了指定初始化器，不能再自动继承父类指定初始化器
-class Phone: Device {
-    let storage: Int
-    init(name: String, storage: Int) {
-        self.storage = storage
-        super.init(name: name)
-    }
-    required init(name: String) { // 必须补上父类要求的创建方式；这里不写 override
-        self.storage = 128       // 子类决定该方式下自己的属性如何初始化
-        super.init(name: name)
-    }
-}
-let phone = Phone(name: "手机") // 使用 required init(name:)，容量为 128
-print(phone.name, phone.storage) // 手机 128</code></pre>
-<p>子类没有定义指定初始化器，且新增存储属性都有默认值时，会自动继承父类指定初始化器。BasicDevice 没有新增属性或初始化器，直接继承即可；Phone 定义了自己的指定初始化器，因此需要补写 required init(name:)。</p>
-<h4>进一步理解</h4>
-<div class="understanding">
-<div class="explanation-item">
-<h5>为什么要先初始化本类属性，再调用父类初始化器？</h5>
-<p>Car 有自己新增的 seats，还有从 Vehicle 继承的 name。Car 的指定初始化器先设置 seats，再调用 super.init，让 Vehicle 设置 name。两边的属性都准备好后，Car 才能读取 self.name 或调用实例方法。Car 如果要修改继承来的属性，也要等 super.init 返回，避免修改被父类的初始化代码覆盖。</p>
-</div>
-</div>
-<h4>图示说明</h4>
-<figure class="review-viz answer-diagram" aria-labelledby="viz-title-4">
-<figcaption class="viz-title" id="viz-title-4">父子类的属性与两阶段初始化</figcaption>
-<div class="diagram-section">
-  <div class="viz-lane-title">同一个实例包含父子类各自声明的属性</div>
-  <div class="diagram-flow">
-    <div class="viz-node">
-      <span class="viz-label">子类</span>
-      <strong><code>Car</code></strong>
-      <dl class="diagram-fields">
-        <div><dt><code>seats</code></dt><dd>子类声明的存储属性</dd></div>
-      </dl>
-    </div>
-    <div class="dispatch-arrow diagram-edge dispatch-reference">
-      <span>继承</span>
-    </div>
-    <div class="viz-node">
-      <span class="viz-label">父类</span>
-      <strong><code>Vehicle</code></strong>
-      <dl class="diagram-fields">
-        <div><dt><code>name</code></dt><dd>父类声明的存储属性</dd></div>
-      </dl>
-    </div>
-  </div>
-</div>
-<div class="diagram-section">
-  <div class="viz-lane-title">第一阶段 · 依次给存储属性赋初值</div>
-  <div class="diagram-flow">
-    <div class="viz-node">
-      <span class="viz-label">Car.init</span>
-      <strong><code>seats = 4</code></strong>
-    </div>
-    <div class="dispatch-arrow diagram-edge dispatch-call">
-      <span>调用父类</span>
-    </div>
-    <div class="viz-node viz-result">
-      <span class="viz-label">Vehicle.init 为 name 赋初值</span>
-      <strong><code>super.init(name:)</code></strong>
-    </div>
-  </div>
-</div>
-<div class="diagram-section">
-  <div class="viz-lane-title">第二阶段 · 回到 Car 继续执行</div>
-  <div class="diagram-flow">
-    <div class="viz-node">
-      <span class="viz-label">父子类的属性均已初始化</span>
-      <strong><code>super.init</code> 返回</strong>
-    </div>
-    <div class="dispatch-arrow diagram-edge dispatch-call">
-      <span>继续执行</span>
-    </div>
-    <div class="viz-node viz-result">
-      <span class="viz-label">Car 可读取属性或调用实例方法</span>
-      <strong><code>print(self.name)</code></strong>
-    </div>
-  </div>
-</div>
-</figure>
-<p class="pitfall"><strong>别答错：</strong>init? 失败时返回 nil；抛错初始化器可以告诉调用方具体为什么失败。</p>
-<p class="source-link">延伸核对：<a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/initialization/" target="_blank" rel="noopener noreferrer">Swift 官方文档 / 实现资料</a></p>
-</section>
-<section class="question" data-question="14">
-<h3 id="heading-14" data-id="heading-14">14. ARC 怎么工作？weak、unowned 和循环引用怎么处理？</h3>
-<span class="level">基础优先</span>
-<h4>回答总结</h4>
-<div class="summary-answer">
-<p><strong>ARC 根据强引用决定类实例什么时候释放。</strong> 编译器会在需要的地方插入增加和释放引用的操作。最后一个强引用消失时，对象会执行 <code>deinit</code>，然后被销毁。</p>
-<p><code>weak</code> 和 <code>unowned</code> 都不会延长对象的生命周期。对象可能先释放时用 <code>weak</code>，释放后读到的是 <code>nil</code>。能保证每次访问时对象都还在，才用 <code>unowned</code>，否则访问已释放的对象会触发运行时错误。</p>
-<p>循环引用是强引用绕成一圈，每一方都被圈内的另一方持有，导致引用计数降不到零。可以按双方的生命周期，把其中一条引用改成 <code>weak</code> 或 <code>unowned</code>，也可以在合适的时机主动清掉强引用。</p>
-</div>
-<h4>代码示例（看注释与结果）</h4>
-<pre><code class="language-swift">final class Page {
-    var onTap: (() -&gt; Void)?
-    func bind() {
-        onTap = { [weak self] in // 闭包不阻止 Page 释放
-            self?.refresh()     // Page 已释放就不调用
-        }
-        // onTap = { self.refresh() } // Page 保存闭包，闭包又强引用 Page，双方都无法释放
-    }
-    func refresh() { print(&quot;刷新&quot;) }
-    deinit { print(&quot;Page 释放&quot;) }
-}
-func demo() {
-    var page: Page? = Page()
-    weak var observer = page
-    page?.bind()
-    page?.onTap?() // 刷新
-    page = nil    // 本例没有其他强引用，Page 释放并执行 deinit
-    print(observer as Any) // nil：Page 释放后，这个弱引用自动变成 nil
-}
-demo()</code></pre>
-<p><strong>补充示例：</strong><code>unowned</code> 适合每次访问时都能保证对方还存在的情况；代理协议继承 AnyObject，才能用于 weak 属性：</p>
-<pre><code class="language-swift">protocol RefreshDelegate: AnyObject {
-    func didRefresh()
-}
-final class Loader {
-    weak var delegate: (any RefreshDelegate)? // 不阻止代理对象释放
-}
-
-final class Owner {
-    var card: Card?
-}
-final class Card {
-    unowned let owner: Owner // Card 不阻止 Owner 释放，访问前必须保证 Owner 还存在
-    init(owner: Owner) { self.owner = owner }
-}
-func showCardOwner() {
-    let owner = Owner()
-    owner.card = Card(owner: owner)
-    print(owner.card!.owner === owner) // true：此时 owner 仍然活着
-    // 不要把 card 留到 owner 销毁之后再经它访问 owner
-}
-showCardOwner()</code></pre>
-<h4>进一步理解</h4>
-<div class="understanding">
-<div class="explanation-item">
-<h5>ARC 的“自动”体现在哪里？编译期与运行时各做什么？</h5>
-<p>Swift 开发者不需要手动调用 retain 和 release。编译器根据引用的使用情况插入这些操作，程序运行时再执行它们，对象也在运行时释放。ARC 依靠强引用计数判断能否释放对象，不会扫描出循环引用再自动拆开。</p>
-</div>
-<div class="explanation-item">
-<h5>为什么外面的变量清空了，对象还没有释放？</h5>
-<p>Page 的 onTap 属性保存闭包，闭包又通过 self 保存 Page 的强引用。外部执行 page = nil 后，只是外部变量不再引用 Page；Page 和闭包还互相引用，所以仍然无法释放。把闭包里的 self 改成 weak，或在合适时机把 onTap 清空，就能断开其中一条强引用。</p>
-</div>
-<div class="explanation-item">
-<h5>为什么 [weak self] 能打断环，guard let self 又有什么作用？</h5>
-<p>[weak self] 让闭包使用 Page 时，不负责让 Page 一直存在。Page 释放后 self 自动变成 nil，self?.refresh() 就不再调用。guard let self 会先检查 Page 是否还存在，存在就把它保存为一个强引用，供后续代码使用。如果后续长时间等待异步结果，Page 也可能跟着这个强引用保留更久。</p>
-</div>
-<div class="explanation-item">
-<h5>weak 与 unowned 应该怎么选？</h5>
-<p>页面关闭后，网络回调仍可能到达，这时用 weak：页面已释放就跳过更新。unowned 要求每次访问时对方一定还存在，否则会崩溃。iOS 的 delegate 通常使用 weak；代理协议写 <code>: AnyObject</code>，表示只有类能遵循，才能把这种协议类型用作 weak 属性。</p>
-</div>
-</div>
-<h4>图示说明</h4>
-<figure class="review-viz answer-diagram" aria-labelledby="viz-title-5">
-<figcaption class="viz-title" id="viz-title-5">ARC 引用关系与实例释放</figcaption>
-<div class="diagram-section">
-  <div class="viz-lane-title">Page 通过 onTap 属性持有闭包</div>
-  <div class="diagram-grid">
-    <div class="diagram-panel">
-      <div class="viz-lane-title">默认捕获 self</div>
-      <div class="diagram-cycle">
-        <div class="viz-node">
-          <span class="viz-label">页面实例</span>
-          <strong><code>Page</code></strong>
-        </div>
-        <div class="diagram-ownership">
-          <div class="dispatch-arrow diagram-edge">
-            <span>强引用</span>
-          </div>
-          <div class="dispatch-arrow diagram-edge diagram-edge-back">
-            <span>强捕获</span>
-          </div>
-        </div>
-        <div class="viz-node">
-          <span class="viz-label">闭包</span>
-          <strong><code>onTap</code></strong>
-        </div>
-      </div>
-      <p class="viz-note"><code>page = nil</code> 移除外部强引用后，两者仍互相强引用。</p>
-    </div>
-    <div class="diagram-panel">
-      <div class="viz-lane-title"><code>[weak self]</code></div>
-      <div class="diagram-cycle">
-        <div class="viz-node">
-          <span class="viz-label">页面实例</span>
-          <strong><code>Page</code></strong>
-        </div>
-        <div class="diagram-ownership">
-          <div class="dispatch-arrow diagram-edge">
-            <span>强引用</span>
-          </div>
-          <div class="dispatch-arrow diagram-edge dispatch-reference diagram-edge-back">
-            <span>弱捕获</span>
-          </div>
-        </div>
-        <div class="viz-node">
-          <span class="viz-label">闭包</span>
-          <strong><code>onTap</code></strong>
-        </div>
-      </div>
-      <p class="viz-note"><code>page = nil</code> 移除最后一条强引用后，<code>Page</code> 释放。</p>
-    </div>
-  </div>
-</div>
-<p class="viz-note"><code>unowned</code> 引用允许对象释放。对象释放后，经该引用访问会触发运行时错误。</p>
-</figure>
-<p class="pitfall"><strong>别答错：</strong>weak 要用可选的 var，因为目标对象释放后 Swift 会把弱引用变量设为 nil；闭包中直接使用 self 时，闭包默认会强引用 self 指向的类实例。</p>
-<p class="source-link">延伸核对：<a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/automaticreferencecounting/" target="_blank" rel="noopener noreferrer">Swift 官方文档：自动引用计数</a> · <a href="https://developer.apple.com/videos/play/wwdc2021/10216/" target="_blank" rel="noopener noreferrer">WWDC21：ARC in Swift — Basics and beyond</a></p>
-</section>
-<section class="question" data-question="15">
-<h3 id="heading-15" data-id="heading-15">15. 闭包如何捕获变量？@escaping、@autoclosure 有什么用？</h3>
-<span class="level">基础优先</span>
-<h4>回答总结</h4>
-<div class="summary-answer">
-<p><strong>捕获让闭包能使用定义位置外层的变量。</strong> 默认捕获一个可变局部变量时，闭包和外部代码读写同一份变量。用捕获列表按值捕获时，闭包会记住自己创建时的值。值如果是类引用，保存的仍是指向原对象的引用。</p>
-<p>闭包默认用强引用持有捕获的对象。如果对象也持有这个闭包，就可能形成循环引用。对象可能先释放时可以用 <code>weak</code> 捕获，能保证每次访问时对象都还在才用 <code>unowned</code>。</p>
-<p><code>@escaping</code> 表示函数返回后，传进来的闭包仍然可以被调用。<code>@autoclosure</code> 会把传入的表达式包装成一个无参数闭包，只有真正调用这个闭包时，表达式才会求值。</p>
-</div>
-<h4>代码示例（看注释与结果）</h4>
-<pre><code class="language-swift">func demoCapture() {
-    var count = 1
-    let readLive = { count }           // 读取外面的 count，外部修改后能读到新值
-    let readSnapshot = { [count] in count } // 创建时保存当时的 1，不受后面 count 修改影响
-    count = 2
-    print(readLive())     // 2
-    print(readSnapshot()) // 1
-}
-demoCapture()
-
-func save(_ action: @escaping () -&gt; Void) -&gt; () -&gt; Void {
-    action // 允许返回，让调用者以后执行
-}
-let action = save { print(&quot;执行&quot;) }
-action()
-
-func log(_ enabled: Bool, _ text: @autoclosure () -&gt; String) {
-    if enabled { print(text()) } // 执行 text() 时才计算传入的表达式
-}
-log(false, String(1 + 2)) // 不执行 text()，也就不计算 String(1 + 2)</code></pre>
-<h4>进一步理解</h4>
-<div class="understanding">
-<div class="explanation-item">
-<h5>同一个 count，为什么一个闭包读到 2，另一个读到 1？</h5>
-<p>readLive 使用外面的 count，外部把 count 从 1 改成 2 后，readLive() 就返回 2。readSnapshot 写了 [count]，创建闭包时已经保存了当时的 1，之后仍返回 1。如果通过捕获列表按值保存的是类对象的引用，闭包保存的是创建时指向该对象的引用，不会另外创建一个类对象。</p>
-</div>
-<div class="explanation-item">
-<h5>什么情况下，闭包参数需要标记 @escaping？</h5>
-<p>下载函数接收一个完成闭包，把它保存起来，然后先返回；下载完成后再执行这个闭包。闭包需要在函数返回后继续使用，这就叫“逃逸”，参数要写 @escaping。这个标记只允许闭包被保存或返回，不会自动让它异步执行，也不会自动把 self 改为弱引用。</p>
-</div>
-<div class="explanation-item">
-<h5>@autoclosure 帮调用方省掉了什么？</h5>
-<p>普通写法需要传 <code>{ 表达式 }</code>，@autoclosure 允许调用方直接传表达式，编译器会补上这层闭包。上面代码中的 log 先检查 enabled，只有为 true 才调用 text() 计算日志内容。enabled 为 false 时，连表达式都不用计算。函数调用 text() 几次，表达式就计算几次。</p>
-</div>
-</div>
-<p class="pitfall"><strong>别答错：</strong>@escaping 允许闭包在函数返回后使用，不表示异步执行；@autoclosure 也不会自动切换到后台。</p>
-<details class="advanced-note">
-<summary>进阶补充：可选闭包参数</summary>
-<p>普通闭包参数默认只能在函数返回前使用，需要留到返回后再用时，加 @escaping。可选闭包参数 <code>action: (() -&gt; Void)?</code> 本来就允许保存到函数返回后使用，不需要也不能再加 @escaping。两者都不会自动把捕获的 self 变成弱引用。</p>
-</details>
-<p class="source-link">延伸核对：<a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/closures/" target="_blank" rel="noopener noreferrer">Swift 官方文档 / 实现资料</a></p>
-</section>
-<section class="question" data-question="16">
-<h3 id="heading-16" data-id="heading-16">16. Array 是值类型，为什么复制不一定很贵？COW 是什么？</h3>
-<span class="level">基础优先</span>
-<h4>回答总结</h4>
-<div class="summary-answer">
-<p><strong><code>Array</code> 赋值时可以先共用存放元素的空间，所以往往不用马上复制元素。</strong> 数组是值类型，两份数组的内容各自独立。一份数组要写入，而底层存储还被共用时，Swift 就会为它准备独立的存储并复制元素。这就是写时复制，也叫 COW。</p>
-<p>如果存储已经独占，而且容量足够，就可以直接在原来的空间里写。数组的元素如果是类引用，复制元素时复制的是引用，两边仍可能指向同一个对象。</p>
-<p>多个任务如果访问的是同一个可变数组变量，有一方写入时，仍要用同步或隔离来保护这份变量。</p>
-</div>
-<h4>代码示例（看注释与结果）</h4>
-<pre><code class="language-swift">let a = [1, 2, 3]
-var b = a       // a、b 可以先使用同一块存放元素的内存
-b.append(4)     // 先为 b 复制元素，再追加 4，不改动 a
-print(a)        // [1, 2, 3]
-print(b)        // [1, 2, 3, 4]
-
-final class Item { var name = &quot;旧&quot; }
-let first = [Item()]
-let second = first
-second[0].name = &quot;新&quot; // 改的是两份数组都指向的同一个 Item 对象
-print(first[0].name) // 新：复制数组时，没有另外创建 Item</code></pre>
-<h4>进一步理解</h4>
-<div class="understanding">
-<div class="explanation-item">
-<h5>复制数组后，为什么修改对象属性，两边都会变？</h5>
-<p>first 和 second 的第一个元素都指向同一个 Item 对象。second[0].name = "新" 修改的是这个对象，所以通过 first[0].name 也会读到“新”。复制数组不会顺便复制类对象。如果是把 second[0] 换成另一个 Item，才只会改变 second 的数组内容。</p>
-</div>
-<div class="explanation-item">
-<h5>有了 COW，是否就能放心并发修改数组？</h5>
-<p>COW 只负责在需要时复制元素，不负责安排多个任务谁先读、谁后写。两个任务同时读写同一个数组变量，仍可能出错，需要通过 actor、锁等方式控制访问。另外，追加元素时如果原来的内存已经放不下更多元素，即使没有其他数组使用它，也可能需要分配更大的内存。</p>
-</div>
-</div>
-<h4>图示说明</h4>
-<figure class="review-viz answer-diagram" aria-labelledby="viz-title-7">
-<figcaption class="viz-title" id="viz-title-7">Array 的值、共享缓冲区与写时复制</figcaption>
-<div class="diagram-section">
-  <div class="viz-lane-title">共享缓冲区期间向 b 追加元素</div>
-  <div class="diagram-grid">
-    <div class="diagram-panel">
-      <div class="viz-lane-title">赋值后 · <code>var b = a</code></div>
-      <div class="diagram-map">
-        <div class="viz-node">
-          <span class="viz-label">数组值</span>
-          <strong><code>a</code></strong>
-        </div>
-        <div class="viz-node">
-          <span class="viz-label">数组值</span>
-          <strong><code>b</code></strong>
-        </div>
-        <div class="dispatch-arrow diagram-edge dispatch-reference">
-          <span>引用</span>
-        </div>
-        <div class="dispatch-arrow diagram-edge dispatch-reference">
-          <span>引用</span>
-        </div>
-        <div class="viz-node diagram-span">
-          <span class="viz-label">共享的元素缓冲区</span>
-          <strong><code>[1, 2, 3]</code></strong>
-        </div>
-      </div>
-    </div>
-    <div class="diagram-panel">
-      <div class="viz-lane-title">写入后 · <code>b.append(4)</code></div>
-      <div class="diagram-map">
-        <div class="viz-node">
-          <span class="viz-label">数组值</span>
-          <strong><code>a</code></strong>
-        </div>
-        <div class="viz-node">
-          <span class="viz-label">数组值</span>
-          <strong><code>b</code></strong>
-        </div>
-        <div class="dispatch-arrow diagram-edge dispatch-reference">
-          <span>引用</span>
-        </div>
-        <div class="dispatch-arrow diagram-edge dispatch-reference">
-          <span>引用</span>
-        </div>
-        <div class="viz-node">
-          <span class="viz-label">原缓冲区</span>
-          <strong><code>[1, 2, 3]</code></strong>
-        </div>
-        <div class="viz-node viz-result">
-          <span class="viz-label">复制后追加的缓冲区</span>
-          <strong><code>[1, 2, 3, 4]</code></strong>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-<p class="viz-note">独占且容量足够时通常可以直接写入。容量不足时，数组仍可能申请更大的缓冲区。</p>
-</figure>
-<p class="pitfall"><strong>别答错：</strong>即使数组是值类型，多个任务读写同一个数组变量时，也要用 actor、锁等方式保护。</p>
-<details class="advanced-note">
-<summary>进阶补充：自己实现 COW 时要做什么？</summary>
-<p>自己实现 COW 时，修改数据前，要先确认保存数据的对象是否只有当前这一份强引用。能确认时直接修改；不能确认时，先把数据复制到新的对象，再修改新对象。<code>isKnownUniquelyReferenced(_:)</code> 可以做这项检查，但不会安排多个线程的访问顺序，不能代替锁或 actor。</p>
-</details>
-<p class="source-link">延伸核对：<a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/collectiontypes/" target="_blank" rel="noopener noreferrer">Swift 官方文档 / 实现资料</a></p>
-</section>
-<section class="question" data-question="17">
-<h3 id="heading-17" data-id="heading-17">17. map、compactMap、flatMap 有什么区别？</h3>
-<span class="level">基础优先</span>
-<h4>回答总结</h4>
-<div class="summary-answer">
-<p><strong>对序列来说，这三个方法都会逐项做转换，区别在于怎么收集结果。</strong> <code>map</code> 保留每一项的转换结果。<code>compactMap</code> 接收可能返回 <code>nil</code> 的转换，跳过 <code>nil</code>，把有值的结果解包后收集起来。<code>flatMap</code> 则把每一项转换成一个序列，再把这些序列拼在一起，展开一层。</p>
-<p>用在 <code>Optional</code> 上时，原来是 <code>nil</code> 就直接返回 <code>nil</code>。有值时，<code>map</code> 会把转换结果再包成一个可选值。如果转换本来就返回可选值，<code>flatMap</code> 会直接用这个结果。</p>
-</div>
-<h4>代码示例（看注释与结果）</h4>
-<pre><code class="language-swift">let input = [&quot;1&quot;, &quot;x&quot;, &quot;3&quot;]
-let a = input.map { Int($0) }        // [Int?]
-let b = input.compactMap { Int($0) } // [Int]
-print(a) // [Optional(1), nil, Optional(3)]
-print(b) // [1, 3]
-
-let groups = [[1, 2], [3]]
-print(groups.flatMap { $0 }) // [1, 2, 3]：把两个子数组的元素接起来
-
-let text: String? = &quot;x&quot;
-let nested: Int?? = text.map { Int($0) } // some(nil)
-let single: Int? = text.flatMap { Int($0) } // nil：不在转换结果外面再包一层 Optional</code></pre>
-<h4>进一步理解</h4>
-<div class="understanding">
-<div class="explanation-item">
-<h5>把字符串转成整数，为什么 map 会保留 nil？</h5>
-<p><code>map</code> 为每项保留一个结果，因此可以从 <code>nil</code> 的位置找到转换失败的输入。只需要有效结果时，用 <code>compactMap</code>。</p>
-</div>
-<div class="explanation-item">
-<h5>flatMap 的“展开一层”是什么过程？</h5>
-<p>列表页要把多个分组的条目合成一个数组时，可以用 <code>flatMap</code> 按顺序收集各组的元素。</p>
-</div>
-<div class="explanation-item">
-<h5>Optional 也有 flatMap，和拼数组是一回事吗？</h5>
-<p>text 是 String?，里面有 "x"。调用 text.map { Int($0) } 和 text.flatMap { Int($0) } 时，Optional.map 和 Optional.flatMap 都会执行闭包中的 Int("x")，转换失败得到 nil。Optional.map 还要在转换结果外面再包一层 Optional，所以得到 .some(nil)，类型是 Int??：原字符串存在，但数字转换失败。Optional.flatMap 直接返回转换得到的 nil，类型是 Int?。这里处理的是一个可选值，不是在合并数组。</p>
-</div>
-</div>
-<p class="pitfall"><strong>别答错：</strong>数组的 flatMap 可以合并子数组，Optional.flatMap 避免多包一层可选值；去掉数组转换结果中的 nil 用 compactMap。</p>
-<p class="source-link">延伸核对：<a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/collectiontypes/" target="_blank" rel="noopener noreferrer">Swift 官方文档 / 实现资料</a></p>
-</section>
-<section class="question" data-question="18">
-<h3 id="heading-18" data-id="heading-18">18. throws、try?、try!、Result 和 defer 怎么用？</h3>
-<span class="level">基础优先</span>
-<h4>回答总结</h4>
-<div class="summary-answer">
-<p><strong>错误在哪里处理，取决于哪一层知道失败后该怎么办。</strong> 函数用 <code>throws</code> 声明可能抛错，用 <code>throw</code> 抛出错误。调用方用 <code>try</code> 标记调用，可以用 <code>do-catch</code> 处理，也可以在自己的抛错函数里把错误继续传给上层。</p>
-<p>只关心有没有拿到值时，可以用 <code>try?</code>，失败就得到 <code>nil</code>。能保证成功时才用 <code>try!</code>，实际抛错会触发运行时错误。需要把结果保存起来或交给别的代码处理时，用 <code>Result</code>，成功时带上结果值，失败时带上错误。</p>
-<p><code>defer</code> 用来登记收尾工作。执行过这条声明后，只要离开当前作用域，无论是正常走完、提前返回还是抛错，都要运行这段代码。同一个作用域里，后登记的会先执行。</p>
-</div>
-<h4>代码示例（看注释与结果）</h4>
-<pre><code class="language-swift">enum InputError: Error { case invalidNumber }
-func parse(_ text: String) throws -&gt; Int {
-    guard let value = Int(text) else {
-        throw InputError.invalidNumber
-    }
-    return value
-}
-do {
-    let value = try parse(&quot;x&quot;)
-    print(value)
-} catch {
-    print(&quot;输入错误&quot;, error) // 进入这里
-}
-print((try? parse(&quot;x&quot;)) as Any) // nil，舍弃错误原因
-let result: Result&lt;Int, InputError&gt; = .failure(.invalidNumber)
-
-func finish() {
-    defer { print(&quot;最后&quot;) }
-    defer { print(&quot;其次&quot;) }
-    print(&quot;先执行&quot;)
-}
-finish() // 先执行 → 其次 → 最后</code></pre>
-<p><strong>补充示例：</strong>用 switch 处理 Result，分别取出成功值或错误：</p>
-<pre><code class="language-swift">switch result {
-case .success(let value):
-    print("成功", value)
-case .failure(let error):
-    print("失败", error) // 失败 invalidNumber
-}
-</code></pre>
-<h4>进一步理解</h4>
-<div class="understanding">
-<div class="explanation-item">
-<h5>try、try?、Result，应该根据什么选择？</h5>
-<p>parse("x") 无法得到整数，会抛出 invalidNumber。页面需要提示错误原因，就用 try 配合 do-catch；只需要判断是否成功，就用 try?，失败得到 nil。需要把结果交给回调、存进属性或稍后处理，可以用 Result 保存成功值或错误，再通过 switch 分别处理。try 只是标记可能抛错的调用，不会自己处理错误。</p>
-</div>
-<div class="explanation-item">
-<h5>为什么把收尾代码写进 defer 更可靠？</h5>
-<p>函数打开文件后，可能在多个地方 return，也可能抛错。把关闭文件写进 defer，就不用在每个出口重复写关闭操作。程序执行到 defer 时先记下这段代码，离开当前代码块时再执行。多个 defer 后写的先执行；如果提前返回、没有执行到某个 defer，那一段就不会被记下，也不会执行。</p>
-</div>
-<div class="explanation-item">
-<h5>为什么 try! 的失败不能交给 catch？</h5>
-<p>写 try! 就是告诉 Swift：“这次调用一定不会抛错。”实际抛错时，Swift 直接让程序崩溃，不会把错误交给外层 catch。网络失败、用户输入错误都可能正常发生，应让调用方处理，不能用 try! 假定成功。程序崩溃时，也不能指望 defer 一定执行。</p>
-</div>
-</div>
-<p class="pitfall"><strong>别答错：</strong>不要用 try! 处理网络失败、用户输入等正常业务失败。</p>
-<p class="source-link">延伸核对：<a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/errorhandling/" target="_blank" rel="noopener noreferrer">Swift 官方文档 / 实现资料</a></p>
-</section>
-<section class="question" data-question="19">
-<h3 id="heading-19" data-id="heading-19">19. 泛型、Any、some、any 分别解决什么问题？</h3>
-<span class="level">基础优先</span>
-<h4>回答总结</h4>
-<div class="summary-answer">
-<p><strong>这几个写法主要区别在于谁决定具体类型，以及调用方知道多少。</strong> 泛型由调用方确定具体类型，可以用约束规定这个类型必须支持的操作，也能保留参数和返回值之间的类型关系。</p>
-<p>返回值上的 <code>some</code> 由函数的实现方选择具体类型。普通函数的各个返回分支用同一种底层类型，调用方按声明里的协议来使用它。参数上的 <code>some</code> 是泛型参数的简写，具体类型由调用方决定。</p>
-<p><code>any</code> 协议类型可以装入不同具体类型的值，只要它们都遵循该协议，拿到值后就能通过协议接口来用。<code>Any</code> 可以装任意类型的值，需要使用具体类型的成员时，通常要先做类型转换。</p>
-</div>
-<h4>代码示例（看注释与结果）</h4>
-<pre><code class="language-swift">func identity&lt;T&gt;(_ value: T) -&gt; T { value }
-let number = identity(3) // 返回仍是 Int，不需要 as?
-print(number + 1)        // 4
-
-protocol Named { var name: String { get } }
-struct User: Named { var name: String }
-struct Book: Named { var name: String }
-func make() -&gt; some Named {
-    User(name: &quot;小明&quot;) // 这个函数始终返回 User
-}
-print(make().name)
-var current: any Named = User(name: &quot;小明&quot;)
-current = Book(name: &quot;Swift&quot;) // current 可以先保存 User，再改为保存 Book
-print(current.name)           // Swift
-
-func same&lt;T: Equatable&gt;(_ a: T, _ b: T) -&gt; Bool {
-    a == b // T 必须遵循 Equatable，因此可以使用 ==
-}
-print(same(1, 1)) // true；不能传 1 和 &quot;1&quot;</code></pre>
-<p><strong>补充示例：</strong><code>Any</code> 的类型转换与 <code>some</code> 参数。</p>
-<pre><code class="language-swift">let anything: Any = User(name: "小明")
-if let user = anything as? User {
-    print(user.name) // 小明：转换为 User 后，可以使用 User 的属性和方法
-}
-func showName(_ value: some Named) { // 类似 &lt;T: Named&gt;(_ value: T)
-    print(value.name)
-}
-showName(User(name: "小明"))
-showName(Book(name: "Swift")) // 参数类型由调用者选择</code></pre>
-<h4>进一步理解</h4>
-<div class="understanding">
-<div class="explanation-item">
-<h5>既然 Any 能装任何值，为什么还需要泛型？</h5>
-<p>identity 如果接收 Any、也返回 Any，调用方传入 3，拿回结果后还要转回 Int 才能做加法。改成 identity&lt;T&gt;(_: T) -&gt; T，编译器就知道返回值与传入值类型相同。T: Equatable 表示 T 必须支持 ==，函数才能比较两个 T；where 也可以用来写这类要求。</p>
-</div>
-<div class="explanation-item">
-<h5>some Named 与 any Named，谁决定里面的具体类型？</h5>
-<p><code>make()</code> 声明返回 <code>some Named</code>，表示具体返回哪种类型由函数内部决定，且每次只能固定返回同一种（这里是 <code>User</code>）——同一个函数里不能在另一条分支改为返回 <code>Book</code>，调用方只需要知道结果有 <code>Named</code> 规定的 <code>name</code>。而 <code>any Named</code> 变量相当于动态容器，可以先保存 <code>User</code>，之后再改成 <code>Book</code>；<code>[any Named]</code> 数组也可以同时混装这两种值。</p>
-</div>
-<div class="explanation-item">
-<h5>为什么隐藏类型后，不能直接使用所有专有成员？</h5>
-<p>Named 只规定 name，即使 User 还有 age，拿到 any Named 的代码也不能直接读 age，因为里面可能是 Book。要读 User 专有的属性，先用 as? User 尝试转换。some Named 同样只公开 Named 的接口，调用方不能因为知道函数内部用了 User，就直接访问 User 的其他成员。</p>
-</div>
-</div>
-<p class="pitfall"><strong>别答错：</strong>返回位置的 some 由函数实现决定具体类型；参数位置的 some 由调用方决定具体类型。</p>
-<details class="advanced-note">
-<summary>进阶补充：any 与泛型约束</summary>
-<p><code>same&lt;T: Equatable&gt;(_: T, _: T)</code> 中两个参数都是 T，所以调用方不能把 Int 和 String 一起传入。两个 any Equatable 变量却可能一个保存 Int、一个保存 String，不能直接用 == 比较。函数需要两个参数类型相同时，用泛型把这个要求写出来。</p>
-</details>
-<p class="source-link">延伸核对：<a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/opaquetypes/" target="_blank" rel="noopener noreferrer">Swift 官方文档 / 实现资料</a></p>
-</section>
-<section class="question" data-question="20">
-<h3 id="heading-20" data-id="heading-20">20. Codable 怎么把 JSON 转成模型？自动合成有什么坑？</h3>
-<span class="level">基础优先</span>
-<h4>回答总结</h4>
-<div class="summary-answer">
-<p><strong>读入 JSON 时，用 <code>JSONDecoder</code> 把数据解码成模型，模型要遵循 <code>Decodable</code>。</strong> 写出 JSON 时，用 <code>JSONEncoder</code>，模型要遵循 <code>Encodable</code>。<code>Codable</code> 是这两个协议的组合。</p>
-<p>参与转换的属性类型满足相应要求时，编译器通常可以自动生成实现。用 <code>CodingKeys</code> 可以指定哪些属性参与转换，也可以指定属性对应的 JSON 字段名。</p>
-<p>自动解码时，字段缺失或值为 <code>null</code>，可选属性会得到 <code>nil</code>，必需的非可选属性会解码失败。字段值的类型不对，即使属性是可选的，也会失败。</p>
-<p>参与自动解码的 <code>var</code> 写了初值，缺字段时依然按解码规则处理。希望缺字段或遇到 <code>null</code> 时用默认值，就自己写 <code>init(from:)</code>，用 <code>decodeIfPresent</code> 读取，再用 <code>??</code> 补上默认值。</p>
-</div>
-<h4>代码示例（看注释与结果）</h4>
-<pre><code class="language-swift">import Foundation
-struct User: Codable {
-    let id: Int
-    let name: String
-    let nickname: String?
-    enum CodingKeys: String, CodingKey {
-        case id, nickname
-        case name = &quot;display_name&quot; // Swift 属性名 ↔ JSON 字段名
-    }
-}
-let data = Data(#&quot;{&quot;id&quot;:1,&quot;display_name&quot;:&quot;小明&quot;}&quot;#.utf8)
-do {
-    let user = try JSONDecoder().decode(User.self, from: data)
-    print(user.name) // 小明
-    print(user.nickname as Any) // nil：可选字段缺失
-    let encoded = try JSONEncoder().encode(user)
-    print(String(decoding: encoded, as: UTF8.self))
-} catch {
-    print(&quot;编解码失败&quot;, error) // 类型不匹配等错误进入这里
-}</code></pre>
-<p><strong>补充示例：</strong>Settings 自行实现解码，在缺字段或 null 时使用默认值 3：</p>
-<pre><code class="language-swift">struct Settings: Decodable {
-    var retries: Int
-    enum CodingKeys: String, CodingKey { case retries }
-    init(from decoder: any Decoder) throws {
-        let container = try decoder.container(keyedBy: CodingKeys.self)
-        retries = try container.decodeIfPresent(Int.self, forKey: .retries) ?? 3
-    }
-}
-for json in [#"{}"#, #"{"retries":null}"#, #"{"retries":"bad"}"#] {
-    do {
-        let value = try JSONDecoder().decode(Settings.self, from: Data(json.utf8))
-        print(value.retries) // 缺键、null：都输出 3
-    } catch {
-        print("类型不匹配，仍然失败") // 字符串 "bad" 不能解为 Int
-    }
-}</code></pre>
-<p class="pitfall"><strong>别答错：</strong>可选属性允许字段缺失或为 null，但字段类型不对时，解码仍会失败。</p>
-<details class="advanced-note">
-<summary>进阶补充：属性初值与类继承</summary>
-<p>已有初值的 let 属性不能再次赋值，编译器自动生成的解码代码会保留这个初值。有默认值、又没有列进 CodingKeys 的属性，也可以保留默认值；这与需要从 JSON 读取的 var 属性不同。另外，子类直接继承父类的 Codable 编解码实现时，继承的实现只处理父类中参与编解码的属性，不会自动处理子类新增的属性；子类新增属性的编解码逻辑需要自行编写。</p>
-</details>
-<p class="source-link">延伸核对：<a href="https://developer.apple.com/documentation/foundation/encoding-and-decoding-custom-types" target="_blank" rel="noopener noreferrer">Swift 官方文档 / 实现资料</a></p>
 </section>
 </div></div></article> <!----><!----><!----><!----><!----></div> <div id="sidebar-container" class="sidebar article-sidebar" data-v-4ed317c2 data-v-61fb5e44><div class="sidebar-block author-block author-block-container pure" data-v-7e7e812a data-v-1902877e data-v-4ed317c2><a href="/user/4213782311876343/posts" target="_blank" rel="" class="jj-link user-item item" data-v-65b50b51 data-v-1902877e><div class="avatar jj-avatar avatar" data-v-03256cc6 data-v-1902877e><img loading="eager" src="assets/avatar.awebp" alt="avatar" class="lazy avatar-img immediate" data-v-5244ef91 data-v-03256cc6> </div> <div class="info-box" style="visibility:hidden;" data-v-65b50b51 data-v-1902877e><span to="[object Object]" blank="true" class="username" data-v-292f6e48 data-v-1902877e><span class="name" style="max-width:128px;" data-v-292f6e48>
     会飞的金鱼
@@ -1953,7 +1061,26 @@ for json in [#"{}"#, #"{"retries":null}"#, #"{"retries":"bad"}"#] {
         372k
       </div> <div data-v-65b50b51 data-v-1902877e>阅读</div></a> <a href="/user/4213782311876343/followers" target="_blank" rel="" class="jj-link stat-item item" data-v-65b50b51 data-v-1902877e><div class="count" style="display:none;" data-v-65b50b51 data-v-1902877e>
         473
-      </div> <div data-v-65b50b51 data-v-1902877e>粉丝</div></a></div> <div class="operate-btn hidden" style="position:relative;z-index:2;min-height:36px;" data-v-7e7e812a data-v-1902877e><!----><!----><!----></div> <!----></div> <div class="sticky-block-box" data-v-4ed317c2><nav class="article-catalog catalog-block local-catalog" data-local-catalog="true" data-v-6239701c data-v-16ed86c3 data-v-4ed317c2><div class="catalog-title" data-v-6239701c><div data-v-6239701c>目录</div> <div class="direction" data-v-6239701c><div class="word" data-v-6239701c>收起</div> <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-rotate" data-v-6239701c data-v-6239701c><g id="&amp;#229;&amp;#177;&amp;#149;&amp;#229;&amp;#188;&amp;#128;" data-v-6239701c data-v-6239701c><path id="&amp;#232;&amp;#183;&amp;#175;&amp;#229;&amp;#190;&amp;#132;" fill-rule="evenodd" clip-rule="evenodd" d="M5.99854 7.93206L10.0644 3.86619C10.162 3.76856 10.3203 3.76856 10.418 3.86619L10.7715 4.21975C10.8691 4.31738 10.8691 4.47567 10.7715 4.5733L6.35209 8.99272C6.15683 9.18798 5.84025 9.18798 5.64498 8.99272L1.22557 4.5733C1.12794 4.47567 1.12794 4.31738 1.22557 4.21975L1.57912 3.86619C1.67675 3.76856 1.83504 3.76856 1.93267 3.86619L5.99854 7.93206Z" fill="#8A919F" data-v-6239701c data-v-6239701c></path></g></svg></div></div> <div class="catalog-body unfold" data-v-6239701c><ul class="catalog-list" style="margin-top:0" data-v-6239701c><li class="item d1" data-v-6239701c><div class="a-container"><a href="#heading-1" title="1. 为什么说 Swift 支持面向协议编程（POP）？" class="catalog-aTag d1-aTag-title">1. 为什么说 Swift 支持面向协议编程（POP）？</a></div></li><li class="item d1" data-v-6239701c><div class="a-container"><a href="#heading-2" title="2. 协议扩展的方法为什么有时调用不到自己的实现？" class="catalog-aTag d1-aTag-title">2. 协议扩展的方法为什么有时调用不到自己的实现？</a></div></li><li class="item d1" data-v-6239701c><div class="a-container"><a href="#heading-3" title="3. Swift 协议和 Objective-C 协议有什么区别？" class="catalog-aTag d1-aTag-title">3. Swift 协议和 Objective-C 协议有什么区别？</a></div></li><li class="item d1" data-v-6239701c><div class="a-container"><a href="#heading-4" title="4. Swift 方法调用如何实现？四种派发怎么区分？" class="catalog-aTag d1-aTag-title">4. Swift 方法调用如何实现？四种派发怎么区分？</a></div></li><li class="item d1" data-v-6239701c><div class="a-container"><a href="#heading-5" title="5. async/await 和 GCD 有什么区别？await 会阻塞线程吗？" class="catalog-aTag d1-aTag-title">5. async/await 和 GCD 有什么区别？await 会阻塞线程吗？</a></div></li><li class="item d1" data-v-6239701c><div class="a-container"><a href="#heading-6" title="6. async let、TaskGroup、Task 有什么区别？怎么取消？" class="catalog-aTag d1-aTag-title">6. async let、TaskGroup、Task 有什么区别？怎么取消？</a></div></li><li class="item d1" data-v-6239701c><div class="a-container"><a href="#heading-7" title="7. actor、@MainActor、Sendable 各自解决什么问题？" class="catalog-aTag d1-aTag-title">7. actor、@MainActor、Sendable 各自解决什么问题？</a></div></li><li class="item d1" data-v-6239701c><div class="a-container"><a href="#heading-8" title="8. Swift 实例对象、类、元类的内部结构是什么？" class="catalog-aTag d1-aTag-title">8. Swift 实例对象、类、元类的内部结构是什么？</a></div></li><li class="item d1" data-v-6239701c><div class="a-container"><a href="#heading-9" title="9. Swift 协议内部是什么？见证表、存在容器怎么理解？" class="catalog-aTag d1-aTag-title">9. Swift 协议内部是什么？见证表、存在容器怎么理解？</a></div></li><li class="item d1" data-v-6239701c><div class="a-container"><a href="#heading-10" title="10. struct、class、enum 有什么区别？什么时候用？" class="catalog-aTag d1-aTag-title">10. struct、class、enum 有什么区别？什么时候用？</a></div></li><li class="item d1" data-v-6239701c><div class="a-container"><a href="#heading-11" title="11. Optional 是什么？if let、guard let、?? 和类型转换怎么用？" class="catalog-aTag d1-aTag-title">11. Optional 是什么？if let、guard let、?? 和类型转换怎么用？</a></div></li><li class="item d1" data-v-6239701c><div class="a-container"><a href="#heading-12" title="12. 存储属性、计算属性、lazy、static 和 class 怎么区分？" class="catalog-aTag d1-aTag-title">12. 存储属性、计算属性、lazy、static 和 class 怎么区分？</a></div></li><li class="item d1" data-v-6239701c><div class="a-container"><a href="#heading-13" title="13. Swift 初始化器有哪些？两阶段初始化是什么？" class="catalog-aTag d1-aTag-title">13. Swift 初始化器有哪些？两阶段初始化是什么？</a></div></li><li class="item d1" data-v-6239701c><div class="a-container"><a href="#heading-14" title="14. ARC 怎么工作？weak、unowned 和循环引用怎么处理？" class="catalog-aTag d1-aTag-title">14. ARC 怎么工作？weak、unowned 和循环引用怎么处理？</a></div></li><li class="item d1" data-v-6239701c><div class="a-container"><a href="#heading-15" title="15. 闭包如何捕获变量？@escaping、@autoclosure 有什么用？" class="catalog-aTag d1-aTag-title">15. 闭包如何捕获变量？@escaping、@autoclosure 有什么用？</a></div></li><li class="item d1" data-v-6239701c><div class="a-container"><a href="#heading-16" title="16. Array 是值类型，为什么复制不一定很贵？COW 是什么？" class="catalog-aTag d1-aTag-title">16. Array 是值类型，为什么复制不一定很贵？COW 是什么？</a></div></li><li class="item d1" data-v-6239701c><div class="a-container"><a href="#heading-17" title="17. map、compactMap、flatMap 有什么区别？" class="catalog-aTag d1-aTag-title">17. map、compactMap、flatMap 有什么区别？</a></div></li><li class="item d1" data-v-6239701c><div class="a-container"><a href="#heading-18" title="18. throws、try?、try!、Result 和 defer 怎么用？" class="catalog-aTag d1-aTag-title">18. throws、try?、try!、Result 和 defer 怎么用？</a></div></li><li class="item d1" data-v-6239701c><div class="a-container"><a href="#heading-19" title="19. 泛型、Any、some、any 分别解决什么问题？" class="catalog-aTag d1-aTag-title">19. 泛型、Any、some、any 分别解决什么问题？</a></div></li><li class="item d1" data-v-6239701c><div class="a-container"><a href="#heading-20" title="20. Codable 怎么把 JSON 转成模型？自动合成有什么坑？" class="catalog-aTag d1-aTag-title">20. Codable 怎么把 JSON 转成模型？自动合成有什么坑？</a></div></li></ul></div></nav> <!----> <!----> <div class="adverts-list" data-v-0eca8145 data-v-4ed317c2></div> <!----> <!----></div> <!----></div> <!----> <!----> <div id="article-suspended-panel" data-v-539963b4 data-v-61fb5e44></div> <!----></div> <!----><!----><!----><!----><!----><!----><!----></main> <!----></div> <!----></div> <!----> <div class="global-component-box"><!----></div> <!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----> <!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----></div></div></div>
+      </div> <div data-v-65b50b51 data-v-1902877e>粉丝</div></a></div> <div class="operate-btn hidden" style="position:relative;z-index:2;min-height:36px;" data-v-7e7e812a data-v-1902877e><!----><!----><!----></div> <!----></div> <div class="sticky-block-box" data-v-4ed317c2><nav class="article-catalog catalog-block local-catalog" data-local-catalog="true" data-v-6239701c data-v-16ed86c3 data-v-4ed317c2><div class="catalog-title" data-v-6239701c><div data-v-6239701c>目录</div> <div class="direction" data-v-6239701c><div class="word" data-v-6239701c>收起</div> <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-rotate" data-v-6239701c data-v-6239701c><g id="&amp;#229;&amp;#177;&amp;#149;&amp;#229;&amp;#188;&amp;#128;" data-v-6239701c data-v-6239701c><path id="&amp;#232;&amp;#183;&amp;#175;&amp;#229;&amp;#190;&amp;#132;" fill-rule="evenodd" clip-rule="evenodd" d="M5.99854 7.93206L10.0644 3.86619C10.162 3.76856 10.3203 3.76856 10.418 3.86619L10.7715 4.21975C10.8691 4.31738 10.8691 4.47567 10.7715 4.5733L6.35209 8.99272C6.15683 9.18798 5.84025 9.18798 5.64498 8.99272L1.22557 4.5733C1.12794 4.47567 1.12794 4.31738 1.22557 4.21975L1.57912 3.86619C1.67675 3.76856 1.83504 3.76856 1.93267 3.86619L5.99854 7.93206Z" fill="#8A919F" data-v-6239701c data-v-6239701c></path></g></svg></div></div> <div class="catalog-body unfold" data-v-6239701c><ul class="catalog-list" style="margin-top:0" data-v-6239701c>
+<li class="item d1" data-v-6239701c><div class="a-container"><a href="#heading-10" title="1. struct、class 和 enum 怎么选？" class="catalog-aTag d1-aTag-title">1. struct、class 与 enum</a></div></li>
+<li class="item d1" data-v-6239701c><div class="a-container"><a href="#heading-14" title="2. ARC 怎么释放对象？weak 和 unowned 怎么选？" class="catalog-aTag d1-aTag-title">2. ARC、weak 与 unowned</a></div></li>
+<li class="item d1" data-v-6239701c><div class="a-container"><a href="#heading-15" title="3. 什么是逃逸闭包？什么时候要写 @escaping？" class="catalog-aTag d1-aTag-title">3. 逃逸闭包、捕获与自动闭包</a></div></li>
+<li class="item d1" data-v-6239701c><div class="a-container"><a href="#heading-11" title="4. Optional 是什么？if let 和 guard let 怎么选？" class="catalog-aTag d1-aTag-title">4. Optional、解包与类型转换</a></div></li>
+<li class="item d1" data-v-6239701c><div class="a-container"><a href="#heading-16" title="5. 数组赋值时会复制所有元素吗？什么是写时复制？" class="catalog-aTag d1-aTag-title">5. 数组的写时复制</a></div></li>
+<li class="item d1" data-v-6239701c><div class="a-container"><a href="#heading-17" title="6. map、compactMap 和 flatMap 有什么区别？" class="catalog-aTag d1-aTag-title">6. map、compactMap 与 flatMap</a></div></li>
+<li class="item d1" data-v-6239701c><div class="a-container"><a href="#heading-1" title="7. 什么是面向协议编程？协议扩展有什么用？" class="catalog-aTag d1-aTag-title">7. 面向协议编程</a></div></li>
+<li class="item d1" data-v-6239701c><div class="a-container"><a href="#heading-4" title="8. Swift 方法调用是怎么实现的？四种派发有什么区别？" class="catalog-aTag d1-aTag-title">8. Swift 方法调用与四种派发</a></div></li>
+<li class="item d1" data-v-6239701c><div class="a-container"><a href="#heading-2" title="9. 通过协议调用方法，为什么会执行扩展里的实现？" class="catalog-aTag d1-aTag-title">9. 协议扩展与方法派发</a></div></li>
+<li class="item d1" data-v-6239701c><div class="a-container"><a href="#heading-3" title="10. Swift 协议和 Objective-C 协议有什么区别？" class="catalog-aTag d1-aTag-title">10. Swift 与 Objective-C 协议</a></div></li>
+<li class="item d1" data-v-6239701c><div class="a-container"><a href="#heading-19" title="11. 泛型、some 和 any 有什么区别？" class="catalog-aTag d1-aTag-title">11. 泛型、Any、some 与 any</a></div></li>
+<li class="item d1" data-v-6239701c><div class="a-container"><a href="#heading-12" title="12. 存储属性、计算属性和 lazy 有什么区别？" class="catalog-aTag d1-aTag-title">12. 属性、lazy、static 与 class</a></div></li>
+<li class="item d1" data-v-6239701c><div class="a-container"><a href="#heading-13" title="13. 类的两阶段初始化是什么？为什么先初始化子类属性？" class="catalog-aTag d1-aTag-title">13. 初始化器与两阶段初始化</a></div></li>
+<li class="item d1" data-v-6239701c><div class="a-container"><a href="#heading-18" title="14. try、try? 和 try! 有什么区别？" class="catalog-aTag d1-aTag-title">14. 错误处理、Result 与 defer</a></div></li>
+<li class="item d1" data-v-6239701c><div class="a-container"><a href="#heading-20" title="15. Codable 怎么解析 JSON？字段缺失会怎样？" class="catalog-aTag d1-aTag-title">15. Codable 与 JSON 解码</a></div></li>
+<li class="item d1" data-v-6239701c><div class="a-container"><a href="#heading-5" title="16. await 会阻塞线程吗？async/await 和 GCD 有什么区别？" class="catalog-aTag d1-aTag-title">16. async/await 与 GCD</a></div></li>
+<li class="item d1" data-v-6239701c><div class="a-container"><a href="#heading-6" title="17. async let、TaskGroup 和 Task 怎么选？" class="catalog-aTag d1-aTag-title">17. 并发任务与取消</a></div></li>
+<li class="item d1" data-v-6239701c><div class="a-container"><a href="#heading-7" title="18. actor、@MainActor 和 Sendable 分别解决什么问题？" class="catalog-aTag d1-aTag-title">18. actor 与 Sendable</a></div></li>
+</ul></div></nav> <!----> <!----> <div class="adverts-list" data-v-0eca8145 data-v-4ed317c2></div> <!----> <!----></div> <!----></div> <!----> <!----> <div id="article-suspended-panel" data-v-539963b4 data-v-61fb5e44></div> <!----></div> <!----><!----><!----><!----><!----><!----><!----></main> <!----></div> <!----></div> <!----> <div class="global-component-box"><!----></div> <!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----> <!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----></div></div></div>
 <script id="local-catalog-script">
 (function () {
   'use strict';
@@ -1968,6 +1095,18 @@ for json in [#"{}"#, #"{"retries":null}"#, #"{"retries":"bad"}"#] {
   var headings = links.map(function (link) {
     return document.getElementById(decodeURIComponent(link.hash.slice(1)));
   }).filter(Boolean);
+
+  // 从复习计划直接进入进阶题时，先展开答案。
+  function revealLinkedAnswer() {
+    var target = document.getElementById(location.hash.slice(1));
+    var note = target && target.closest('details.advanced-note');
+    if (note && !note.open) {
+      note.open = true;
+      target.scrollIntoView();
+    }
+  }
+  revealLinkedAnswer();
+  window.addEventListener('hashchange', revealLinkedAnswer);
 
   function setActive(index, keepCatalogVisible) {
     links.forEach(function (link, i) {
