@@ -153,6 +153,9 @@ html{scroll-behavior:smooth}
   }
 }
 @media(max-width:600px){.markdown-body .review-viz{padding:12px 8px}}
+.markdown-body .svg-viz-wrap{margin-top:12px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.markdown-body .svg-viz-wrap svg{display:block;width:100%;min-width:620px;height:auto}
+.markdown-body .advanced-note .svg-viz-figure{margin:0 14px 14px}
 @media print{.diagram-section{break-inside:avoid}}
 </style>
 <h1>Swift-high-frequency</h1>
@@ -537,8 +540,102 @@ dog.run()       // 跑，通过 Objective-C 运行时调用</code></pre>
 <summary>进阶 · 协议见证表、值见证表与存在容器</summary>
 <div class="explanation-item">
 <h4 id="heading-9">any Speaker 怎样保存值并找到 speak()？</h4>
-<p>对普通、没有类约束的协议，存在容器保存值或指向它的地址、类型信息和协议见证表指针。协议见证表记录谁实现了 <code>speak()</code>。通过类型信息还能找到值见证表，它负责复制、销毁值等操作。</p>
+<p>对普通、没有类约束的协议，<strong>存在容器</strong>像一个固定大小的盒子，保存值（或指向它的地址）、类型信息和协议见证表指针。调用 <code>speaker.speak()</code> 时查<strong>协议见证表（PWT）</strong>找到具体实现；复制或销毁 <code>speaker</code> 时，通过类型信息找到<strong>值见证表（VWT）</strong>处理内存。</p>
 </div>
+<figure class="review-viz answer-diagram svg-viz-figure" aria-labelledby="existential-viz-title">
+<figcaption class="viz-title" id="existential-viz-title">any Speaker：存在容器、值见证表与协议见证表</figcaption>
+<div class="svg-viz-wrap">
+<svg viewBox="0 0 780 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="存在容器、值见证表与协议见证表真实调用流程图">
+<defs>
+<marker id="ec-ar-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+<path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#287254"/>
+</marker>
+<marker id="ec-ar-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+<path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b46914"/>
+</marker>
+<marker id="ec-ar-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+<path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1264a3"/>
+</marker>
+</defs>
+
+<!-- Left: Existential Container -->
+<text x="14" y="23" font-size="12" font-weight="700" fill="#163c60">存在容器（speaker 盒子）</text>
+<rect x="12" y="34" width="200" height="288" rx="12" fill="#ffffff" stroke="#cbd9e8" stroke-width="1.5"/>
+
+<!-- Slot: Type Info (Top) -->
+<rect x="22" y="46" width="180" height="58" rx="8" fill="#fff5e4" stroke="#dfb56d" stroke-width="1.4"/>
+<text x="32" y="69" font-size="12" font-weight="700" fill="#6d4a1f">类型信息</text>
+<text x="32" y="91" font-size="12" fill="#536579">记录具体类型（如 Dog）</text>
+
+<!-- Slot: Value / Address (Middle, shared by both flows) -->
+<rect x="22" y="140" width="180" height="70" rx="8" fill="#eaf6ef" stroke="#8ec2a3" stroke-width="1.4"/>
+<text x="32" y="162" font-size="12" font-weight="700" fill="#1e583b">值 / 指向它的地址</text>
+<text x="32" y="182" font-size="12" fill="#536579">小值直接存盒内</text>
+<text x="32" y="200" font-size="12" fill="#536579">大值 / 对象存堆地址</text>
+
+<!-- Slot: PWT Pointer (Bottom) -->
+<rect x="22" y="248" width="180" height="58" rx="8" fill="#eaf3fc" stroke="#8db7df" stroke-width="1.4"/>
+<text x="32" y="271" font-size="12" font-weight="700" fill="#1264a3">协议见证表指针</text>
+<text x="32" y="293" font-size="12" fill="#536579">指向 Dog : Speaker 表</text>
+
+<!-- ==================== SCENE 1: COPY / DESTROY (TOP) ==================== -->
+<rect x="264" y="14" width="504" height="146" rx="10" fill="#fffaf2" stroke="#e6c999" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="278" y="34" font-size="12" font-weight="700" fill="#9a5610">场景 1：复制或销毁 speaker 时（类型信息 + 值，不查协议表）</text>
+
+<!-- Arrow: Type Info -> VWT -->
+<line x1="202" y1="74" x2="276" y2="74" stroke="#b46914" stroke-width="1.8" marker-end="url(#ec-ar-a)"/>
+<text x="239" y="66" text-anchor="middle" font-size="12" fill="#b46914">找到</text>
+
+<!-- VWT Box -->
+<rect x="280" y="46" width="176" height="56" rx="8" fill="#ffffff" stroke="#dfb56d" stroke-width="1.4"/>
+<text x="292" y="69" font-size="12" font-weight="700" fill="#6d4a1f">值见证表（VWT）</text>
+<text x="292" y="91" font-size="12" fill="#243449">提供 copy / destroy</text>
+
+<!-- Arrow: VWT -> Execute 1 -->
+<line x1="456" y1="74" x2="520" y2="74" stroke="#b46914" stroke-width="1.8" marker-end="url(#ec-ar-a)"/>
+<text x="488" y="66" text-anchor="middle" font-size="12" fill="#b46914">提供函数</text>
+
+<!-- Arrow: Value -> Execute 1 (elbow, zero crossing) -->
+<path d="M 202 162 L 238 162 L 238 128 L 520 128" fill="none" stroke="#287254" stroke-width="1.8" marker-end="url(#ec-ar-g)"/>
+<text x="378" y="121" text-anchor="middle" font-size="12" fill="#287254">传入值作为目标数据</text>
+
+<!-- Execute 1 Box -->
+<rect x="524" y="46" width="232" height="102" rx="8" fill="#ffffff" stroke="#dfb56d" stroke-width="1.4"/>
+<text x="536" y="69" font-size="12" font-weight="700" fill="#b46914">执行 copy(值) / destroy(值)</text>
+<text x="536" y="93" font-size="12" fill="#243449">小 struct：直接拷贝 / 丢弃</text>
+<text x="536" y="114" font-size="12" fill="#243449">大 struct：堆上拷贝 / 释放</text>
+<text x="536" y="135" font-size="12" fill="#243449">Dog (class)：引用计数 ±1</text>
+
+<!-- ==================== SCENE 2: SPEAK() (BOTTOM) ==================== -->
+<rect x="264" y="178" width="504" height="146" rx="10" fill="#f5faff" stroke="#a6c8e8" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="278" y="198" font-size="12" font-weight="700" fill="#1264a3">场景 2：调用 speaker.speak() 时（协议表 + 值，不用值见证表）</text>
+
+<!-- Arrow: Value -> Execute 2 (elbow, zero crossing) -->
+<path d="M 202 188 L 238 188 L 238 224 L 520 224" fill="none" stroke="#287254" stroke-width="1.8" marker-end="url(#ec-ar-g)"/>
+<text x="378" y="217" text-anchor="middle" font-size="12" fill="#287254">传入值作为 self 参数</text>
+
+<!-- Arrow: PWT Ptr -> PWT -->
+<line x1="202" y1="277" x2="276" y2="277" stroke="#1264a3" stroke-width="1.8" marker-end="url(#ec-ar-b)"/>
+<text x="239" y="269" text-anchor="middle" font-size="12" fill="#1264a3">查表</text>
+
+<!-- PWT Box -->
+<rect x="280" y="248" width="176" height="58" rx="8" fill="#ffffff" stroke="#8db7df" stroke-width="1.4"/>
+<text x="292" y="271" font-size="12" font-weight="700" fill="#1264a3">协议见证表（PWT）</text>
+<text x="292" y="293" font-size="12" fill="#243449">speak() → Dog.speak()</text>
+
+<!-- Arrow: PWT -> Execute 2 -->
+<line x1="456" y1="277" x2="520" y2="277" stroke="#1264a3" stroke-width="1.8" marker-end="url(#ec-ar-b)"/>
+<text x="488" y="269" text-anchor="middle" font-size="12" fill="#1264a3">提供函数</text>
+
+<!-- Execute 2 Box -->
+<rect x="524" y="210" width="232" height="96" rx="8" fill="#ffffff" stroke="#8db7df" stroke-width="1.4"/>
+<text x="536" y="236" font-size="12" font-weight="700" fill="#1264a3">执行 Dog.speak(self)</text>
+<text x="536" y="262" font-size="12" fill="#243449">函数来自 PWT，self 来自值区</text>
+<text x="536" y="287" font-size="12" font-weight="700" fill="#1e583b">结果：打印 "你好"</text>
+</svg>
+</div>
+<p class="viz-note">两种操作的共同套路都是<strong>“从表里取函数 + 把盒子里的值传进去”</strong>：复制/销毁只走上方橙+绿链路，调 <code>speak()</code> 只走下方蓝+绿链路。</p>
+</figure>
 </details>
 </section>
 <section class="question" data-question="9">
