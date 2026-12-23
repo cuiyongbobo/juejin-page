@@ -156,6 +156,7 @@ html{scroll-behavior:smooth}
 .markdown-body .svg-viz-wrap{margin-top:12px;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .markdown-body .svg-viz-wrap svg{display:block;width:100%;min-width:620px;height:auto}
 .markdown-body .advanced-note .svg-viz-figure{margin:0 14px 14px}
+.markdown-body .advanced-note pre+.svg-viz-figure{margin-top:14px}
 @media print{.diagram-section{break-inside:avoid}}
 </style>
 <h1>Swift-high-frequency</h1>
@@ -511,6 +512,7 @@ class Animal: NSObject {
     func sound() { print("动物叫") }
 }
 class Dog: Animal, Speaker {
+    let name = "旺财"
     final func speak() { print("你好") }
     override func sound() { print("汪") }
     @objc dynamic func run() { print("跑") }
@@ -535,6 +537,194 @@ dog.run()       // 跑，通过 Objective-C 运行时调用</code></pre>
 <p class="viz-note"><code>dog.speak()</code> 和 <code>speaker.speak()</code> 都打印“你好”。前者直接知道类型是 <code>Dog</code>，后者通过协议找实现。如果编译器能推断出最终目标，优化时也可能把查表改成直接调用。</p>
 </figure>
 <p class="source-link"><a href="https://developer.apple.com/videos/play/wwdc2016/416/" target="_blank" rel="noopener noreferrer">Apple · Understanding Swift Performance</a> · <a href="https://docs.swift.org/latest/documentation/the-swift-programming-language/declarations/" target="_blank" rel="noopener noreferrer">Swift 语言指南 · dynamic</a></p>
+</details>
+<details class="advanced-note">
+<summary>进阶 · 静态派发、虚表派发与协议见证表派发的内部结构</summary>
+<pre><code class="language-swift">// 沿用上面的 Animal / Dog / Speaker 示例，聚焦三种 Swift 原生派发：
+let dog = Dog()
+let animal: Animal = dog
+let speaker: any Speaker = dog
+
+dog.speak()     // 你好（静态派发：final 方法无虚表槽位，编译期直接绑定）
+animal.sound()  // 汪  （虚表派发：沿堆实例 isa 查 Dog 类元数据 vtable）
+speaker.speak() // 你好（协议见证表派发：经存在容器 pwt 指针查表）</code></pre>
+<figure class="review-viz answer-diagram svg-viz-figure" aria-labelledby="dispatch-struct-viz-title">
+<figcaption class="viz-title" id="dispatch-struct-viz-title">Dog 类图与三种原生派发的内部结构：静态派发、虚表（vtable）与协议见证表（PWT）</figcaption>
+<div class="svg-viz-wrap">
+<svg viewBox="0 0 780 618" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dog 的 UML 类图与静态派发、虚表派发、协议见证表派发内部结构对照图">
+<defs>
+<marker id="uml-inherit" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+<path d="M 1 1.5 L 10.5 6 L 1 10.5 Z" fill="#ffffff" stroke="#507ca4" stroke-width="1.5"/>
+</marker>
+<marker id="uml-realize" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+<path d="M 1 1.5 L 10.5 6 L 1 10.5 Z" fill="#ffffff" stroke="#1264a3" stroke-width="1.5"/>
+</marker>
+<marker id="ds-ar-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+<path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#287254"/>
+</marker>
+<marker id="ds-ar-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+<path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b46914"/>
+</marker>
+<marker id="ds-ar-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+<path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1264a3"/>
+</marker>
+</defs>
+
+<!-- ==================== UPPER TIER: UML CLASS DIAGRAM ==================== -->
+<rect x="12" y="8" width="756" height="170" rx="10" fill="#f8fbfe" stroke="#d5e0ec" stroke-width="1.2"/>
+<text x="24" y="27" font-size="12" font-weight="700" fill="#163c60">UML 类图：Animal、Dog 与 Speaker 的继承、遵循与方法派发归属</text>
+
+<!-- UML Class: Animal -->
+<rect x="24" y="42" width="196" height="118" rx="6" fill="#ffffff" stroke="#dfb56d" stroke-width="1.4"/>
+<rect x="25" y="43" width="194" height="39" rx="5" fill="#fff5e4"/>
+<line x1="24" y1="82" x2="220" y2="82" stroke="#e6c999" stroke-width="1.2"/>
+<text x="122" y="58" text-anchor="middle" font-size="10.5" fill="#9a5610">«class»</text>
+<text x="122" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="#6d4a1f">Animal : NSObject</text>
+<text x="34" y="104" font-size="11.5" font-weight="600" fill="#243449">+ sound()</text>
+<text x="34" y="126" font-size="10.5" fill="#9a5610">可重写方法 → 进虚表 [0]</text>
+<text x="34" y="144" font-size="10.5" fill="#6e7f91">父类槽位，可被子类覆写</text>
+
+<!-- UML Class: Dog -->
+<rect x="268" y="34" width="244" height="134" rx="6" fill="#ffffff" stroke="#507ca4" stroke-width="1.5"/>
+<rect x="269" y="35" width="242" height="36" rx="5" fill="#eaf3fc"/>
+<line x1="268" y1="71" x2="512" y2="71" stroke="#cbd9e8" stroke-width="1.2"/>
+<text x="390" y="49" text-anchor="middle" font-size="10.5" fill="#365e82">«class»</text>
+<text x="390" y="65" text-anchor="middle" font-size="12.5" font-weight="700" fill="#163c60">Dog</text>
+<text x="278" y="88" font-size="11" fill="#243449">+ let name: String = "旺财"</text>
+<line x1="268" y1="96" x2="512" y2="96" stroke="#cbd9e8" stroke-width="1.2"/>
+<text x="278" y="113" font-size="11" font-weight="600" fill="#1e583b">+ final speak()</text>
+<text x="502" y="113" text-anchor="end" font-size="10.5" font-weight="700" fill="#1264a3">① 静态 / ③ PWT</text>
+<text x="278" y="132" font-size="11" font-weight="600" fill="#b46914">+ override sound()</text>
+<text x="502" y="132" text-anchor="end" font-size="10.5" font-weight="700" fill="#b46914">② 虚表</text>
+<text x="278" y="151" font-size="11" fill="#6e7f91">+ @objc dynamic run()</text>
+<text x="502" y="151" text-anchor="end" font-size="10.5" fill="#6e7f91">④ 消息</text>
+
+<!-- UML Protocol: Speaker -->
+<rect x="560" y="42" width="196" height="118" rx="6" fill="#ffffff" stroke="#8db7df" stroke-width="1.4"/>
+<rect x="561" y="43" width="194" height="39" rx="5" fill="#eaf3fc"/>
+<line x1="560" y1="82" x2="756" y2="82" stroke="#a6c8e8" stroke-width="1.2"/>
+<text x="658" y="58" text-anchor="middle" font-size="10.5" fill="#1264a3">«protocol»</text>
+<text x="658" y="75" text-anchor="middle" font-size="12.5" font-weight="700" fill="#163c60">Speaker</text>
+<text x="570" y="104" font-size="11.5" font-weight="600" fill="#243449">+ speak()</text>
+<text x="570" y="126" font-size="10.5" fill="#1264a3">协议要求 → 进 PWT [0]</text>
+<text x="570" y="144" font-size="10.5" fill="#6e7f91">经 any Speaker 查表调用</text>
+
+<!-- UML Relationship Arrows -->
+<line x1="268" y1="101" x2="222" y2="101" stroke="#507ca4" stroke-width="1.6" marker-end="url(#uml-inherit)"/>
+<text x="245" y="92" text-anchor="middle" font-size="10.5" fill="#507ca4">继承</text>
+
+<line x1="512" y1="101" x2="558" y2="101" stroke="#1264a3" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#uml-realize)"/>
+<text x="535" y="92" text-anchor="middle" font-size="10.5" fill="#1264a3">遵循</text>
+
+<!-- ==================== LOWER TIER: THREE DISPATCH STRUCTURES ==================== -->
+<!-- Panel 1: Static Dispatch -->
+<rect x="12" y="190" width="242" height="416" rx="10" fill="#f4fbf7" stroke="#a6ceb5" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="22" y="211" font-size="12" font-weight="700" fill="#1e583b">① 静态派发 · dog.speak()</text>
+
+<rect x="22" y="224" width="222" height="102" rx="6" fill="#ffffff" stroke="#8ec2a3" stroke-width="1.4"/>
+<rect x="23" y="225" width="220" height="27" rx="5" fill="#eaf6ef"/>
+<line x1="22" y1="252" x2="244" y2="252" stroke="#a6ceb5" stroke-width="1.1"/>
+<text x="133" y="242" text-anchor="middle" font-size="11" font-weight="700" fill="#1e583b">«Call Site» 编译期调用点</text>
+<text x="32" y="271" font-size="11" fill="#536579">let dog: Dog</text>
+<text x="32" y="292" font-size="11" font-weight="700" fill="#1e583b">指令：CALL Dog.speak</text>
+<text x="32" y="312" font-size="11" fill="#243449">参数：self = dog 实例指针</text>
+
+<rect x="22" y="358" width="222" height="138" rx="6" fill="#eef8f2" stroke="#8ec2a3" stroke-width="1.3" stroke-dasharray="4 3"/>
+<rect x="23" y="359" width="220" height="27" rx="5" fill="#dcf2e5"/>
+<line x1="22" y1="386" x2="244" y2="386" stroke="#a6ceb5" stroke-width="1.1"/>
+<text x="133" y="376" text-anchor="middle" font-size="11" font-weight="700" fill="#1e583b">«No Table» 无中间查表结构</text>
+<text x="32" y="409" font-size="11" fill="#243449">• final 方法不进入 vtable</text>
+<text x="32" y="431" font-size="11" fill="#243449">• 编译期已写死目标函数地址</text>
+<text x="32" y="453" font-size="11" font-weight="600" fill="#287254">• 运行期 0 次查表，支持内联</text>
+<text x="32" y="476" font-size="10.5" fill="#536579">• struct / enum 方法同样如此</text>
+
+<rect x="22" y="528" width="222" height="68" rx="6" fill="#ffffff" stroke="#8ec2a3" stroke-width="1.4"/>
+<rect x="23" y="529" width="220" height="23" rx="5" fill="#eaf6ef"/>
+<line x1="22" y1="552" x2="244" y2="552" stroke="#a6ceb5" stroke-width="1.1"/>
+<text x="133" y="544" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e583b">«TEXT» 代码区函数</text>
+<text x="32" y="570" font-size="11" font-weight="700" fill="#1e583b">Dog.speak(self)</text>
+<text x="32" y="588" font-size="11" font-weight="700" fill="#287254">输出："你好"</text>
+
+<!-- Panel 2: vtable Dispatch -->
+<rect x="269" y="190" width="242" height="416" rx="10" fill="#fffaf2" stroke="#e6c999" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="279" y="211" font-size="12" font-weight="700" fill="#9a5610">② 虚表派发 · animal.sound()</text>
+
+<rect x="279" y="224" width="222" height="102" rx="6" fill="#ffffff" stroke="#dfb56d" stroke-width="1.4"/>
+<rect x="280" y="225" width="220" height="27" rx="5" fill="#fff5e4"/>
+<line x1="279" y1="252" x2="501" y2="252" stroke="#e6c999" stroke-width="1.1"/>
+<text x="390" y="242" text-anchor="middle" font-size="11" font-weight="700" fill="#6d4a1f">«Heap Object» 堆上 Dog 实例</text>
+<text x="289" y="271" font-size="11" font-weight="700" fill="#b46914">+ isa → Dog 类元数据</text>
+<text x="289" y="292" font-size="11" fill="#536579">+ refCounts: 引用计数</text>
+<text x="289" y="312" font-size="11" fill="#1e583b">+ name: String = "旺财"</text>
+
+<rect x="279" y="358" width="222" height="138" rx="6" fill="#ffffff" stroke="#dfb56d" stroke-width="1.4"/>
+<rect x="280" y="359" width="220" height="27" rx="5" fill="#fff5e4"/>
+<line x1="279" y1="386" x2="501" y2="386" stroke="#e6c999" stroke-width="1.1"/>
+<text x="390" y="376" text-anchor="middle" font-size="11" font-weight="700" fill="#6d4a1f">«vtable» Dog 类元数据</text>
+<text x="289" y="405" font-size="10.5" fill="#6e7f91">继承 Animal.vtable，覆写槽位 [0]：</text>
+<rect x="287" y="413" width="206" height="26" rx="4" fill="#fff5e4" stroke="#dfb56d" stroke-width="1.2"/>
+<text x="293" y="430" font-size="10.5" font-weight="700" fill="#b46914">[0] sound() → Dog.sound</text>
+<text x="289" y="459" font-size="10.5" fill="#287254">✕ speak() 为 final，不进虚表</text>
+<text x="289" y="480" font-size="10.5" fill="#6e7f91">✕ run() 走 ObjC 消息，不进虚表</text>
+
+<rect x="279" y="528" width="222" height="68" rx="6" fill="#ffffff" stroke="#dfb56d" stroke-width="1.4"/>
+<rect x="280" y="529" width="220" height="23" rx="5" fill="#fff5e4"/>
+<line x1="279" y1="552" x2="501" y2="552" stroke="#e6c999" stroke-width="1.1"/>
+<text x="390" y="544" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6d4a1f">«TEXT» 代码区函数</text>
+<text x="289" y="570" font-size="11" font-weight="700" fill="#b46914">Dog.sound(self)</text>
+<text x="289" y="588" font-size="11" font-weight="700" fill="#1e583b">输出："汪"</text>
+
+<!-- Panel 3: PWT Dispatch -->
+<rect x="526" y="190" width="242" height="416" rx="10" fill="#f5faff" stroke="#a6c8e8" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="536" y="211" font-size="12" font-weight="700" fill="#1264a3">③ 见证表派发 · speaker.speak()</text>
+
+<rect x="536" y="224" width="222" height="102" rx="6" fill="#ffffff" stroke="#8db7df" stroke-width="1.4"/>
+<rect x="537" y="225" width="220" height="27" rx="5" fill="#eaf3fc"/>
+<line x1="536" y1="252" x2="758" y2="252" stroke="#a6c8e8" stroke-width="1.1"/>
+<text x="647" y="242" text-anchor="middle" font-size="11" font-weight="700" fill="#1264a3">«Existential» speaker 存在容器</text>
+<text x="546" y="271" font-size="11" fill="#1e583b">+ value → 堆实例 dog (作 self)</text>
+<text x="546" y="292" font-size="11" fill="#6d4a1f">+ metadata → Dog</text>
+<text x="546" y="312" font-size="11" font-weight="700" fill="#1264a3">+ pwt → Dog : Speaker</text>
+
+<rect x="536" y="358" width="222" height="138" rx="6" fill="#ffffff" stroke="#8db7df" stroke-width="1.4"/>
+<rect x="537" y="359" width="220" height="27" rx="5" fill="#eaf3fc"/>
+<line x1="536" y1="386" x2="758" y2="386" stroke="#a6c8e8" stroke-width="1.1"/>
+<text x="647" y="376" text-anchor="middle" font-size="11" font-weight="700" fill="#1264a3">«PWT» Dog : Speaker</text>
+<text x="546" y="405" font-size="10.5" fill="#6e7f91">登记协议要求的实际函数入口：</text>
+<rect x="544" y="413" width="206" height="26" rx="4" fill="#eaf3fc" stroke="#8db7df" stroke-width="1.2"/>
+<text x="550" y="430" font-size="10.5" font-weight="700" fill="#1264a3">[0] speak() → Dog.speak</text>
+<text x="546" y="459" font-size="10.5" fill="#243449">• speak() 虽为 final，仍进 PWT</text>
+<text x="546" y="480" font-size="10.5" fill="#536579">• struct / enum 遵循协议也生成此表</text>
+
+<rect x="536" y="528" width="222" height="68" rx="6" fill="#ffffff" stroke="#8db7df" stroke-width="1.4"/>
+<rect x="537" y="529" width="220" height="23" rx="5" fill="#eaf3fc"/>
+<line x1="536" y1="552" x2="758" y2="552" stroke="#a6c8e8" stroke-width="1.1"/>
+<text x="647" y="544" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1264a3">«TEXT» 代码区函数</text>
+<text x="546" y="570" font-size="11" font-weight="700" fill="#1264a3">Dog.speak(self)</text>
+<text x="546" y="588" font-size="11" font-weight="700" fill="#1e583b">输出："你好"</text>
+
+<!-- ==================== VERTICAL DISPATCH ARROWS ==================== -->
+<!-- Col 1 Arrows -->
+<line x1="133" y1="326" x2="133" y2="354" stroke="#287254" stroke-width="1.8" marker-end="url(#ds-ar-g)"/>
+<text x="141" y="344" font-size="10.5" fill="#287254">编译期直连</text>
+<line x1="133" y1="496" x2="133" y2="524" stroke="#287254" stroke-width="1.8" marker-end="url(#ds-ar-g)"/>
+<text x="141" y="514" font-size="10.5" fill="#287254">直接跳转</text>
+
+<!-- Col 2 Arrows -->
+<line x1="390" y1="326" x2="390" y2="354" stroke="#b46914" stroke-width="1.8" marker-end="url(#ds-ar-a)"/>
+<text x="398" y="344" font-size="10.5" fill="#b46914">沿 isa 取元数据</text>
+<line x1="390" y1="496" x2="390" y2="524" stroke="#b46914" stroke-width="1.8" marker-end="url(#ds-ar-a)"/>
+<text x="398" y="514" font-size="10.5" fill="#b46914">按偏移 [0] 取地址</text>
+
+<!-- Col 3 Arrows -->
+<line x1="647" y1="326" x2="647" y2="354" stroke="#1264a3" stroke-width="1.8" marker-end="url(#ds-ar-b)"/>
+<text x="655" y="344" font-size="10.5" fill="#1264a3">经 pwt 指针查表</text>
+<line x1="647" y1="496" x2="647" y2="524" stroke="#1264a3" stroke-width="1.8" marker-end="url(#ds-ar-b)"/>
+<text x="655" y="514" font-size="10.5" fill="#1264a3">取 [0] + 传 value</text>
+</svg>
+</div>
+<p class="viz-note">同一个 <code>Dog</code> 对象在这里看清三种底层差异：<code>final func speak()</code> 不进类虚表（所以 <code>dog.speak()</code> 静态直调），但它实现了 <code>Speaker</code> 协议要求，仍会写入 <code>Dog : Speaker</code> 见证表（所以 <code>speaker.speak()</code> 经存在容器查 PWT）；而 <code>animal.sound()</code> 沿堆实例的 <code>isa</code> 查 <code>Dog</code> 覆写后的 <code>vtable[0]</code>。</p>
+</figure>
 </details>
 <details class="advanced-note">
 <summary>进阶 · 协议见证表、值见证表与存在容器</summary>
@@ -653,7 +843,7 @@ dog.run()       // 跑，通过 Objective-C 运行时调用</code></pre>
 <p>通过协议调用时不能。父类遵循协议时已经选了扩展里的默认实现。要让子类重写，父类需要自己实现这个方法，子类再写 <code>override</code>。</p>
 </div>
 <details class="advanced-note">
-<summary>看示例 · 同一个人，换成协议类型后哪个方法变了？</summary>
+<summary>看示例和图解 · 同一个人，换成协议类型后哪个方法变了？</summary>
 <pre><code class="language-swift">protocol Greeter { func hello() -&gt; String }
 extension Greeter {
     func hello() -&gt; String { "默认问候" }
@@ -669,6 +859,132 @@ let value: any Greeter = person
 print(person.bye())  // 再见
 print(value.hello()) // 你好，hello 是协议要求
 print(value.bye())   // 默认告别，bye 只在扩展中声明</code></pre>
+<figure class="review-viz answer-diagram svg-viz-figure" aria-labelledby="protocol-ext-viz-title">
+<figcaption class="viz-title" id="protocol-ext-viz-title">方法调用图谱：存在容器与三次调用的派发路径</figcaption>
+<div class="svg-viz-wrap">
+<svg viewBox="0 0 780 468" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Greeter 与 Person 的方法调用图谱：展示具体值与存在容器结构下的三次调用派发路径">
+<defs>
+<marker id="pe-ar-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+<path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#287254"/>
+</marker>
+<marker id="pe-ar-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+<path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1264a3"/>
+</marker>
+<marker id="pe-ar-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+<path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b46914"/>
+</marker>
+</defs>
+
+<!-- ==================== OUTER CONTAINERS ==================== -->
+<!-- Top Left: Concrete value person: Person -->
+<rect x="12" y="14" width="200" height="94" rx="12" fill="#ffffff" stroke="#a6ceb5" stroke-width="1.5"/>
+<text x="24" y="34" font-size="12" font-weight="700" fill="#1e583b">person: Person（具体值）</text>
+
+<!-- Bottom Left: Existential Container value: any Greeter -->
+<text x="14" y="140" font-size="12" font-weight="700" fill="#163c60">存在容器（value: any Greeter）</text>
+<rect x="12" y="150" width="200" height="304" rx="12" fill="#ffffff" stroke="#cbd9e8" stroke-width="1.5"/>
+
+<!-- Right Scene 1: person.bye() -->
+<rect x="264" y="14" width="504" height="94" rx="10" fill="#f4fbf7" stroke="#a6ceb5" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="276" y="34" font-size="12" font-weight="700" fill="#1e583b">调用 1：person.bye()（已知具体类型 Person → 静态派发）</text>
+
+<!-- Right Scene 2: value.hello() -->
+<rect x="264" y="128" width="504" height="160" rx="10" fill="#f5faff" stroke="#a6c8e8" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="276" y="148" font-size="12" font-weight="700" fill="#1264a3">调用 2：value.hello()（hello 在协议声明中 → 查 PWT + 传盒内值）</text>
+
+<!-- Right Scene 3: value.bye() -->
+<rect x="264" y="302" width="504" height="152" rx="10" fill="#fffaf2" stroke="#e6c999" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="276" y="322" font-size="12" font-weight="700" fill="#9a5610">调用 3：value.bye()（bye 只在扩展中声明 → 不查 PWT，静态绑定）</text>
+
+<!-- ==================== LEFT INNER SLOTS ==================== -->
+<!-- Concrete Person Slot -->
+<rect x="22" y="44" width="180" height="54" rx="8" fill="#eaf6ef" stroke="#8ec2a3" stroke-width="1.4"/>
+<text x="32" y="66" font-size="12" font-weight="700" fill="#1e583b">Person 实例值</text>
+<text x="32" y="86" font-size="11.5" fill="#536579">直接持有，无存在容器</text>
+
+<!-- Existential Slot 1: PWT Pointer -->
+<rect x="22" y="162" width="180" height="72" rx="8" fill="#eaf3fc" stroke="#8db7df" stroke-width="1.4"/>
+<text x="32" y="183" font-size="12" font-weight="700" fill="#1264a3">协议见证表指针</text>
+<text x="32" y="203" font-size="11.5" fill="#536579">指向 Person : Greeter 表</text>
+<text x="32" y="222" font-size="11" fill="#1264a3">只登记协议声明的方法</text>
+
+<!-- Existential Slot 2: Value Buffer -->
+<rect x="22" y="264" width="180" height="72" rx="8" fill="#eaf6ef" stroke="#8ec2a3" stroke-width="1.4"/>
+<text x="32" y="285" font-size="12" font-weight="700" fill="#1e583b">值 / 指向它的地址</text>
+<text x="32" y="305" font-size="11.5" fill="#536579">保存 person 实例（Person）</text>
+<text x="32" y="324" font-size="11" fill="#287254">调用时作为 self 传入</text>
+
+<!-- Existential Slot 3: Type Metadata -->
+<rect x="22" y="368" width="180" height="74" rx="8" fill="#fff5e4" stroke="#dfb56d" stroke-width="1.4"/>
+<text x="32" y="389" font-size="12" font-weight="700" fill="#6d4a1f">类型信息（Person）</text>
+<text x="32" y="409" font-size="11.5" fill="#536579">记录具体类型供 VWT 用</text>
+<text x="32" y="428" font-size="11" fill="#9a5610">不改变 bye() 静态绑定</text>
+
+<!-- ==================== SCENE 1 CARDS ==================== -->
+<rect x="278" y="44" width="196" height="54" rx="8" fill="#ffffff" stroke="#8ec2a3" stroke-width="1.4"/>
+<text x="290" y="66" font-size="12" font-weight="700" fill="#1e583b">编译期静态派发</text>
+<text x="290" y="86" font-size="12" fill="#243449">直接绑定 Person.bye()</text>
+
+<rect x="532" y="44" width="224" height="54" rx="8" fill="#ffffff" stroke="#8ec2a3" stroke-width="1.4"/>
+<text x="544" y="66" font-size="12" font-weight="700" fill="#1e583b">执行 Person.bye(self)</text>
+<text x="544" y="86" font-size="12" font-weight="700" fill="#287254">结果：输出 "再见"</text>
+
+<!-- ==================== SCENE 2 CARDS ==================== -->
+<rect x="278" y="158" width="196" height="84" rx="8" fill="#ffffff" stroke="#8db7df" stroke-width="1.4"/>
+<text x="290" y="176" font-size="12" font-weight="700" fill="#1264a3">协议见证表（PWT）</text>
+
+<rect x="286" y="184" width="180" height="25" rx="5" fill="#eaf3fc" stroke="#8db7df" stroke-width="1.2"/>
+<text x="294" y="200" font-size="11" font-weight="600" fill="#1264a3">✓ hello() → Person.hello()</text>
+
+<rect x="286" y="213" width="180" height="23" rx="5" fill="#fffaf2" stroke="#dfb56d" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text x="294" y="228" font-size="10.5" fill="#9a5610">✕ bye() 不在声明，无槽位</text>
+
+<rect x="532" y="158" width="224" height="120" rx="8" fill="#ffffff" stroke="#8db7df" stroke-width="1.4"/>
+<text x="544" y="182" font-size="12" font-weight="700" fill="#1264a3">执行 Person.hello(self)</text>
+<text x="544" y="206" font-size="12" fill="#243449">函数来自 PWT，self 来自值区</text>
+<text x="544" y="229" font-size="11" fill="#6e7f91">Greeter.hello() 已被覆盖</text>
+<text x="544" y="259" font-size="12" font-weight="700" fill="#1e583b">结果：输出 "你好"</text>
+
+<!-- ==================== SCENE 3 CARDS ==================== -->
+<rect x="278" y="366" width="196" height="76" rx="8" fill="#ffffff" stroke="#dfb56d" stroke-width="1.4"/>
+<text x="290" y="388" font-size="12" font-weight="700" fill="#9a5610">编译期静态派发</text>
+<text x="290" y="409" font-size="11.5" fill="#243449">PWT 无 bye()，跳过查表</text>
+<text x="290" y="429" font-size="11" fill="#6d4a1f">按声明类型 Greeter 绑定扩展</text>
+
+<rect x="532" y="334" width="224" height="108" rx="8" fill="#ffffff" stroke="#dfb56d" stroke-width="1.4"/>
+<text x="544" y="359" font-size="12" font-weight="700" fill="#b46914">执行 Greeter.bye(self)</text>
+<text x="544" y="383" font-size="12" fill="#243449">函数编译期已定，self 来自值区</text>
+<text x="544" y="404" font-size="11" fill="#6e7f91">Person.bye() 不会被调用</text>
+<text x="544" y="429" font-size="12" font-weight="700" fill="#b46914">结果：输出 "默认告别"</text>
+
+<!-- ==================== ARROWS (ON TOP, ZERO CROSSING) ==================== -->
+<!-- Scene 1 Arrows -->
+<line x1="202" y1="71" x2="274" y2="71" stroke="#287254" stroke-width="1.8" marker-end="url(#pe-ar-g)"/>
+<text x="238" y="63" text-anchor="middle" font-size="11.5" fill="#287254">直接</text>
+
+<line x1="474" y1="71" x2="528" y2="71" stroke="#287254" stroke-width="1.8" marker-end="url(#pe-ar-g)"/>
+<text x="501" y="63" text-anchor="middle" font-size="11.5" fill="#287254">调用</text>
+
+<!-- Scene 2 Arrows -->
+<line x1="202" y1="197" x2="274" y2="197" stroke="#1264a3" stroke-width="1.8" marker-end="url(#pe-ar-b)"/>
+<text x="238" y="189" text-anchor="middle" font-size="11.5" fill="#1264a3">查表</text>
+
+<line x1="474" y1="197" x2="528" y2="197" stroke="#1264a3" stroke-width="1.8" marker-end="url(#pe-ar-b)"/>
+<text x="501" y="189" text-anchor="middle" font-size="11.5" fill="#1264a3">提供函数</text>
+
+<path d="M 202 288 L 238 288 L 238 266 L 528 266" fill="none" stroke="#287254" stroke-width="1.8" marker-end="url(#pe-ar-g)"/>
+<text x="378" y="259" text-anchor="middle" font-size="11.5" fill="#287254">传入盒内 person 作为 self</text>
+
+<!-- Scene 3 Arrows -->
+<path d="M 202 314 L 238 314 L 238 348 L 528 348" fill="none" stroke="#287254" stroke-width="1.8" marker-end="url(#pe-ar-g)"/>
+<text x="378" y="341" text-anchor="middle" font-size="11.5" fill="#287254">传入盒内 person 作为 self</text>
+
+<line x1="474" y1="404" x2="528" y2="404" stroke="#b46914" stroke-width="1.8" marker-end="url(#pe-ar-a)"/>
+<text x="501" y="396" text-anchor="middle" font-size="11.5" fill="#b46914">提供函数</text>
+</svg>
+</div>
+<p class="viz-note">对照第 8 题的存在容器结构：<code>value: any Greeter</code> 盒子里装了 <code>person</code> 值、类型信息和 PWT 指针。<strong>写进协议声明的方法（<code>hello</code>）会进 PWT，走“查 PWT 指针 + 传盒内值”的蓝色链路；只写在扩展里的方法（<code>bye</code>）在 PWT 里没有槽位，直接跳过查表，按声明类型 <code>Greeter</code> 静态绑定到扩展实现</strong>（同样从盒内值区传入 <code>self</code>）。如果把 <code>func bye() -&gt; String</code> 也写进 <code>protocol Greeter</code>，PWT 就会新增 <code>bye() → Person.bye()</code> 槽位，<code>value.bye()</code> 也会改走蓝色查表链路并输出“再见”。</p>
+</figure>
 <p class="source-link"><a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/protocols/" target="_blank" rel="noopener noreferrer">Swift 语言指南</a></p>
 </details>
 </section>
