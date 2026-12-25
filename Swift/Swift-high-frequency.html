@@ -782,9 +782,13 @@ dog.run()       // 跑，通过 Objective-C 运行时调用</code></pre>
 </div>
 <details class="advanced-note">
 <summary>看示例和图解 · 同一个人，换成协议类型后哪个方法变了？</summary>
-<pre><code class="language-swift">protocol Greeter { func hello() -&gt; String }
+<pre><code class="language-swift">protocol Greeter {
+    func hello() -&gt; String
+    func thank() -&gt; String
+}
 extension Greeter {
     func hello() -&gt; String { "默认问候" }
+    func thank() -&gt; String { "默认感谢" }
     func bye() -&gt; String { "默认告别" }
 }
 struct Person: Greeter {
@@ -795,12 +799,13 @@ struct Person: Greeter {
 let person = Person()
 let value: any Greeter = person
 print(person.bye())  // 再见
-print(value.hello()) // 你好，hello 是协议要求
+print(value.hello()) // 你好，hello 是协议要求，Person 提供了实现
+print(value.thank()) // 默认感谢，thank 是协议要求，使用扩展默认实现
 print(value.bye())   // 默认告别，bye 只在扩展中声明</code></pre>
 <figure class="review-viz answer-diagram svg-viz-figure" aria-labelledby="protocol-ext-viz-title">
-<figcaption class="viz-title" id="protocol-ext-viz-title">Greeter 与 Person 类图、内部结构与三次调用执行流程</figcaption>
+<figcaption class="viz-title" id="protocol-ext-viz-title">Greeter 与 Person 类图、内部结构与四次调用执行流程</figcaption>
 <div class="svg-viz-wrap">
-<svg viewBox="0 0 890 714" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="从左向右展示 Greeter 协议、协议扩展与 Person 结构体的三次调用执行流程、存在容器与协议见证表内部结构">
+<svg viewBox="0 0 890 806" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="从左向右展示 Greeter 协议、协议扩展与 Person 结构体的四次调用执行流程、存在容器与协议见证表内部结构">
 <defs>
 <marker id="q9-uml-realize" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="10" markerHeight="10" orient="auto">
 <path d="M 1 1.5 L 10.5 6 L 1 10.5 Z" fill="#ffffff" stroke="#1264a3" stroke-width="1.5"/>
@@ -810,6 +815,9 @@ print(value.bye())   // 默认告别，bye 只在扩展中声明</code></pre>
 </marker>
 <marker id="q9-ar-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
 <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1264a3"/>
+</marker>
+<marker id="q9-ar-p" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+<path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#6d3fc0"/>
 </marker>
 <marker id="q9-ar-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
 <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b46914"/>
@@ -829,175 +837,205 @@ print(value.bye())   // 默认告别，bye 只在扩展中声明</code></pre>
 <text x="166" y="122" font-size="10" fill="#536579">UML 协议扩展</text>
 
 <!-- ==================== COL 3 TOP: UML STRUCT PERSON ==================== -->
-<rect x="474" y="14" width="236" height="204" rx="6" fill="#ffffff" stroke="#8ec2a3" stroke-width="1.6"/>
+<rect x="474" y="14" width="236" height="214" rx="6" fill="#ffffff" stroke="#8ec2a3" stroke-width="1.6"/>
 <rect x="475" y="15" width="234" height="32" rx="5" fill="#eaf6ef"/>
 <line x1="474" y1="47" x2="710" y2="47" stroke="#a6ceb5" stroke-width="1.2"/>
 <text x="592" y="27" text-anchor="middle" font-size="10" fill="#287254">«struct» 结构体</text>
 <text x="592" y="42" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e583b">Person</text>
 
-<text x="485" y="64" font-size="10" fill="#536579">内部特征：值类型，无 isa、无虚表 vtable</text>
-<line x1="474" y1="73" x2="710" y2="73" stroke="#cfe8d8" stroke-width="1.1"/>
+<text x="485" y="63" font-size="9.8" fill="#536579">内部特征：值类型，无 isa、无虚表 vtable</text>
+<text x="485" y="79" font-size="9.5" fill="#522b99">✕ 未实现 thank()（复用扩展默认实现）</text>
+<line x1="474" y1="87" x2="710" y2="87" stroke="#cfe8d8" stroke-width="1.1"/>
 
 <!-- Person.hello() info card -->
-<rect x="483" y="81" width="218" height="44" rx="5" fill="#f5faff" stroke="#a6c8e8" stroke-width="1.2"/>
-<text x="491" y="99" font-size="10.4" font-weight="700" fill="#1264a3">+ func hello() → "你好"</text>
-<text x="491" y="116" font-size="9.5" fill="#365e82">实现协议要求 → 地址写入下方 PWT</text>
+<rect x="483" y="94" width="218" height="44" rx="5" fill="#f5faff" stroke="#a6c8e8" stroke-width="1.2"/>
+<text x="491" y="112" font-size="10.4" font-weight="700" fill="#1264a3">+ func hello() → "你好"</text>
+<text x="491" y="129" font-size="9.5" fill="#365e82">实现协议要求 → 写入下方 PWT 槽 [1]</text>
 
-<!-- Person.bye() active target slot - center y = 171 -->
-<rect x="483" y="133" width="218" height="76" rx="5" fill="#f4fbf7" stroke="#287254" stroke-width="1.4"/>
-<text x="491" y="153" font-size="10.6" font-weight="700" fill="#1e583b">+ func bye() → "再见"</text>
-<text x="491" y="172" font-size="9.7" fill="#287254">struct 自身方法（未进下方 PWT）</text>
-<text x="491" y="190" font-size="9.4" fill="#536579">具体类型 Person 调用时编译期直连</text>
+<!-- Person.bye() active target slot - Track 1 center y = 182 -->
+<rect x="483" y="146" width="218" height="72" rx="5" fill="#f4fbf7" stroke="#287254" stroke-width="1.4"/>
+<text x="491" y="165" font-size="10.6" font-weight="700" fill="#1e583b">+ func bye() → "再见"</text>
+<text x="491" y="183" font-size="9.7" fill="#287254">struct 自身方法（未进下方 PWT）</text>
+<text x="491" y="201" font-size="9.4" fill="#536579">具体类型 Person 调用时编译期直连</text>
 
-<!-- ==================== TRACK 1: STATIC DISPATCH person.bye() (y = 171) ==================== -->
-<rect x="10" y="145" width="148" height="52" rx="6" fill="#eaf6ef" stroke="#287254" stroke-width="1.5"/>
-<text x="20" y="166" font-size="11.5" font-weight="700" fill="#1e583b">person.bye()</text>
-<text x="20" y="185" font-size="9.8" fill="#287254">静态派发 · Person 类型</text>
+<!-- ==================== TRACK 1: STATIC DISPATCH person.bye() (y = 182) ==================== -->
+<rect x="10" y="156" width="148" height="52" rx="6" fill="#eaf6ef" stroke="#287254" stroke-width="1.5"/>
+<text x="20" y="177" font-size="11.5" font-weight="700" fill="#1e583b">person.bye()</text>
+<text x="20" y="196" font-size="9.8" fill="#287254">静态派发 · Person 类型</text>
 
-<line x1="158" y1="171" x2="217" y2="171" stroke="#287254" stroke-width="1.9" marker-end="url(#q9-ar-g)"/>
-<text x="188" y="163" text-anchor="middle" font-size="9.8" font-weight="700" fill="#287254">1. 编译期</text>
+<line x1="158" y1="182" x2="217" y2="182" stroke="#287254" stroke-width="1.9" marker-end="url(#q9-ar-g)"/>
+<text x="188" y="174" text-anchor="middle" font-size="9.8" font-weight="700" fill="#287254">1. 编译期</text>
 
-<rect x="220" y="147" width="200" height="48" rx="6" fill="#eef8f2" stroke="#8ec2a3" stroke-width="1.3" stroke-dasharray="5 3"/>
-<text x="320" y="167" text-anchor="middle" font-size="10.4" font-weight="700" fill="#1e583b">无存在容器、无虚表（0 次查表）</text>
-<text x="320" y="184" text-anchor="middle" font-size="9.7" fill="#287254">已知具体类型 Person，直接传值作 self</text>
+<rect x="220" y="158" width="200" height="48" rx="6" fill="#eef8f2" stroke="#8ec2a3" stroke-width="1.3" stroke-dasharray="5 3"/>
+<text x="320" y="178" text-anchor="middle" font-size="10.4" font-weight="700" fill="#1e583b">无存在容器、无虚表（0 次查表）</text>
+<text x="320" y="195" text-anchor="middle" font-size="9.7" fill="#287254">已知具体类型 Person，直接传值作 self</text>
 
-<line x1="420" y1="171" x2="480" y2="171" stroke="#287254" stroke-width="1.9" marker-end="url(#q9-ar-g)"/>
-<text x="449" y="163" text-anchor="middle" font-size="9.8" font-weight="700" fill="#287254">2. 直连</text>
+<line x1="420" y1="182" x2="480" y2="182" stroke="#287254" stroke-width="1.9" marker-end="url(#q9-ar-g)"/>
+<text x="449" y="174" text-anchor="middle" font-size="9.8" font-weight="700" fill="#287254">2. 直连</text>
 
-<line x1="701" y1="171" x2="755" y2="171" stroke="#287254" stroke-width="1.9" marker-end="url(#q9-ar-g)"/>
-<text x="729" y="163" text-anchor="middle" font-size="9.8" font-weight="700" fill="#287254">3. 执行</text>
+<line x1="701" y1="182" x2="755" y2="182" stroke="#287254" stroke-width="1.9" marker-end="url(#q9-ar-g)"/>
+<text x="729" y="174" text-anchor="middle" font-size="9.8" font-weight="700" fill="#287254">3. 执行</text>
 
-<rect x="758" y="145" width="122" height="52" rx="6" fill="#eaf6ef" stroke="#7ab396" stroke-width="1.4"/>
-<text x="819" y="166" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1e583b">Person.bye(self)</text>
-<text x="819" y="185" text-anchor="middle" font-size="10.8" font-weight="700" fill="#287254">输出："再见"</text>
+<rect x="758" y="156" width="122" height="52" rx="6" fill="#eaf6ef" stroke="#7ab396" stroke-width="1.4"/>
+<text x="819" y="177" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e583b">Person.bye(self)</text>
+<text x="819" y="196" text-anchor="middle" font-size="10.8" font-weight="700" fill="#287254">输出："再见"</text>
 
 <!-- UML Conformance Arrow: Person -> Greeter -->
-<line x1="592" y1="218" x2="592" y2="249" stroke="#1264a3" stroke-width="1.7" stroke-dasharray="5 3" marker-end="url(#q9-uml-realize)"/>
-<text x="600" y="238" font-size="10" font-weight="600" fill="#1264a3">遵循协议 (生成 PWT)</text>
+<line x1="592" y1="228" x2="592" y2="259" stroke="#1264a3" stroke-width="1.7" stroke-dasharray="5 3" marker-end="url(#q9-uml-realize)"/>
+<text x="600" y="248" font-size="10" font-weight="600" fill="#1264a3">遵循协议 (生成 PWT)</text>
 
 <!-- ==================== COL 2 SHARED: EXISTENTIAL CONTAINER (value : any Greeter) ==================== -->
-<rect x="220" y="286" width="200" height="414" rx="6" fill="#ffffff" stroke="#8db7df" stroke-width="1.6"/>
-<rect x="221" y="287" width="198" height="27" rx="5" fill="#eaf3fc"/>
-<line x1="220" y1="314" x2="420" y2="314" stroke="#a6c8e8" stroke-width="1.1"/>
-<text x="320" y="305" text-anchor="middle" font-size="10.3" font-weight="700" fill="#1264a3">同一个 value 存在容器 (40B)</text>
+<rect x="220" y="296" width="200" height="496" rx="6" fill="#ffffff" stroke="#8db7df" stroke-width="1.6"/>
+<rect x="221" y="297" width="198" height="27" rx="5" fill="#eaf3fc"/>
+<line x1="220" y1="324" x2="420" y2="324" stroke="#a6c8e8" stroke-width="1.1"/>
+<text x="320" y="315" text-anchor="middle" font-size="10.3" font-weight="700" fill="#1264a3">同一个 value 存在容器 (40B)</text>
 
 <!-- Existential Slot 1: value (24B) -->
-<rect x="228" y="322" width="184" height="48" rx="4" fill="#f4fbf7" stroke="#8ec2a3" stroke-width="1.2"/>
-<text x="235" y="340" font-size="9.8" font-weight="700" fill="#1e583b">value 值缓冲区 (3字 / 24B)</text>
-<text x="235" y="358" font-size="9.3" fill="#287254">小 struct 直接内联存 person 值</text>
+<rect x="228" y="332" width="184" height="48" rx="4" fill="#f4fbf7" stroke="#8ec2a3" stroke-width="1.2"/>
+<text x="235" y="350" font-size="9.8" font-weight="700" fill="#1e583b">value 值缓冲区 (3字 / 24B)</text>
+<text x="235" y="368" font-size="9.3" fill="#287254">小 struct 直接内联存 person 值</text>
 
 <!-- Existential Slot 2: metadata (8B) -->
-<rect x="228" y="377" width="184" height="52" rx="4" fill="#fffaf2" stroke="#e6c999" stroke-width="1.2"/>
-<text x="235" y="394" font-size="9.8" font-weight="700" fill="#6d4a1f">metadata 类型元数据 (8B)</text>
-<text x="235" y="409" font-size="9" fill="#9a5610">指 Person.self，经 VWT 管拷贝/销毁</text>
-<text x="235" y="422" font-size="8.8" fill="#6e7f91">（调协议方法时不走此槽）</text>
+<rect x="228" y="388" width="184" height="54" rx="4" fill="#fffaf2" stroke="#e6c999" stroke-width="1.2"/>
+<text x="235" y="405" font-size="9.8" font-weight="700" fill="#6d4a1f">metadata 类型元数据 (8B)</text>
+<text x="235" y="421" font-size="9" fill="#9a5610">指 Person.self，经 VWT 管拷贝/销毁</text>
+<text x="235" y="435" font-size="8.8" fill="#6e7f91">（调协议方法时不走此槽）</text>
 
-<!-- Existential Slot 3: pwt (8B) - Track 2 center y = 457 -->
-<rect x="228" y="436" width="184" height="42" rx="4" fill="#eaf3fc" stroke="#1264a3" stroke-width="1.4"/>
-<text x="235" y="453" font-size="10" font-weight="700" fill="#1264a3">pwt 见证表指针 (8B) →</text>
-<text x="235" y="469" font-size="9.3" fill="#163c60">hello 是协议要求 → 查右侧 PWT</text>
+<!-- Existential Slot 3: pwt (8B) - spans Track 2 (y=481) and Track 3 (y=541) -->
+<rect x="228" y="452" width="184" height="116" rx="4" fill="#eaf3fc" stroke="#1264a3" stroke-width="1.4"/>
+<text x="235" y="470" font-size="10" font-weight="700" fill="#1264a3">pwt 见证表指针 (8B) →</text>
+<text x="235" y="489" font-size="9.3" font-weight="600" fill="#163c60">• hello 是协议要求 → 查槽 [1]</text>
+<line x1="235" y1="508" x2="405" y2="508" stroke="#bdd6ee" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="235" y="531" font-size="9.3" font-weight="600" fill="#522b99">• thank 是协议要求 → 查槽 [2]</text>
+<text x="235" y="551" font-size="8.9" fill="#536579">（协议要求均经此指针动态查表）</text>
 
-<line x1="220" y1="494" x2="420" y2="494" stroke="#dce6f0" stroke-width="1.1"/>
-<text x="230" y="516" font-size="9.8" font-weight="700" fill="#9a5610">同容器调 value.bye() 为什么变了？</text>
-<text x="230" y="537" font-size="9.4" fill="#536579">• 容器内虽仍装着 Person，但 bye</text>
-<text x="230" y="555" font-size="9.4" fill="#536579">  未写进 protocol Greeter 声明</text>
-<text x="230" y="573" font-size="9.4" fill="#536579">• 右侧 PWT 中根本没有 bye 槽位，</text>
-<text x="230" y="591" font-size="9.4" fill="#536579">  编译期只能按静态类型绑定扩展</text>
+<line x1="220" y1="582" x2="420" y2="582" stroke="#dce6f0" stroke-width="1.1"/>
+<text x="230" y="604" font-size="9.8" font-weight="700" fill="#9a5610">同容器调 value.bye() 为什么变了？</text>
+<text x="230" y="625" font-size="9.4" fill="#536579">• 容器内虽仍装着 Person，但 bye</text>
+<text x="230" y="643" font-size="9.4" fill="#536579">  未写进 protocol Greeter 声明</text>
+<text x="230" y="661" font-size="9.4" fill="#536579">• 右侧 PWT 只有 [1][2] 两个槽位，</text>
+<text x="230" y="679" font-size="9.4" fill="#536579">  无 bye 槽，只能按静态类型绑扩展</text>
 
-<!-- Existential Bypass Routing for value.bye() - Track 3 center y = 653 -->
-<rect x="228" y="620" width="184" height="66" rx="4" fill="#fff5e4" stroke="#b46914" stroke-width="1.4" stroke-dasharray="4 2"/>
-<text x="235" y="640" font-size="9.9" font-weight="700" fill="#9a5610">跳过 pwt（无 bye 槽位）→</text>
-<text x="235" y="657" font-size="9.3" fill="#6d4a1f">取上方 value (person) 作 self</text>
-<text x="235" y="674" font-size="9.2" font-weight="600" fill="#b46914">按声明类型 Greeter 静态绑定扩展</text>
+<!-- Existential Bypass Routing for value.bye() - Track 4 center y = 746 -->
+<rect x="228" y="713" width="184" height="66" rx="4" fill="#fff5e4" stroke="#b46914" stroke-width="1.4" stroke-dasharray="4 2"/>
+<text x="235" y="733" font-size="9.9" font-weight="700" fill="#9a5610">跳过 pwt（无 bye 槽位）→</text>
+<text x="235" y="750" font-size="9.3" fill="#6d4a1f">取上方 value (person) 作 self</text>
+<text x="235" y="767" font-size="9.2" font-weight="600" fill="#b46914">按声明类型 Greeter 静态绑定扩展</text>
 
 <!-- ==================== COL 3 MIDDLE: UML PROTOCOL GREETER & PWT ==================== -->
-<rect x="474" y="252" width="236" height="248" rx="6" fill="#ffffff" stroke="#8db7df" stroke-width="1.5"/>
-<rect x="475" y="253" width="234" height="29" rx="5" fill="#eaf3fc"/>
-<line x1="474" y1="282" x2="710" y2="282" stroke="#a6c8e8" stroke-width="1.1"/>
-<text x="592" y="264" text-anchor="middle" font-size="9.6" fill="#1264a3">«protocol» 协议</text>
-<text x="592" y="277" text-anchor="middle" font-size="11.8" font-weight="700" fill="#163c60">Greeter</text>
+<rect x="474" y="262" width="236" height="330" rx="6" fill="#ffffff" stroke="#8db7df" stroke-width="1.5"/>
+<rect x="475" y="263" width="234" height="29" rx="5" fill="#eaf3fc"/>
+<line x1="474" y1="292" x2="710" y2="292" stroke="#a6c8e8" stroke-width="1.1"/>
+<text x="592" y="274" text-anchor="middle" font-size="9.6" fill="#1264a3">«protocol» 协议</text>
+<text x="592" y="287" text-anchor="middle" font-size="11.8" font-weight="700" fill="#163c60">Greeter</text>
 
-<text x="485" y="298" font-size="10.1" font-weight="700" fill="#1264a3">+ func hello() -&gt; String</text>
-<text x="700" y="298" text-anchor="end" font-size="9.4" font-weight="700" fill="#1264a3">✓ 进 PWT</text>
-<text x="485" y="316" font-size="9.7" fill="#9a5610">✕ 未声明 bye()（不生成 PWT 槽位）</text>
-<line x1="474" y1="325" x2="710" y2="325" stroke="#cfe2f3" stroke-width="1.1"/>
+<text x="485" y="308" font-size="10" font-weight="700" fill="#1264a3">+ func hello() -&gt; String</text>
+<text x="700" y="308" text-anchor="end" font-size="9.2" font-weight="700" fill="#1264a3">✓ 进槽 [1]</text>
+<text x="485" y="326" font-size="10" font-weight="700" fill="#522b99">+ func thank() -&gt; String</text>
+<text x="700" y="326" text-anchor="end" font-size="9.2" font-weight="700" fill="#522b99">✓ 进槽 [2]</text>
+<text x="485" y="344" font-size="9.5" fill="#9a5610">✕ 未声明 bye()（不生成 PWT 槽位）</text>
+<line x1="474" y1="353" x2="710" y2="353" stroke="#cfe2f3" stroke-width="1.1"/>
 
 <!-- Dedicated PWT Internal Structure Container -->
-<rect x="481" y="332" width="222" height="160" rx="5" fill="#f5faff" stroke="#5b9bd5" stroke-width="1.3"/>
-<text x="489" y="348" font-size="9.8" font-weight="700" fill="#1264a3">协议见证表 PWT (Person : Greeter)</text>
+<rect x="481" y="360" width="222" height="224" rx="5" fill="#f5faff" stroke="#5b9bd5" stroke-width="1.3"/>
+<text x="489" y="376" font-size="9.8" font-weight="700" fill="#1264a3">协议见证表 PWT (Person : Greeter)</text>
 
 <!-- PWT Slot [0]: Conformance Descriptor + Concise Remark -->
-<rect x="487" y="355" width="210" height="33" rx="4" fill="#ffffff" stroke="#a6c8e8" stroke-width="1.1"/>
-<text x="493" y="369" font-size="9.6" font-weight="700" fill="#365e82">[0] Conformance Descriptor</text>
-<text x="493" y="382" font-size="9.1" fill="#536579">备注：记录遵循关系（用于类型判断）</text>
+<rect x="487" y="383" width="210" height="33" rx="4" fill="#ffffff" stroke="#a6c8e8" stroke-width="1.1"/>
+<text x="493" y="397" font-size="9.6" font-weight="700" fill="#365e82">[0] Conformance Descriptor</text>
+<text x="493" y="410" font-size="9.1" fill="#536579">备注：记录遵循关系（用于类型判断）</text>
 
 <!-- PWT Slot [1]: Optional Base PWT / Associated Types + Concise Remark -->
-<rect x="487" y="392" width="210" height="33" rx="4" fill="#fcfdff" stroke="#cbd9e8" stroke-width="1" stroke-dasharray="3 2"/>
-<text x="493" y="406" font-size="9.5" font-weight="700" fill="#64748b">[可选] 父协议表 / associatedtype</text>
-<text x="493" y="419" font-size="9.1" fill="#6e7f91">备注：存父协议表或关联类型（本例无）</text>
+<rect x="487" y="420" width="210" height="33" rx="4" fill="#fcfdff" stroke="#cbd9e8" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="493" y="434" font-size="9.5" font-weight="700" fill="#64748b">[可选] 父协议表 / associatedtype</text>
+<text x="493" y="447" font-size="9.1" fill="#6e7f91">备注：存父协议表或关联类型（本例无）</text>
 
-<!-- PWT Slot [2]: Witness Method Entry - Track 2 center y = 457 -->
-<rect x="487" y="429" width="210" height="56" rx="4" fill="#eaf3fc" stroke="#1264a3" stroke-width="1.4"/>
-<text x="493" y="446" font-size="9.9" font-weight="700" fill="#1264a3">[函数槽] hello 见证指针 (8B)</text>
-<text x="493" y="462" font-size="9.2" font-weight="600" fill="#163c60">Witness Thunk → 转调 Person.hello</text>
-<text x="493" y="478" font-size="9" fill="#9a5610">✕ 表内无 bye 槽位（无法动态派发 bye）</text>
+<!-- PWT Function Slot [1]: hello - Track 2 center y = 481 -->
+<rect x="487" y="458" width="210" height="46" rx="4" fill="#eaf3fc" stroke="#1264a3" stroke-width="1.4"/>
+<text x="493" y="475" font-size="9.7" font-weight="700" fill="#1264a3">[函数槽 1] hello 见证指针 (8B)</text>
+<text x="493" y="493" font-size="9.1" font-weight="600" fill="#163c60">Witness Thunk → 转调 Person.hello</text>
 
-<!-- ==================== TRACK 2: PWT DISPATCH value.hello() (y = 457) ==================== -->
-<rect x="10" y="431" width="148" height="52" rx="6" fill="#eaf3fc" stroke="#1264a3" stroke-width="1.5"/>
-<text x="20" y="452" font-size="11.5" font-weight="700" fill="#1264a3">value.hello()</text>
-<text x="20" y="471" font-size="9.8" fill="#365e82">见证表派发 · 协议要求</text>
+<!-- PWT Function Slot [2]: thank - Track 3 center y = 541 -->
+<rect x="487" y="518" width="210" height="46" rx="4" fill="#f2ebff" stroke="#6d3fc0" stroke-width="1.4"/>
+<text x="493" y="535" font-size="9.7" font-weight="700" fill="#522b99">[函数槽 2] thank 见证指针 (8B)</text>
+<text x="493" y="553" font-size="9.1" font-weight="600" fill="#522b99">Witness Thunk → 转调 Greeter.thank</text>
 
-<line x1="158" y1="457" x2="225" y2="457" stroke="#1264a3" stroke-width="1.9" marker-end="url(#q9-ar-b)"/>
-<text x="191" y="449" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1264a3">1. 拆容器</text>
+<text x="493" y="578" font-size="9" fill="#9a5610">✕ 表内无 bye 槽位（无法动态派发 bye）</text>
 
-<line x1="412" y1="457" x2="484" y2="457" stroke="#1264a3" stroke-width="1.9" marker-end="url(#q9-ar-b)"/>
-<text x="447" y="449" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1264a3">2. 查 PWT</text>
+<!-- ==================== TRACK 2: PWT DISPATCH value.hello() (y = 481) ==================== -->
+<rect x="10" y="457" width="148" height="48" rx="6" fill="#eaf3fc" stroke="#1264a3" stroke-width="1.5"/>
+<text x="20" y="477" font-size="11.2" font-weight="700" fill="#1264a3">value.hello()</text>
+<text x="20" y="495" font-size="9.6" fill="#365e82">见证表派发 · Person 实现</text>
 
-<line x1="697" y1="457" x2="755" y2="457" stroke="#1264a3" stroke-width="1.9" marker-end="url(#q9-ar-b)"/>
-<text x="727" y="449" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1264a3">3. 跳转</text>
+<line x1="158" y1="481" x2="225" y2="481" stroke="#1264a3" stroke-width="1.9" marker-end="url(#q9-ar-b)"/>
+<text x="191" y="473" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1264a3">1. 拆容器</text>
 
-<rect x="758" y="431" width="122" height="52" rx="6" fill="#eaf3fc" stroke="#8db7df" stroke-width="1.4"/>
-<text x="819" y="452" text-anchor="middle" font-size="10" font-weight="700" fill="#1264a3">Person.hello(self)</text>
-<text x="819" y="471" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1e583b">输出："你好"</text>
+<line x1="412" y1="481" x2="484" y2="481" stroke="#1264a3" stroke-width="1.9" marker-end="url(#q9-ar-b)"/>
+<text x="447" y="473" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1264a3">2. 查槽[1]</text>
+
+<line x1="697" y1="481" x2="755" y2="481" stroke="#1264a3" stroke-width="1.9" marker-end="url(#q9-ar-b)"/>
+<text x="727" y="473" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1264a3">3. 跳转</text>
+
+<rect x="758" y="457" width="122" height="48" rx="6" fill="#eaf3fc" stroke="#8db7df" stroke-width="1.4"/>
+<text x="819" y="477" text-anchor="middle" font-size="10" font-weight="700" fill="#1264a3">Person.hello(self)</text>
+<text x="819" y="495" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e583b">输出："你好"</text>
+
+<!-- ==================== TRACK 3: PWT DISPATCH value.thank() (y = 541) ==================== -->
+<rect x="10" y="517" width="148" height="48" rx="6" fill="#f2ebff" stroke="#6d3fc0" stroke-width="1.5"/>
+<text x="20" y="537" font-size="11.2" font-weight="700" fill="#522b99">value.thank()</text>
+<text x="20" y="555" font-size="9.6" fill="#6d3fc0">见证表派发 · 默认实现</text>
+
+<line x1="158" y1="541" x2="225" y2="541" stroke="#6d3fc0" stroke-width="1.9" marker-end="url(#q9-ar-p)"/>
+<text x="191" y="533" text-anchor="middle" font-size="9.8" font-weight="700" fill="#6d3fc0">1. 拆容器</text>
+
+<line x1="412" y1="541" x2="484" y2="541" stroke="#6d3fc0" stroke-width="1.9" marker-end="url(#q9-ar-p)"/>
+<text x="447" y="533" text-anchor="middle" font-size="9.8" font-weight="700" fill="#6d3fc0">2. 查槽[2]</text>
+
+<line x1="697" y1="541" x2="755" y2="541" stroke="#6d3fc0" stroke-width="1.9" marker-end="url(#q9-ar-p)"/>
+<text x="727" y="533" text-anchor="middle" font-size="9.8" font-weight="700" fill="#6d3fc0">3. 跳转</text>
+
+<rect x="758" y="517" width="122" height="48" rx="6" fill="#f2ebff" stroke="#b9a2e8" stroke-width="1.4"/>
+<text x="819" y="537" text-anchor="middle" font-size="9.5" font-weight="700" fill="#522b99">Greeter.thank(self)</text>
+<text x="819" y="555" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1e583b">输出："默认感谢"</text>
 
 <!-- UML Extension Arrow: extension Greeter -> protocol Greeter -->
-<line x1="592" y1="534" x2="592" y2="503" stroke="#b46914" stroke-width="1.7" stroke-dasharray="4 3" marker-end="url(#q9-ar-a)"/>
-<text x="600" y="523" font-size="10" font-weight="600" fill="#9a5610">扩展协议（不新增 PWT 槽位）</text>
+<line x1="592" y1="626" x2="592" y2="595" stroke="#b46914" stroke-width="1.7" stroke-dasharray="4 3" marker-end="url(#q9-ar-a)"/>
+<text x="600" y="615" font-size="10" font-weight="600" fill="#9a5610">扩展协议（不新增 PWT 槽位）</text>
 
 <!-- ==================== COL 3 BOTTOM: UML EXTENSION GREETER ==================== -->
-<rect x="474" y="534" width="236" height="166" rx="6" fill="#ffffff" stroke="#dfb56d" stroke-width="1.5"/>
-<rect x="475" y="535" width="234" height="29" rx="5" fill="#fff5e4"/>
-<line x1="474" y1="564" x2="710" y2="564" stroke="#e6c999" stroke-width="1.1"/>
-<text x="592" y="546" text-anchor="middle" font-size="9.6" fill="#9a5610">«extension» 协议扩展</text>
-<text x="592" y="559" text-anchor="middle" font-size="11.8" font-weight="700" fill="#6d4a1f">Greeter</text>
+<rect x="474" y="626" width="236" height="166" rx="6" fill="#ffffff" stroke="#dfb56d" stroke-width="1.5"/>
+<rect x="475" y="627" width="234" height="29" rx="5" fill="#fff5e4"/>
+<line x1="474" y1="656" x2="710" y2="656" stroke="#e6c999" stroke-width="1.1"/>
+<text x="592" y="638" text-anchor="middle" font-size="9.6" fill="#9a5610">«extension» 协议扩展</text>
+<text x="592" y="651" text-anchor="middle" font-size="11.8" font-weight="700" fill="#6d4a1f">Greeter</text>
 
-<text x="485" y="582" font-size="10" fill="#6e7f91">+ func hello() → "默认问候"</text>
-<text x="485" y="598" font-size="9.2" fill="#6e7f91">（Person 已自己实现，此默认版未入表）</text>
-<line x1="474" y1="607" x2="710" y2="607" stroke="#f0dec0" stroke-width="1.1"/>
+<text x="485" y="673" font-size="9.4" fill="#6e7f91">+ func hello() → "默认问候"（已覆盖）</text>
+<text x="485" y="691" font-size="9.4" fill="#522b99">+ func thank() → "默认感谢"（入槽 [2]）</text>
+<line x1="474" y1="701" x2="710" y2="701" stroke="#f0dec0" stroke-width="1.1"/>
 
-<!-- extension Greeter.bye() active target slot - Track 3 center y = 653 -->
-<rect x="483" y="616" width="218" height="74" rx="5" fill="#fff5e4" stroke="#b46914" stroke-width="1.4"/>
-<text x="491" y="636" font-size="10.5" font-weight="700" fill="#9a5610">+ func bye() → "默认告别"</text>
-<text x="491" y="655" font-size="9.6" font-weight="700" fill="#b46914">仅写在扩展中，无 PWT 槽位</text>
-<text x="491" y="673" font-size="9.3" fill="#6d4a1f">按声明类型 Greeter 编译期静态直调</text>
+<!-- extension Greeter.bye() active target slot - Track 4 center y = 746 -->
+<rect x="483" y="710" width="218" height="72" rx="5" fill="#fff5e4" stroke="#b46914" stroke-width="1.4"/>
+<text x="491" y="729" font-size="10.5" font-weight="700" fill="#9a5610">+ func bye() → "默认告别"</text>
+<text x="491" y="748" font-size="9.6" font-weight="700" fill="#b46914">仅写在扩展中，无 PWT 槽位</text>
+<text x="491" y="766" font-size="9.3" fill="#6d4a1f">按声明类型 Greeter 编译期静态直调</text>
 
-<!-- ==================== TRACK 3: EXTENSION STATIC DISPATCH value.bye() (y = 653) ==================== -->
-<rect x="10" y="627" width="148" height="52" rx="6" fill="#fff5e4" stroke="#b46914" stroke-width="1.5"/>
-<text x="20" y="648" font-size="11.5" font-weight="700" fill="#9a5610">value.bye()</text>
-<text x="20" y="667" font-size="9.8" fill="#6d4a1f">静态派发 · 仅扩展声明</text>
+<!-- ==================== TRACK 4: EXTENSION STATIC DISPATCH value.bye() (y = 746) ==================== -->
+<rect x="10" y="720" width="148" height="52" rx="6" fill="#fff5e4" stroke="#b46914" stroke-width="1.5"/>
+<text x="20" y="741" font-size="11.5" font-weight="700" fill="#9a5610">value.bye()</text>
+<text x="20" y="760" font-size="9.8" fill="#6d4a1f">静态派发 · 仅扩展声明</text>
 
-<line x1="158" y1="653" x2="225" y2="653" stroke="#b46914" stroke-width="1.9" marker-end="url(#q9-ar-a)"/>
-<text x="191" y="645" text-anchor="middle" font-size="9.8" font-weight="700" fill="#b46914">1. 取 self</text>
+<line x1="158" y1="746" x2="225" y2="746" stroke="#b46914" stroke-width="1.9" marker-end="url(#q9-ar-a)"/>
+<text x="191" y="738" text-anchor="middle" font-size="9.8" font-weight="700" fill="#b46914">1. 取 self</text>
 
-<line x1="412" y1="653" x2="480" y2="653" stroke="#b46914" stroke-width="1.9" marker-end="url(#q9-ar-a)"/>
-<text x="446" y="645" text-anchor="middle" font-size="9.8" font-weight="700" fill="#b46914">2. 绑扩展</text>
+<line x1="412" y1="746" x2="480" y2="746" stroke="#b46914" stroke-width="1.9" marker-end="url(#q9-ar-a)"/>
+<text x="446" y="738" text-anchor="middle" font-size="9.8" font-weight="700" fill="#b46914">2. 绑扩展</text>
 
-<line x1="701" y1="653" x2="755" y2="653" stroke="#b46914" stroke-width="1.9" marker-end="url(#q9-ar-a)"/>
-<text x="729" y="645" text-anchor="middle" font-size="9.8" font-weight="700" fill="#b46914">3. 直调</text>
+<line x1="701" y1="746" x2="755" y2="746" stroke="#b46914" stroke-width="1.9" marker-end="url(#q9-ar-a)"/>
+<text x="729" y="738" text-anchor="middle" font-size="9.8" font-weight="700" fill="#b46914">3. 直调</text>
 
-<rect x="758" y="627" width="122" height="52" rx="6" fill="#fff5e4" stroke="#dfb56d" stroke-width="1.4"/>
-<text x="819" y="648" text-anchor="middle" font-size="10.2" font-weight="700" fill="#9a5610">Greeter.bye(self)</text>
-<text x="819" y="667" text-anchor="middle" font-size="10.4" font-weight="700" fill="#b46914">输出："默认告别"</text>
+<rect x="758" y="720" width="122" height="52" rx="6" fill="#fff5e4" stroke="#dfb56d" stroke-width="1.4"/>
+<text x="819" y="741" text-anchor="middle" font-size="10.2" font-weight="700" fill="#9a5610">Greeter.bye(self)</text>
+<text x="819" y="760" text-anchor="middle" font-size="10.4" font-weight="700" fill="#b46914">输出："默认告别"</text>
 </svg>
 </div>
 </figure>
@@ -1067,6 +1105,39 @@ let user: User = identity(User(name: "小明"))
 let list: [any Named] = [user, Pet(name: "小白")]
 print(guest().name)          // 游客
 print(list.map { $0.name }) // ["小明", "小白"]</code></pre>
+<figure class="review-viz answer-diagram" aria-labelledby="generic-diff-title" style="margin:14px;padding:16px 18px">
+<figcaption class="viz-title" id="generic-diff-title" style="font-size:16px;margin-bottom:10px">一眼记住三者区别</figcaption>
+<table class="diagram-timeline" aria-label="泛型、some Named 与 any Named 三者区别对比表">
+  <thead>
+    <tr>
+      <th scope="col" style="width:21%">写法</th>
+      <th scope="col" style="width:34%">大白话理解</th>
+      <th scope="col" style="width:22%">谁知道具体类型？</th>
+      <th scope="col" style="width:23%">能不能混装 <code>User</code> 和 <code>Pet</code>？</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">泛型 <code>&lt;T: Named&gt;</code></th>
+      <td><strong>透明盒</strong>：进 <code>User</code> 出 <code>User</code>，进 <code>Pet</code> 出 <code>Pet</code></td>
+      <td>调用方清楚知道</td>
+      <td>单次调用固定一种</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>some Named</code></th>
+      <td><strong>单品盲盒</strong>：里面固定只装 <code>User</code>，但对外保密</td>
+      <td>只有函数内部和编译器知道</td>
+      <td><strong>不能</strong>（必须固定同一种）</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>any Named</code></th>
+      <td><strong>混装杂物箱</strong>：人、宠物都能往里塞</td>
+      <td>运行时拆盒子才知道</td>
+      <td><strong>能</strong>（最灵活，略有装盒开销）</td>
+    </tr>
+  </tbody>
+</table>
+</figure>
 <p class="source-link"><a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/opaquetypes/" target="_blank" rel="noopener noreferrer">Swift 语言指南</a></p>
 </details>
 </section>
@@ -1287,6 +1358,26 @@ print(name) // 小明</code></pre>
 <figure class="review-viz answer-diagram" aria-labelledby="viz-title-18">
 <figcaption class="viz-title" id="viz-title-18">await 挂起时的任务、执行器和线程</figcaption>
 <div class="diagram-section">
+  <div class="viz-lane-title">先认清三个角色（类比餐厅后厨）</div>
+  <div class="diagram-grid">
+    <div class="viz-node" style="justify-content:flex-start">
+      <span class="viz-label">类比：一张“做菜订单”</span>
+      <strong>任务（<code>Task</code>）</strong>
+      <span style="font-size:13px;color:#3b4e62;margin-top:4px;line-height:1.6">要完成的异步流程，记录执行位置和手头数据；遇到 <code>await</code> 时被挂起的是它。</span>
+    </div>
+    <div class="viz-node" style="justify-content:flex-start">
+      <span class="viz-label">类比：后厨“调度领班”</span>
+      <strong>执行器（<code>Executor</code>）</strong>
+      <span style="font-size:13px;color:#3b4e62;margin-top:4px;line-height:1.6">负责派单的管家（如管主线程的 <code>MainActor</code>、管后台的全局执行器），决定把任务派给哪条线程。</span>
+    </div>
+    <div class="viz-node" style="justify-content:flex-start">
+      <span class="viz-label">类比：真正动手的“厨师”</span>
+      <strong>线程（<code>Thread</code>）</strong>
+      <span style="font-size:13px;color:#3b4e62;margin-top:4px;line-height:1.6">系统真正跑代码的工人。任务挂起后它不原地干等，立刻腾出手去干别的活（如刷新 UI）。</span>
+    </div>
+  </div>
+</div>
+<div class="diagram-section">
   <div class="viz-lane-title">一次实际发生挂起的等待</div>
   <table class="diagram-timeline" aria-label="任务挂起和恢复的三条泳道">
     <thead>
@@ -1336,73 +1427,178 @@ print(name) // 小明</code></pre>
 </div>
 <details class="advanced-note">
 <summary>看示例和图解 · 同时加载两份数据</summary>
-<pre><code class="language-swift">func load(_ item: String) async throws -&gt; String {
+<pre><code class="language-swift">// 模拟耗时 10ms 的网络请求（async 表示异步函数，throws 表示可能抛错）
+func load(_ item: String) async throws -&gt; String {
     try await Task.sleep(for: .milliseconds(10))
     return item
 }
 
+// 1. async let：立刻在后台启动子任务，不在当前行等待，直接往下走
 async let profile = load("个人资料")
-async let orders = load("订单")
-let result = try await (profile, orders)
-print(result.0, result.1) // 个人资料 订单</code></pre>
-<figure class="review-viz answer-diagram" aria-labelledby="viz-title-19">
-<figcaption class="viz-title" id="viz-title-19">结构化任务、任务句柄与取消</figcaption>
-<div class="diagram-section">
-  <div class="viz-lane-title">结构化任务的两种写法</div>
-  <div class="diagram-map">
-    <div class="viz-node diagram-span">
-      <strong>父任务的作用域</strong>
-    </div>
-    <div class="dispatch-arrow diagram-edge">
-      <span>创建子任务</span>
-    </div>
-    <div class="dispatch-arrow diagram-edge">
-      <span>添加子任务</span>
-    </div>
-    <div class="viz-node">
-      <span class="viz-label">子任务数量由声明确定</span>
-      <strong><code>async let</code></strong>
-    </div>
-    <div class="viz-node">
-      <span class="viz-label">可动态添加子任务</span>
-      <strong><code>TaskGroup</code></strong>
-      <dl class="diagram-fields">
-        <div><dt>收集结果</dt><dd>按子任务完成顺序</dd></div>
-      </dl>
-    </div>
-  </div>
-  <p class="viz-note">退出作用域前等待结构化子任务结束。</p>
-</div>
-<div class="diagram-section">
-  <div class="viz-lane-title">父任务取消时的传播方向</div>
-  <div class="diagram-flow">
-    <div class="viz-node">
-      <strong>父任务收到取消请求</strong>
-    </div>
-    <div class="dispatch-arrow diagram-edge dispatch-reference">
-      <span>传递请求</span>
-    </div>
-    <div class="viz-node">
-      <strong>结构化子任务被标记为取消</strong>
-    </div>
-  </div>
-</div>
-<div class="diagram-section">
-  <div class="viz-lane-title">非结构化任务由句柄管理</div>
-  <div class="diagram-flow">
-    <div class="viz-node">
-      <span class="viz-label">Task 创建时返回的句柄</span>
-      <strong><code>handle</code></strong>
-    </div>
-    <div class="dispatch-arrow diagram-edge dispatch-reference">
-      <span>关联</span>
-    </div>
-    <div class="viz-node">
-      <span class="viz-label">非结构化任务</span>
-      <strong><code>Task { ... }</code></strong>
-    </div>
-  </div>
-  <p class="viz-note">创建者返回或被取消时，这个任务仍可继续，句柄可用于请求取消和等待结果。</p>
+async let orders = load("订单") // 此时两份数据正在同时加载（并发）
+
+// 2. 真正需要用数据时，再用 await 一起等两份结果返回（总耗时约 10ms，而非串行的 20ms）
+let result = try await (profile, orders) // 两份结果打包成元组（一对值）
+print(result.0, result.1) // 个人资料 订单（.0 取第 1 项，.1 取第 2 项）</code></pre>
+<figure class="review-viz answer-diagram svg-viz-figure" aria-labelledby="viz-title-19">
+<figcaption class="viz-title" id="viz-title-19">结构化任务（async let / TaskGroup）与非结构化任务（Task + handle）对比</figcaption>
+<div class="svg-viz-wrap">
+<svg viewBox="0 0 890 546" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="左右对比结构化任务 async let、TaskGroup 与非结构化任务 Task 句柄 handle 的生命周期与取消管理">
+<defs>
+<marker id="q17-ar-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+<path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#287254"/>
+</marker>
+<marker id="q17-ar-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+<path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1264a3"/>
+</marker>
+<marker id="q17-ar-p" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+<path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#6d3fc0"/>
+</marker>
+<marker id="q17-ar-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+<path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b46914"/>
+</marker>
+<marker id="q17-ar-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+<path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b43c20"/>
+</marker>
+</defs>
+
+<!-- ==================== LEFT PANEL: STRUCTURED CONCURRENCY ==================== -->
+<rect x="10" y="12" width="434" height="462" rx="8" fill="#f8fbfe" stroke="#8db7df" stroke-width="1.6"/>
+<rect x="11" y="13" width="432" height="44" rx="7" fill="#eaf3fc"/>
+<line x1="10" y1="57" x2="444" y2="57" stroke="#a6c8e8" stroke-width="1.2"/>
+<text x="24" y="33" font-size="11.8" font-weight="700" fill="#163c60">一、结构化任务：父子绑定（async let / TaskGroup）</text>
+<text x="24" y="50" font-size="9.6" fill="#365e82">类比：家长带孩子进超市 — 子任务关在父任务 { } 内，系统自动管生死</text>
+
+<!-- Parent Task Scope { ... } Enclosure -->
+<rect x="22" y="68" width="410" height="314" rx="7" fill="#ffffff" stroke="#1264a3" stroke-width="1.6" stroke-dasharray="6 3"/>
+
+<rect x="34" y="78" width="386" height="44" rx="6" fill="#eaf3fc" stroke="#1264a3" stroke-width="1.4"/>
+<text x="227" y="97" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1264a3">父任务作用域（当前 async 函数的大括号 { ... }）</text>
+<text x="227" y="114" text-anchor="middle" font-size="9.4" fill="#365e82">所有子任务都在此 { } 内派生，生命周期绝不超过父任务</text>
+
+<!-- Fork arrows -->
+<line x1="128" y1="122" x2="128" y2="153" stroke="#287254" stroke-width="1.8" marker-end="url(#q17-ar-g)"/>
+<text x="136" y="142" font-size="9.4" font-weight="700" fill="#287254">派生固定子任务</text>
+
+<line x1="326" y1="122" x2="326" y2="153" stroke="#1264a3" stroke-width="1.8" marker-end="url(#q17-ar-b)"/>
+<text x="334" y="142" font-size="9.4" font-weight="700" fill="#1264a3">动态添加子任务</text>
+
+<!-- Sub-box 1: async let -->
+<rect x="34" y="156" width="187" height="142" rx="6" fill="#f4fbf7" stroke="#287254" stroke-width="1.4"/>
+<rect x="35" y="157" width="185" height="27" rx="5" fill="#eaf6ef"/>
+<line x1="34" y1="184" x2="221" y2="184" stroke="#a6ceb5" stroke-width="1.1"/>
+<text x="127.5" y="175" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1e583b">async let（固定数量）</text>
+<text x="43" y="204" font-size="9.4" font-weight="700" fill="#287254">适用：并发数写代码时已知</text>
+<text x="43" y="221" font-size="9.1" fill="#243449">例：同时请求“资料”+“订单”</text>
+<rect x="42" y="231" width="171" height="38" rx="4" fill="#ffffff" stroke="#a6ceb5" stroke-width="1"/>
+<text x="49" y="246" font-size="8.9" font-weight="600" fill="#1e583b">async let a = loadA()</text>
+<text x="49" y="261" font-size="8.9" font-weight="600" fill="#1e583b">try await (a, b) // 一起等</text>
+<text x="43" y="287" font-size="9" fill="#35674a">特点：写法最简，元组收结果</text>
+
+<!-- Sub-box 2: TaskGroup -->
+<rect x="233" y="156" width="187" height="142" rx="6" fill="#f5faff" stroke="#1264a3" stroke-width="1.4"/>
+<rect x="234" y="157" width="185" height="27" rx="5" fill="#eaf3fc"/>
+<line x1="233" y1="184" x2="420" y2="184" stroke="#a6c8e8" stroke-width="1.1"/>
+<text x="326.5" y="175" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1264a3">TaskGroup（动态数量）</text>
+<text x="242" y="204" font-size="9.4" font-weight="700" fill="#1264a3">适用：并发数运行时才确定</text>
+<text x="242" y="221" font-size="9.1" fill="#243449">例：按数组循环下载 N 张图</text>
+<rect x="241" y="231" width="171" height="38" rx="4" fill="#ffffff" stroke="#a6c8e8" stroke-width="1"/>
+<text x="248" y="246" font-size="8.9" font-weight="600" fill="#163c60">group.addTask { ... }</text>
+<text x="248" y="261" font-size="8.9" font-weight="600" fill="#163c60">for await x in group</text>
+<text x="242" y="287" font-size="9" fill="#365e82">特点：谁先完成，就先拿到谁</text>
+
+<!-- Join arrows to scope exit -->
+<line x1="128" y1="298" x2="128" y2="325" stroke="#287254" stroke-width="1.7" marker-end="url(#q17-ar-g)"/>
+<line x1="326" y1="298" x2="326" y2="325" stroke="#1264a3" stroke-width="1.7" marker-end="url(#q17-ar-b)"/>
+<text x="227" y="316" text-anchor="middle" font-size="9.2" font-weight="600" fill="#163c60">收齐结果后才能走出 { }</text>
+
+<!-- Scope Exit Barrier -->
+<rect x="34" y="328" width="386" height="44" rx="5" fill="#eaf6ef" stroke="#287254" stroke-width="1.3"/>
+<text x="227" y="346" text-anchor="middle" font-size="9.9" font-weight="700" fill="#1e583b">作用域出口 } ：离开前强制等所有子任务结束</text>
+<text x="227" y="363" text-anchor="middle" font-size="9.2" fill="#287254">✓ 绝不会留下失控的子任务在后台偷偷跑</text>
+
+<!-- Auto Cancellation Box -->
+<rect x="22" y="394" width="410" height="68" rx="6" fill="#fff8f6" stroke="#d97757" stroke-width="1.3"/>
+<text x="34" y="414" font-size="10" font-weight="700" fill="#b43c20">取消怎么管？— 父子自动联动（省心）</text>
+<text x="34" y="433" font-size="9.3" fill="#243449">• 父任务被取消（如用户关闭页面）➔ 系统自动把所有子任务标为取消</text>
+<text x="34" y="451" font-size="9.3" fill="#536579">• 无需自己存一堆变量去挨个手动调 cancel()</text>
+
+<!-- ==================== RIGHT PANEL: UNSTRUCTURED TASK & HANDLE ==================== -->
+<rect x="456" y="12" width="424" height="462" rx="8" fill="#fffdf9" stroke="#dfb56d" stroke-width="1.6"/>
+<rect x="457" y="13" width="422" height="44" rx="7" fill="#fff5e4"/>
+<line x1="456" y1="57" x2="880" y2="57" stroke="#e6c999" stroke-width="1.2"/>
+<text x="470" y="33" font-size="11.8" font-weight="700" fill="#6d4a1f">二、非结构化任务：独立单飞（let handle = Task { }）</text>
+<text x="470" y="50" font-size="9.6" fill="#9a5610">类比：派跑腿骑手 + 手拿遥控器 — 脱离当前函数独立跑，靠句柄手动管</text>
+
+<!-- Creator Scope Box (exits immediately!) -->
+<rect x="468" y="68" width="400" height="84" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="480" y="87" font-size="10" font-weight="700" fill="#334155">创建者作用域（例如同步函数：按钮点击 onTap() { ... }）</text>
+<rect x="480" y="96" width="376" height="26" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="490" y="113" font-size="9.5" font-weight="700" fill="#522b99">let handle = Task { await fetchFeed() } // 启动独立任务</text>
+<text x="480" y="140" font-size="9.2" fill="#64748b">onTap() 瞬间执行完退出 } — 但派出去的 Task 不会跟着结束！</text>
+
+<!-- Separation arrows leaving Creator Scope -->
+<line x1="546" y1="152" x2="546" y2="185" stroke="#6d3fc0" stroke-width="1.8" marker-end="url(#q17-ar-p)"/>
+<text x="554" y="173" font-size="9.3" font-weight="700" fill="#6d3fc0">返回遥控器</text>
+
+<line x1="768" y1="152" x2="768" y2="185" stroke="#b46914" stroke-width="1.8" marker-end="url(#q17-ar-a)"/>
+<text x="776" y="173" font-size="9.3" font-weight="700" fill="#b46914">脱离 { } 单飞</text>
+
+<!-- Left Box: handle (Remote Controller) -->
+<rect x="468" y="188" width="156" height="184" rx="6" fill="#f2ebff" stroke="#6d3fc0" stroke-width="1.5"/>
+<rect x="469" y="189" width="154" height="29" rx="5" fill="#e7dbfc"/>
+<line x1="468" y1="218" x2="624" y2="218" stroke="#c8b3f0" stroke-width="1.1"/>
+<text x="546" y="208" text-anchor="middle" font-size="10.4" font-weight="700" fill="#522b99">handle 任务句柄</text>
+<text x="546" y="236" text-anchor="middle" font-size="9.1" fill="#6d3fc0">存进页面属性的“遥控器”</text>
+
+<rect x="476" y="250" width="140" height="48" rx="5" fill="#ffffff" stroke="#d97757" stroke-width="1.3"/>
+<text x="546" y="269" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b43c20">handle.cancel()</text>
+<text x="546" y="287" text-anchor="middle" font-size="8.9" fill="#536579">按键 1：手动请求取消</text>
+
+<rect x="476" y="310" width="140" height="48" rx="5" fill="#ffffff" stroke="#6d3fc0" stroke-width="1.3"/>
+<text x="546" y="329" text-anchor="middle" font-size="9.2" font-weight="700" fill="#522b99">await handle.result</text>
+<text x="546" y="347" text-anchor="middle" font-size="8.9" fill="#536579">按键 2：等待并取结果</text>
+
+<!-- Control Arrows: handle -> Task { ... } -->
+<line x1="616" y1="274" x2="689" y2="274" stroke="#b43c20" stroke-width="1.8" stroke-dasharray="4 2" marker-end="url(#q17-ar-r)"/>
+<text x="653" y="266" text-anchor="middle" font-size="9.1" font-weight="700" fill="#b43c20">发取消</text>
+
+<line x1="616" y1="334" x2="689" y2="334" stroke="#6d3fc0" stroke-width="1.8" marker-end="url(#q17-ar-p)"/>
+<text x="653" y="326" text-anchor="middle" font-size="9.1" font-weight="700" fill="#6d3fc0">等结果</text>
+
+<!-- Right Box: Independent Task { ... } -->
+<rect x="684" y="188" width="184" height="184" rx="6" fill="#fff5e4" stroke="#b46914" stroke-width="1.5"/>
+<rect x="685" y="189" width="182" height="29" rx="5" fill="#fde9c8"/>
+<line x1="684" y1="218" x2="868" y2="218" stroke="#e6c999" stroke-width="1.1"/>
+<text x="776" y="208" text-anchor="middle" font-size="10.4" font-weight="700" fill="#9a5610">Task { ... } 独立任务</text>
+<text x="693" y="236" font-size="9.1" font-weight="600" fill="#9a5610">✕ 不受创建者 { } 作用域约束</text>
+
+<rect x="692" y="250" width="168" height="48" rx="4" fill="#ffffff" stroke="#e6c999" stroke-width="1.1"/>
+<text x="699" y="268" font-size="9" font-weight="700" fill="#b43c20">收到取消请求（非强杀）</text>
+<text x="699" y="286" font-size="8.7" fill="#536579">内部检查 isCancelled 后退出</text>
+
+<rect x="692" y="310" width="168" height="48" rx="4" fill="#ffffff" stroke="#e6c999" stroke-width="1.1"/>
+<text x="699" y="328" font-size="9" font-weight="700" fill="#6d4a1f">执行完毕后产出返回值</text>
+<text x="699" y="346" font-size="8.7" fill="#536579">把结果交给等待的 handle</text>
+
+<!-- Manual Cancellation Warning Box -->
+<rect x="468" y="394" width="400" height="68" rx="6" fill="#fff5e4" stroke="#b46914" stroke-width="1.3"/>
+<text x="480" y="414" font-size="10" font-weight="700" fill="#9a5610">取消怎么管？— 必须自己拿 handle 手动取消</text>
+<text x="480" y="433" font-size="9.3" fill="#243449">• 创建者返回或被取消时，这个 Task 仍继续后台运行（不会自动停）</text>
+<text x="480" y="451" font-size="9.3" fill="#6d4a1f">• 页面关闭时需手动调 handle?.cancel()，否则可能白跑浪费资源</text>
+
+<!-- ==================== BOTTOM 3-PILL DECISION STRIP ==================== -->
+<rect x="10" y="486" width="870" height="48" rx="8" fill="#f3f9fd" stroke="#bdd8ed" stroke-width="1.3"/>
+
+<rect x="20" y="494" width="262" height="32" rx="6" fill="#eaf6ef" stroke="#8ec2a3" stroke-width="1.2"/>
+<text x="151" y="514" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1e583b">并发数固定（如 2 个接口）→ async let</text>
+
+<rect x="294" y="494" width="272" height="32" rx="6" fill="#eaf3fc" stroke="#8db7df" stroke-width="1.2"/>
+<text x="430" y="514" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1264a3">并发数动态（如循环 N 张图）→ TaskGroup</text>
+
+<rect x="578" y="494" width="292" height="32" rx="6" fill="#fff5e4" stroke="#dfb56d" stroke-width="1.2"/>
+<text x="724" y="514" text-anchor="middle" font-size="9.8" font-weight="700" fill="#9a5610">同步函数起异步 / 独立跑 → Task { } + 存 handle</text>
+</svg>
 </div>
 </figure>
 <p class="source-link"><a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/concurrency/" target="_blank" rel="noopener noreferrer">Swift 语言指南</a></p>
